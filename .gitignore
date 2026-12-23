@@ -1,2 +1,16 @@
 # Local AI tooling (skill registry)
 .atl/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Test coverage
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example

@@ -30,13 +30,14 @@ Al terminar cada fase: pull request, CI en verde y fusión en `main`. La fusión
 
 ### Marcas
 
-| Marca      | Significado                                                                                                                  |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| (TDD)      | Se empieza por el test                                                                                                       |
-| (VPS)      | Se trabaja en el servidor. Lo haces tú, o yo con tu autorización expresa en esa sesión                                       |
-| (ADR)      | Termina con un registro de decisión en `docs/adr/`                                                                           |
-| (Decisión) | Depende de una decisión pendiente: ver [Decisiones que bloquean tareas](#decisiones-que-bloquean-tareas)                     |
-| (Añadida)  | No está en el documento; se añade por buenas prácticas: ver [Tareas añadidas](#tareas-añadidas-que-no-están-en-el-documento) |
+| Marca      | Significado                                                                                                                                        |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| (TDD)      | Se empieza por el test                                                                                                                             |
+| (VPS)      | Se trabaja en el servidor. Lo haces tú, o yo con tu autorización expresa en esa sesión                                                             |
+| (ADR)      | Termina con un registro de decisión en `docs/adr/`                                                                                                 |
+| (Decisión) | Depende de una decisión pendiente: ver [Decisiones que bloquean tareas](#decisiones-que-bloquean-tareas)                                           |
+| (Añadida)  | No está en el documento; se añade por buenas prácticas: ver [Tareas añadidas](#tareas-añadidas-que-no-están-en-el-documento)                       |
+| (Opus)     | Diseño de base, seguridad, dinero o trampas sutiles: se hace con Opus. Antes de empezarla, Claude avisa para cambiar de modelo (`/model`) y espera |
 
 ### Nivel de detalle
 
@@ -74,10 +75,10 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** npm workspaces, por qué un monorepo, ADRs.
 
-- [ ] **0.1.1** Ficheros base de la raíz: ampliar `.gitignore` (`node_modules`, `dist`, `coverage`, `.env`), `.editorconfig`, `.nvmrc` con la versión LTS de Node y un `README.md` mínimo.
-- [ ] **0.1.2** `package.json` raíz con npm workspaces (`apps/*`, `libs/*`) y las carpetas `apps/`, `libs/` e `infra/`. Comprobación: `npm install` en la raíz funciona.
-- [ ] **0.1.3** Prettier compartido en la raíz, con los scripts `format` y `format:check`.
-- [ ] **0.1.4** (ADR) Carpeta `docs/adr/` con plantilla, ADR-0001 "Registrar las decisiones de arquitectura" y ADR-0002 "Monorepo con npm workspaces, sin Nx".
+- [x] **0.1.1** Ficheros base de la raíz: ampliar `.gitignore` (`node_modules`, `dist`, `coverage`, `.env`), `.editorconfig`, `.nvmrc` con la versión LTS de Node y un `README.md` mínimo.
+- [x] **0.1.2** `package.json` raíz con npm workspaces (`apps/*`, `libs/*`) y las carpetas `apps/`, `libs/` e `infra/`. Comprobación: `npm install` en la raíz funciona.
+- [x] **0.1.3** Prettier compartido en la raíz, con los scripts `format` y `format:check`.
+- [x] **0.1.4** (ADR) Carpeta `docs/adr/` con plantilla, ADR-0001 "Registrar las decisiones de arquitectura" y ADR-0002 "Monorepo con npm workspaces, sin Nx".
 
 ### Fase 0.2 — API "hola mundo" (NestJS)
 
@@ -124,7 +125,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** Dockerfile multietapa, imágenes pequeñas y sin root, redes de Docker.
 
 - [ ] **1.1.1** Dockerfile multietapa de la API (compilar → imagen final ligera con usuario sin privilegios) y `.dockerignore`. Comprobación: `docker run` responde en `/health`.
-- [ ] **1.1.2** (ADR) Cómo se sirve el frontend estático y dónde viven las reglas de Caddy del proyecto (por ejemplo, un fichero del repositorio que el Caddy compartido importa). Se decide con las opciones delante.
+- [ ] **1.1.2** (ADR, Opus) Cómo se sirve el frontend estático y dónde viven las reglas de Caddy del proyecto (por ejemplo, un fichero del repositorio que el Caddy compartido importa). Se decide con las opciones delante.
 - [ ] **1.1.3** Empaquetar el build del cliente según el ADR anterior.
 - [ ] **1.1.4** `infra/docker-compose.prod.yml`: servicios sin puertos publicados, red interna y red externa `proxy`, PostgreSQL con volumen, límites de CPU y memoria. Comprobación: arranca en local junto a un Caddy de prueba.
 
@@ -135,7 +136,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **1.2.1** Inventario sin tocar nada: qué escucha en los puertos 80 y 443, cómo está desplegado el otro proyecto, versiones de Debian y Docker, RAM y disco libres. Conclusiones anotadas en `docs/`, sin datos sensibles.
 - [ ] **1.2.2** Seguridad básica, comprobando antes lo que ya esté hecho: SSH solo con clave, firewall (22, 80, 443) y actualizaciones automáticas. Con una segunda sesión SSH abierta para no quedarse fuera.
 - [ ] **1.2.3** Fichero de swap de 2 GB.
-- [ ] **1.2.4** Caddy compartido en `~/infra` con la red `proxy`, y el otro proyecto pasado detrás de él, con plan de vuelta atrás y en un momento de poco uso. Comprobación: el otro proyecto sigue funcionando con HTTPS.
+- [ ] **1.2.4** (Opus) Caddy compartido en `~/infra` con la red `proxy`, y el otro proyecto pasado detrás de él, con plan de vuelta atrás y en un momento de poco uso. Comprobación: el otro proyecto sigue funcionando con HTTPS.
 - [ ] **1.2.5** DNS: `sala15.antonvaldev.com` (dominio personal) apunta al VPS mientras no haya nombre comercial.
 
 ### Fase 1.3 — Primer despliegue a mano
@@ -172,7 +173,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 - [ ] **2.2.1** Modelo `users` según el apartado 5 (con el rol `creator` ★), todavía sin endpoints.
 - [ ] **2.2.2** Modelo `directors` + `director_translations`, con sus campos ★.
-- [ ] **2.2.3** Modelo `films` + `film_translations`, con los índices del apartado 5 y el índice GIN con `pg_trgm` sobre el título. Cambios respecto al apartado 5: `status` incluye `failed`, se añade `processing_error text null`, y `duration_seconds`, `poster_url` y `backdrop_url` admiten `null` (ver [Decisiones tomadas](#decisiones-tomadas)).
+- [ ] **2.2.3** (Opus) Modelo `films` + `film_translations`, con los índices del apartado 5 y el índice GIN con `pg_trgm` sobre el título. Cambios respecto al apartado 5: `status` incluye `failed`, se añade `processing_error text null`, y `duration_seconds`, `poster_url` y `backdrop_url` admiten `null` (ver [Decisiones tomadas](#decisiones-tomadas)).
 - [ ] **2.2.4** Relaciones `film_directors`, `film_genres` y `film_subtitles`.
 - [ ] **2.2.5** Tablas ★ sin código que las use: `tags` (con traducciones y `film_tags`, que lleva `position smallint null` para ordenar las colecciones), `credits`, `film_extras` (con traducciones), `premieres` (con traducciones) y `creator_invitations`. El documento las quiere desde el principio para que los extras no exijan migraciones costosas.
 - [ ] **2.2.6** Seed de desarrollo: unos 8 cortos y 3 directores ficticios, publicados, con textos en español (algunos también en inglés), pósters de relleno y la etiqueta `destacados` (tipo `collection`) en algunos de ellos. Comprobación: tras el seed, hay datos navegables.
@@ -181,7 +182,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** DTOs, validación, paginación, consultas con Prisma, tests de integración contra una base real.
 
-- [ ] **2.3.1** Convenciones de la API: DTOs documentados en Swagger, formato de errores y de paginación, y tipos de respuesta en `shared-types`.
+- [ ] **2.3.1** (Opus) Convenciones de la API: DTOs documentados en Swagger, formato de errores y de paginación, y tipos de respuesta en `shared-types`.
 - [ ] **2.3.2** (TDD) Reglas de dominio de los cortos: categoría obligatoria, de 1 a 3 géneros, y cuándo un corto es público (`published` con `published_at` ya pasado).
 - [ ] **2.3.3** `GET /films/:slug`: ficha con traducción y respaldo en español, directores, géneros, categoría y subtítulos disponibles. 404 si no es público.
 - [ ] **2.3.4** `GET /films` con filtros `category` y `genre`, paginación y orden.
@@ -217,10 +218,10 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **2.6.1** Hash de contraseñas con argon2 y un comando para crear el admin inicial: pide email y contraseña por consola; nada queda en Git.
 - [ ] **2.6.2** `POST /auth/login`: comprueba las credenciales y devuelve un access token JWT de 15 minutos. Mismo error para email inexistente y para contraseña incorrecta.
 - [ ] **2.6.3** Guard de JWT, decorador de roles y un `GET /me` mínimo.
-- [ ] **2.6.4** (TDD) Lógica de refresh tokens: guardado hasheado, rotación en cada uso y revocación de toda la familia si se reutiliza uno ya usado. Tabla `refresh_tokens`.
-- [ ] **2.6.5** `POST /auth/refresh` y `POST /auth/logout`, con la cookie `httpOnly` + `Secure` + `SameSite=Strict` limitada a `/api/v1/auth/refresh`.
+- [ ] **2.6.4** (TDD, Opus) Lógica de refresh tokens: guardado hasheado, rotación en cada uso y revocación de toda la familia si se reutiliza uno ya usado. Tabla `refresh_tokens`.
+- [ ] **2.6.5** (Opus) `POST /auth/refresh` y `POST /auth/logout`, con la cookie `httpOnly` + `Secure` + `SameSite=Strict` limitada a `/api/v1/auth/refresh`.
 - [ ] **2.6.6** (Añadida) Límite de intentos en `POST /auth/login` con `@nestjs/throttler`: el login es público desde esta etapa.
-- [ ] **2.6.7** Cliente: `AuthService` con el access token en memoria, e interceptor que añade el token y, ante un 401, refresca una sola vez y repite la petición.
+- [ ] **2.6.7** (Opus) Cliente: `AuthService` con el access token en memoria, e interceptor que añade el token y, ante un 401, refresca una sola vez y repite la petición.
 - [ ] **2.6.8** Cliente: página de login y guard de las rutas de admin.
 - [ ] **2.6.9** Playwright configurado y primer E2E crítico: el login (apartado 10). Los E2E se ejecutan en el CI al fusionar en `main`.
 
@@ -228,7 +229,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** autorización basada en políticas, tests de permisos, transacciones con Prisma.
 
-- [ ] **2.7.1** (TDD) Política única de permisos sobre los cortos: el admin puede todo y el propietario, solo lo suyo.
+- [ ] **2.7.1** (TDD, Opus) Política única de permisos sobre los cortos: el admin puede todo y el propietario, solo lo suyo.
 - [ ] **2.7.2** Admin de taxonomía: editar los textos de las categorías y CRUD de géneros con sus traducciones.
 - [ ] **2.7.3** Admin de directores: CRUD con traducciones y slug.
 - [ ] **2.7.4** Admin de cortos (1/2): crear (borrador, con `uploaded_by` = quien lo crea) y editar datos, categoría, géneros (1–3), directores y si es destacado (añade o quita la etiqueta `destacados`). Cada endpoint con su test de permisos.
@@ -238,7 +239,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** puertos y adaptadores con un caso sencillo, subida segura de ficheros.
 
-- [ ] **2.8.1** (ADR) Almacenamiento de ficheros: disco o MinIO para pósters y vídeos procesados (apartado 3), y almacenamiento S3 externo para los originales. Puerto `FileStorage` con adaptador local y otro falso para tests.
+- [ ] **2.8.1** (ADR, Opus) Almacenamiento de ficheros: disco o MinIO para pósters y vídeos procesados (apartado 3), y almacenamiento S3 externo para los originales. Puerto `FileStorage` con adaptador local y otro falso para tests.
 - [ ] **2.8.2** Subida de pósters, fondos y fotos de director en el admin: validación del tipo real y del tamaño, y nombre generado (nunca el que trae el fichero).
 - [ ] **2.8.3** Servir las imágenes en local y en producción a través de Caddy.
 
@@ -271,8 +272,8 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** arquitectura hexagonal, eventos de dominio, máquinas de estados.
 
-- [ ] **3.1.1** (ADR) Puerto `VideoProvider` (apartado 7), `FakeVideoProvider` y el evento de dominio "vídeo listo".
-- [ ] **3.1.2** (TDD) Máquina de estados del corto: `draft → processing → ready → published → archived`; `in_review` y `rejected` cuando el propietario no es admin. Los cortos de un admin se saltan la revisión. Si el procesado falla de forma definitiva, `processing → failed`, y desde `failed` se vuelve a `processing` (reintento o nuevo original). Para publicar hacen falta el póster y el vídeo listo.
+- [ ] **3.1.1** (ADR, Opus) Puerto `VideoProvider` (apartado 7), `FakeVideoProvider` y el evento de dominio "vídeo listo".
+- [ ] **3.1.2** (TDD, Opus) Máquina de estados del corto: `draft → processing → ready → published → archived`; `in_review` y `rejected` cuando el propietario no es admin. Los cortos de un admin se saltan la revisión. Si el procesado falla de forma definitiva, `processing → failed`, y desde `failed` se vuelve a `processing` (reintento o nuevo original). Para publicar hacen falta el póster y el vídeo listo.
 - [ ] **3.1.3** Endpoints de admin para publicar y archivar, y los de revisión preparados para los cineastas, usando la política de permisos.
 
 ### Fase 3.2 — Originales y subida
@@ -280,7 +281,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** almacenamiento compatible con S3, URLs prefirmadas, por qué el fichero no pasa por la API.
 
 - [ ] **3.2.1** (Decisión) MinIO en el Docker Compose local como sustituto del almacenamiento externo de originales, y adaptador S3. El mismo código servirá para OVHcloud u otro proveedor.
-- [ ] **3.2.2** Subida del original con URL prefirmada: el navegador sube directamente al almacenamiento y, al terminar, la API pasa el corto a `processing` y encola el trabajo.
+- [ ] **3.2.2** (Opus) Subida del original con URL prefirmada: el navegador sube directamente al almacenamiento y, al terminar, la API pasa el corto a `processing` y encola el trabajo.
 - [ ] **3.2.3** Admin: subida del vídeo con barra de progreso.
 - [ ] **3.2.4** Subida multiparte para originales grandes (una subida simple tiene límite: 5 GB en AWS S3). Puede esperar si los cortos de la demo son pequeños.
 
@@ -291,15 +292,15 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **3.3.1** pg-boss: módulo `jobs`, arranque y un trabajo de prueba con su test de integración.
 - [ ] **3.3.2** (TDD) Argumentos de ffmpeg como funciones puras: HLS en 360p, 720p y 1080p sin ampliar por encima del original, preview MP4 sin audio y miniatura.
 - [ ] **3.3.3** Ejecución de ffmpeg y ffprobe (duración) como proceso hijo, probada con un vídeo de 2 segundos. ffmpeg instalado en la imagen Docker.
-- [ ] **3.3.4** Trabajo de transcodificación completo: copia temporal del original, ffmpeg, guardar HLS, preview y miniatura, borrar la copia temporal y emitir "vídeo listo" (se guardan `video_asset_id` y `duration_seconds`, y el corto pasa a `ready`). Si falla cuando pg-boss ya agotó los reintentos, el corto pasa a `failed` con el motivo en `processing_error`, y el admin puede reintentarlo.
+- [ ] **3.3.4** (Opus) Trabajo de transcodificación completo: copia temporal del original, ffmpeg, guardar HLS, preview y miniatura, borrar la copia temporal y emitir "vídeo listo" (se guardan `video_asset_id` y `duration_seconds`, y el corto pasa a `ready`). Si falla cuando pg-boss ya agotó los reintentos, el corto pasa a `failed` con el motivo en `processing_error`, y el admin puede reintentarlo.
 - [ ] **3.3.5** El worker en su propio contenedor (misma imagen, otro comando) con la CPU limitada, para que ffmpeg no ralentice la API.
 
 ### Fase 3.4 — Reproducción protegida
 
 **Conceptos:** firmas HMAC, comparación en tiempo constante, `forward_auth` de Caddy.
 
-- [ ] **3.4.1** (TDD) Firma y verificación de URLs con HMAC y caducidad. La firma va en la ruta y no en la query: hls.js pide los fragmentos con rutas relativas y la query se perdería.
-- [ ] **3.4.2** Endpoint de verificación para `forward_auth` (solo HMAC, sin base de datos) y `POST /films/:id/playback`, que de momento solo exige que el corto sea público.
+- [ ] **3.4.1** (TDD, Opus) Firma y verificación de URLs con HMAC y caducidad. La firma va en la ruta y no en la query: hls.js pide los fragmentos con rutas relativas y la query se perdería.
+- [ ] **3.4.2** (Opus) Endpoint de verificación para `forward_auth` (solo HMAC, sin base de datos) y `POST /films/:id/playback`, que de momento solo exige que el corto sea público.
 - [ ] **3.4.3** Caddy en el Docker Compose local, sirviendo `/media` con `forward_auth`. Comprobación con `curl`: firma válida → 200; inválida o caducada → 403.
 - [ ] **3.4.4** `GET /films/:id/preview`: URL pública del clip de preview.
 
@@ -381,7 +382,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** una regla de negocio en un solo sitio.
 
 - [ ] **5.1.1** (TDD) `hasAccess(subscription)`: `active`, `trialing` y `past_due` dan acceso; el resto de estados y la ausencia de suscripción, no.
-- [ ] **5.1.2** (TDD) Decisión de reproducción en un solo sitio: combina `hasAccess()`, el corto gratuito y el rol admin, y devuelve el `access_type` (`paid`, `trial`, `free`, `staff`) que se guarda en la sesión.
+- [ ] **5.1.2** (TDD, Opus) Decisión de reproducción en un solo sitio: combina `hasAccess()`, el corto gratuito y el rol admin, y devuelve el `access_type` (`paid`, `trial`, `free`, `staff`) que se guarda en la sesión.
 - [ ] **5.1.3** Modelos `plans`, `subscriptions` y `stripe_events`.
 
 ### Fase 5.2 — Planes y checkout
@@ -397,9 +398,9 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** firma de webhooks, idempotencia, por qué no se confía en el orden de los eventos.
 
-- [ ] **5.3.1** `POST /webhooks/stripe` con el cuerpo sin procesar y verificación de la firma. Test con un evento firmado con el secreto de test.
-- [ ] **5.3.2** Idempotencia con `stripe_events`: un evento repetido se ignora.
-- [ ] **5.3.3** `customer.subscription.*`: se pide la suscripción actual a Stripe y se guarda (upsert por `stripe_subscription_id`).
+- [ ] **5.3.1** (Opus) `POST /webhooks/stripe` con el cuerpo sin procesar y verificación de la firma. Test con un evento firmado con el secreto de test.
+- [ ] **5.3.2** (Opus) Idempotencia con `stripe_events`: un evento repetido se ignora.
+- [ ] **5.3.3** (Opus) `customer.subscription.*`: se pide la suscripción actual a Stripe y se guarda (upsert por `stripe_subscription_id`).
 - [ ] **5.3.4** `invoice.payment_failed` (email al usuario) e `invoice.paid` (confirmar la renovación).
 - [ ] **5.3.5** Pruebas manuales con Stripe CLI, documentadas en el README.
 
@@ -427,8 +428,8 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 - [ ] **6.1.1** `DELETE /me`: marca `deleted_at`, programa la cancelación en Stripe al final del periodo pagado y cierra las sesiones.
 - [ ] **6.1.2** `POST /me/reactivate` dentro de los 30 días (también ofrecido al iniciar sesión), deshaciendo la cancelación en Stripe.
-- [ ] **6.1.3** (TDD) Anonimización en una transacción, con un test de integración que comprueba cada efecto del apartado 13.
-- [ ] **6.1.4** (Decisión) Tarea programada diaria (pg-boss): anonimiza las cuentas que superan los 30 días, borra el cliente de Stripe y anota la anonimización fuera de la base de datos (dónde, se decide junto con el almacenamiento de originales), para reaplicarla si se restaura una copia.
+- [ ] **6.1.3** (TDD, Opus) Anonimización en una transacción, con un test de integración que comprueba cada efecto del apartado 13.
+- [ ] **6.1.4** (Decisión, Opus) Tarea programada diaria (pg-boss): anonimiza las cuentas que superan los 30 días, borra el cliente de Stripe y anota la anonimización fuera de la base de datos (dónde, se decide junto con el almacenamiento de originales), para reaplicarla si se restaura una copia.
 - [ ] **6.1.5** Cliente: eliminar cuenta con confirmación, aviso de "pendiente de eliminar" y reactivar.
 
 ### Fase 6.2 — Exportar datos
@@ -445,15 +446,15 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 - [ ] **6.4.1** Sentry en la API y en el cliente, sin enviar datos personales.
 - [ ] **6.4.2** Monitor de disponibilidad de `/health` fuera del VPS, para que avise también si el VPS cae.
-- [ ] **6.4.3** (VPS, Decisión) Copias de seguridad: `pg_dump` diario y copia de los ficheros de vídeo fuera del VPS, con retención de 30 días.
-- [ ] **6.4.4** Probar la restauración en local: restaurar una copia y reaplicar las anonimizaciones. Procedimiento documentado.
+- [ ] **6.4.3** (VPS, Decisión, Opus) Copias de seguridad: `pg_dump` diario y copia de los ficheros de vídeo fuera del VPS, con retención de 30 días.
+- [ ] **6.4.4** (Opus) Probar la restauración en local: restaurar una copia y reaplicar las anonimizaciones. Procedimiento documentado.
 
 ### Fase 6.5 — Cierre de la demo
 
 - [ ] **6.5.1** (Decisión) Slug definitivo de la categoría "Cortometrajes" (propuesta 6), con migración de datos si cambia.
 - [ ] **6.5.2** Borradores de la interfaz en inglés, euskera, catalán y gallego, marcados como pendientes de revisión (propuesta 4). Cada idioma se activa en `locales` cuando está revisado.
 - [ ] **6.5.3** Accesibilidad: revisión de las páginas principales con herramientas automáticas (axe, Lighthouse) y con teclado, y arreglos.
-- [ ] **6.5.4** (Añadida) Política de seguridad de contenidos (CSP) completa en Caddy, con los orígenes que ya se conocen (Stripe, Sentry, los `blob:` de hls.js), y revisión de cookies y CORS. Las cabeceras básicas están desde la 1.3.2.
+- [ ] **6.5.4** (Añadida, Opus) Política de seguridad de contenidos (CSP) completa en Caddy, con los orígenes que ya se conocen (Stripe, Sentry, los `blob:` de hls.js), y revisión de cookies y CORS. Las cabeceras básicas están desde la 1.3.2.
 - [ ] **6.5.5** README de la demo para el portfolio: qué es, arquitectura, decisiones (ADRs) y capturas.
 
 ## Etapa 7 — Apps
@@ -466,8 +467,8 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 - [ ] **7.1.1** (Decisión) `npx cap add android` y la app en el emulador. El identificador de la app (`appId`) no se puede cambiar después de publicar: depende del nombre comercial.
 - [ ] **7.1.2** En nativo, la API se llama con URL absoluta; CORS para el origen de Capacitor.
-- [ ] **7.1.3** API: refresh token en el cuerpo de la petición para las apps (`platform` android o ios), con tests.
-- [ ] **7.1.4** Cliente: refresh token en el almacenamiento seguro del sistema (Keystore y Keychain) mediante un plugin.
+- [ ] **7.1.3** (Opus) API: refresh token en el cuerpo de la petición para las apps (`platform` android o ios), con tests.
+- [ ] **7.1.4** (Opus) Cliente: refresh token en el almacenamiento seguro del sistema (Keystore y Keychain) mediante un plugin.
 - [ ] **7.1.5** Ocultar registro, pago y admin en las apps, y revisar que no quede ningún texto que invite a pagar (apartado 9).
 - [ ] **7.1.6** Preview móvil: reproducir el elemento centrado al parar el scroll, o con pulsación larga.
 - [ ] **7.1.7** Comprobar la reproducción HLS y los subtítulos en el WebView de Android.
