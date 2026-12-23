@@ -85,7 +85,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** módulos, controladores y proveedores de NestJS; inyección de dependencias; tests con Supertest.
 
 - [x] **0.2.1** Generar `apps/api` con el CLI de Nest dentro del workspace, con Oxlint y Vitest, que son los que trae el CLI de Nest 12 (proyecto ESM). Se retira lo que no se necesita: la telemetría `@nestjs/observe`, `@nestjs/mau`, los ficheros para agentes y el README generados. Revisión guiada de lo que genera.
-- [ ] **0.2.2** Prefijo global `/api/v1` y `GET /api/v1/health` → `{ status: "ok" }`, con su test (Supertest).
+- [x] **0.2.2** Prefijo global `/api/v1` y `GET /api/v1/health` → `{ status: "ok" }`, con su test (Supertest).
 - [ ] **0.2.3** (Añadida) Configuración tipada con `@nestjs/config`: las variables de entorno se validan al arrancar y la API no arranca si falta alguna. `.env.example` sin valores reales.
 - [ ] **0.2.4** Documentación automática con Swagger en `/api/docs`.
 
