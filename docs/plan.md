@@ -84,7 +84,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** módulos, controladores y proveedores de NestJS; inyección de dependencias; tests con Supertest.
 
-- [ ] **0.2.1** Generar `apps/api` con el CLI de Nest dentro del workspace, con su ESLint. Revisión guiada de lo que genera.
+- [x] **0.2.1** Generar `apps/api` con el CLI de Nest dentro del workspace, con Oxlint y Vitest, que son los que trae el CLI de Nest 12 (proyecto ESM). Se retira lo que no se necesita: la telemetría `@nestjs/observe`, `@nestjs/mau`, los ficheros para agentes y el README generados. Revisión guiada de lo que genera.
 - [ ] **0.2.2** Prefijo global `/api/v1` y `GET /api/v1/health` → `{ status: "ok" }`, con su test (Supertest).
 - [ ] **0.2.3** (Añadida) Configuración tipada con `@nestjs/config`: las variables de entorno se validan al arrancar y la API no arranca si falta alguna. `.env.example` sin valores reales.
 - [ ] **0.2.4** Documentación automática con Swagger en `/api/docs`.
@@ -533,6 +533,7 @@ El orden lo decide el promotor (apartado 16). El documento recomienda empezar po
 | 23/12/2026 | `duration_seconds`, `poster_url` y `backdrop_url` admiten `null`, porque un borrador no los tiene. Publicar exige póster y vídeo listo. El fondo es opcional: si falta, se usa la miniatura del vídeo                                             | 2.2.3, 2.5.3 y 3.1.2               |
 | 23/12/2026 | "Destacados": etiqueta `collection` con slug `destacados`, `position` en `film_tags` (también para las sesiones temáticas) y casilla "Destacado" en el formulario del admin                                                                       | 2.2.5, 2.2.6, 2.3.6, 2.7.4 y 2.9.2 |
 | 23/12/2026 | Dominio de la demo: `sala15.antonvaldev.com`. Se descartan sslip.io y nip.io: no están en la Public Suffix List, así que comparten con todos sus usuarios el límite de certificados de Let's Encrypt                                              | 1.2.5 y 4.7.1                      |
+| 23/12/2026 | API con Oxlint y Vitest (los de serie del CLI de Nest 12) en lugar de ESLint y Jest. Sin `@nestjs/observe`: envía telemetría a un servicio externo, incompatible con el criterio de RGPD. El cliente Angular sigue con angular-eslint             | 0.2.1, 0.5.1 y 0.5.2               |
 | 23/12/2026 | iOS: acceso puntual a un Mac, y compilar en la nube como alternativa. Se decide al llegar                                                                                                                                                         | 7.2.1                              |
 
 ## Huecos del documento detectados al planificar
