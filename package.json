@@ -1,0 +1,13 @@
+{
+  "name": "sala-15",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Streaming platform for short films",
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  }
+}
