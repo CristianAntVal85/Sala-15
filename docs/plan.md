@@ -1,15 +1,14 @@
 # Plan de implementación — Sala 15
 
-> Basado en `docs/documentacion-plataforma-cortometrajes.md` (versión 0.3, borrador) · Creado el 22/12/2026
+> Basado en `docs/documentacion-plataforma-cortometrajes.md` (versión 0.3, borrador) · Creado el 22/12/2026 · Actualizado el 23/12/2026
 >
 > Plan vivo: se actualiza cuando llegan decisiones del promotor o cuando una tarea resulta mayor de lo previsto.
-
 
 ## Cómo usar este plan
 
 ### Estructura
 
-- **Etapas** (0–9): las mismas fases del apartado 14 del documento. Aquí se llaman *etapas* para no confundirlas con las fases cortas.
+- **Etapas** (0–9): las mismas fases del apartado 14 del documento. Aquí se llaman _etapas_ para no confundirlas con las fases cortas.
 - **Fases**: bloques cortos dentro de cada etapa. Cada fase es **una rama `feature/...` y un pull request**.
 - **Tareas**: la unidad de trabajo. Cada tarea es **un commit** (Conventional Commits) que se puede revisar de una sentada.
 
@@ -31,18 +30,17 @@ Al terminar cada fase: pull request, CI en verde y fusión en `main`. La fusión
 
 ### Marcas
 
-| Marca | Significado |
-| - | - |
-| (TDD) | Se empieza por el test |
-| (VPS) | Se trabaja en el servidor. Lo haces tú, o yo con tu autorización expresa en esa sesión |
-| (ADR) | Termina con un registro de decisión en `docs/adr/` |
-| (Decisión) | Depende de una decisión pendiente: ver [Decisiones que bloquean tareas](#decisiones-que-bloquean-tareas) |
-| (Añadida) | No está en el documento; se propone por buenas prácticas: ver [Tareas añadidas](#tareas-añadidas-que-no-están-en-el-documento) |
+| Marca      | Significado                                                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| (TDD)      | Se empieza por el test                                                                                                       |
+| (VPS)      | Se trabaja en el servidor. Lo haces tú, o yo con tu autorización expresa en esa sesión                                       |
+| (ADR)      | Termina con un registro de decisión en `docs/adr/`                                                                           |
+| (Decisión) | Depende de una decisión pendiente: ver [Decisiones que bloquean tareas](#decisiones-que-bloquean-tareas)                     |
+| (Añadida)  | No está en el documento; se añade por buenas prácticas: ver [Tareas añadidas](#tareas-añadidas-que-no-están-en-el-documento) |
 
 ### Nivel de detalle
 
 Las etapas 0 a 7 están detalladas tarea a tarea. Las etapas 8 y 9 están en esbozo, porque su orden depende del promotor, y se detallan al llegar. Es lo que haría una persona: planificar en detalle lo cercano y a grandes rasgos lo lejano.
-
 
 ## Desviaciones respecto al apartado 14
 
@@ -53,22 +51,20 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 3. **La máquina de estados de los cortos va en la etapa 3.** Sin vídeo no existen `processing` ni `ready`. En la etapa 2, los cortos publicados vienen de los datos de prueba (seed) y el admin crea borradores.
 4. **Reproducir exige sesión desde la etapa 4.** En la etapa 3 cualquiera puede reproducir (todo es gratis). En la etapa 4 llegan las sesiones de reproducción, que necesitan un usuario. El bloqueo por suscripción llega en la etapa 5, como dice el documento.
 
-
 ## Mapa del plan
 
-| Etapa | Fases | Resultado |
-| - | - | - |
-| [0. Cimientos](#etapa-0--cimientos) | 0.1–0.5 | El proyecto arranca y el CI pasa |
-| [1. Esqueleto desplegado](#etapa-1--esqueleto-desplegado) | 1.1–1.4 | Un enlace público que funciona |
-| [2. Catálogo](#etapa-2--catálogo) | 2.1–2.10 | Catálogo navegable en los idiomas activos, con admin protegido |
-| [3. Vídeo](#etapa-3--vídeo) | 3.1–3.6 | Se ven cortos (todos gratis por ahora) |
-| [4. Usuarios](#etapa-4--usuarios) | 4.1–4.7 | Cuentas y "continuar viendo" |
-| [5. Pagos](#etapa-5--pagos) | 5.1–5.5 | Suscripción funcional |
-| [6. Cuenta y RGPD](#etapa-6--cuenta-y-rgpd) | 6.1–6.5 | **Demo pública completa** |
-| [7. Apps](#etapa-7--apps) | 7.1–7.2 | Apps en las tiendas |
-| [8. Extras](#etapa-8--extras-esbozo) | Esbozo | Diferenciación |
-| [9. Cineastas](#etapa-9--cineastas-esbozo) | Esbozo | Cineastas invitados suben sus cortos |
-
+| Etapa                                                     | Fases    | Resultado                                                      |
+| --------------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| [0. Cimientos](#etapa-0--cimientos)                       | 0.1–0.5  | El proyecto arranca y el CI pasa                               |
+| [1. Esqueleto desplegado](#etapa-1--esqueleto-desplegado) | 1.1–1.4  | Un enlace público que funciona                                 |
+| [2. Catálogo](#etapa-2--catálogo)                         | 2.1–2.10 | Catálogo navegable en los idiomas activos, con admin protegido |
+| [3. Vídeo](#etapa-3--vídeo)                               | 3.1–3.6  | Se ven cortos (todos gratis por ahora)                         |
+| [4. Usuarios](#etapa-4--usuarios)                         | 4.1–4.7  | Cuentas y "continuar viendo"                                   |
+| [5. Pagos](#etapa-5--pagos)                               | 5.1–5.5  | Suscripción funcional                                          |
+| [6. Cuenta y RGPD](#etapa-6--cuenta-y-rgpd)               | 6.1–6.5  | **Demo pública completa**                                      |
+| [7. Apps](#etapa-7--apps)                                 | 7.1–7.2  | Apps en las tiendas                                            |
+| [8. Extras](#etapa-8--extras-esbozo)                      | Esbozo   | Diferenciación                                                 |
+| [9. Cineastas](#etapa-9--cineastas-esbozo)                | Esbozo   | Cineastas invitados suben sus cortos                           |
 
 ## Etapa 0 — Cimientos
 
@@ -106,7 +102,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** paquetes internos del workspace, Docker Compose, Prisma, Testcontainers.
 
 - [ ] **0.4.1** `libs/shared-types` con el primer tipo compartido (`HealthResponse`), importado desde la API y desde el cliente.
-- [ ] **0.4.2** `infra/docker-compose.yml` con PostgreSQL (volumen persistente y *healthcheck*). Comprobación: conectar con `psql`.
+- [ ] **0.4.2** `infra/docker-compose.yml` con PostgreSQL (volumen persistente y _healthcheck_). Comprobación: conectar con `psql`.
 - [ ] **0.4.3** Prisma en la API: `schema.prisma` sin modelos, `PrismaService` como proveedor de Nest, y `/health` comprueba también la base de datos.
 - [ ] **0.4.4** Base de los tests de integración con Testcontainers: levanta un PostgreSQL desechable, aplica las migraciones y prueba `/health`. Todos los tests de integración posteriores usarán esta base.
 
@@ -118,7 +114,6 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **0.5.2** Workflow `ci.yml` en cada pull request y en cada push a `main`: `npm ci`, lint, `format:check`, tests unitarios y build.
 - [ ] **0.5.3** Job de tests de integración en el CI (Testcontainers usa el Docker del runner).
 - [ ] **0.5.4** (Añadida) Proteger `main`: solo por pull request y con el CI en verde. En repositorios privados requiere GitHub Pro (incluido en el GitHub Student Developer Pack); comprobarlo al llegar. Si no está disponible, la regla se cumple por disciplina.
-
 
 ## Etapa 1 — Esqueleto desplegado
 
@@ -141,14 +136,14 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **1.2.2** Seguridad básica, comprobando antes lo que ya esté hecho: SSH solo con clave, firewall (22, 80, 443) y actualizaciones automáticas. Con una segunda sesión SSH abierta para no quedarse fuera.
 - [ ] **1.2.3** Fichero de swap de 2 GB.
 - [ ] **1.2.4** Caddy compartido en `~/infra` con la red `proxy`, y el otro proyecto pasado detrás de él, con plan de vuelta atrás y en un momento de poco uso. Comprobación: el otro proyecto sigue funcionando con HTTPS.
-- [ ] **1.2.5** (Decisión) DNS: un subdominio provisional que apunta al VPS mientras no haya nombre comercial.
+- [ ] **1.2.5** DNS: `sala15.antonvaldev.com` (dominio personal) apunta al VPS mientras no haya nombre comercial.
 
 ### Fase 1.3 — Primer despliegue a mano
 
 **Conceptos:** GitHub Container Registry, tokens de solo lectura, ciclo completo de un despliegue. Se hace a mano primero porque automatizar algo que nunca se ha hecho a mano obliga a depurar dos cosas a la vez.
 
 - [ ] **1.3.1** Publicar la imagen en GitHub Container Registry desde el PC y autenticar el VPS en el registro con un token de solo lectura (`read:packages`).
-- [ ] **1.3.2** (VPS) Desplegar a mano en `~/sala15` (compose y `.env` de producción) y añadir el sitio al Caddy compartido. Comprobación: el subdominio muestra el cliente y `/api/v1/health` responde.
+- [ ] **1.3.2** (VPS) Desplegar a mano en `~/sala15` (compose y `.env` de producción) y añadir el sitio al Caddy compartido con las cabeceras de seguridad básicas (Añadida): HSTS, `X-Content-Type-Options: nosniff` y `Content-Security-Policy: frame-ancestors 'none'`. Comprobación: el subdominio muestra el cliente, `/api/v1/health` responde y `curl -I` muestra las cabeceras.
 
 ### Fase 1.4 — Despliegue automático
 
@@ -157,7 +152,6 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **1.4.1** Workflow de despliegue: en cada push a `main`, tras los tests, construir y publicar las imágenes en GHCR con la etiqueta del commit.
 - [ ] **1.4.2** Paso de despliegue por SSH con una clave dedicada solo a esto: `docker compose pull && docker compose up -d`, migraciones (`prisma migrate deploy`) y comprobación de `/health`.
 - [ ] **1.4.3** Documentar en el README cómo se despliega y cómo volver a la versión anterior (desplegar la etiqueta de imagen anterior). Comprobación: un cambio pequeño fusionado en `main` aparece en la demo sin intervenir.
-
 
 ## Etapa 2 — Catálogo
 
@@ -178,10 +172,10 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 - [ ] **2.2.1** Modelo `users` según el apartado 5 (con el rol `creator` ★), todavía sin endpoints.
 - [ ] **2.2.2** Modelo `directors` + `director_translations`, con sus campos ★.
-- [ ] **2.2.3** Modelo `films` + `film_translations`, con los índices del apartado 5 y el índice GIN con `pg_trgm` sobre el título.
+- [ ] **2.2.3** Modelo `films` + `film_translations`, con los índices del apartado 5 y el índice GIN con `pg_trgm` sobre el título. Cambios respecto al apartado 5: `status` incluye `failed`, se añade `processing_error text null`, y `duration_seconds`, `poster_url` y `backdrop_url` admiten `null` (ver [Decisiones tomadas](#decisiones-tomadas)).
 - [ ] **2.2.4** Relaciones `film_directors`, `film_genres` y `film_subtitles`.
-- [ ] **2.2.5** Tablas ★ sin código que las use: `tags` (con traducciones y `film_tags`), `credits`, `film_extras` (con traducciones), `premieres` (con traducciones) y `creator_invitations`. El documento las quiere desde el principio para que los extras no exijan migraciones costosas.
-- [ ] **2.2.6** Seed de desarrollo: unos 8 cortos y 3 directores ficticios, publicados, con textos en español (algunos también en inglés) y pósters de relleno. Comprobación: tras el seed, hay datos navegables.
+- [ ] **2.2.5** Tablas ★ sin código que las use: `tags` (con traducciones y `film_tags`, que lleva `position smallint null` para ordenar las colecciones), `credits`, `film_extras` (con traducciones), `premieres` (con traducciones) y `creator_invitations`. El documento las quiere desde el principio para que los extras no exijan migraciones costosas.
+- [ ] **2.2.6** Seed de desarrollo: unos 8 cortos y 3 directores ficticios, publicados, con textos en español (algunos también en inglés), pósters de relleno y la etiqueta `destacados` (tipo `collection`) en algunos de ellos. Comprobación: tras el seed, hay datos navegables.
 
 ### Fase 2.3 — API pública del catálogo
 
@@ -192,7 +186,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **2.3.3** `GET /films/:slug`: ficha con traducción y respaldo en español, directores, géneros, categoría y subtítulos disponibles. 404 si no es público.
 - [ ] **2.3.4** `GET /films` con filtros `category` y `genre`, paginación y orden.
 - [ ] **2.3.5** Búsqueda por título (`q=`) con `pg_trgm`.
-- [ ] **2.3.6** (Decisión) `GET /home` con las filas de la portada: novedades, por categoría, por género y destacados. "Destacados" no tiene campo en el modelo; propuesta: una etiqueta de tipo `collection`.
+- [ ] **2.3.6** `GET /home` con las filas de la portada: novedades, por categoría, por género y destacados. "Destacados" son los cortos con la etiqueta `collection` de slug `destacados`, ordenados por `position` y, si no la tienen, por fecha de publicación.
 - [ ] **2.3.7** `GET /directors/:slug`: ficha básica con biografía, foto y cortos publicados.
 
 ### Fase 2.4 — Base del frontend
@@ -207,13 +201,13 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 ### Fase 2.5 — Páginas públicas
 
-**Conceptos:** patrón contenedor-presentacional, entradas y salidas de componentes, query params como estado, *debounce*.
+**Conceptos:** patrón contenedor-presentacional, entradas y salidas de componentes, query params como estado, _debounce_.
 
 - [ ] **2.5.1** Componentes presentacionales `film-card` y `film-row`, con sus tests ("con estas entradas, muestran esto").
 - [ ] **2.5.2** Portada: consume `/home` y pinta las filas.
-- [ ] **2.5.3** Ficha del corto (`/:locale/film/:slug`), con el botón "Ver" desactivado hasta la etapa 3.
+- [ ] **2.5.3** Ficha del corto (`/:locale/film/:slug`), con el botón "Ver" desactivado hasta la etapa 3. El fondo es opcional: desde la etapa 3, si falta, se usa la miniatura del vídeo.
 - [ ] **2.5.4** Catálogo (`/:locale/browse`) con filtros de categoría y género guardados en la URL, y paginación.
-- [ ] **2.5.5** Búsqueda por título con *debounce* dentro del catálogo.
+- [ ] **2.5.5** Búsqueda por título con _debounce_ dentro del catálogo.
 - [ ] **2.5.6** Ficha básica del director (`/:locale/director/:slug`).
 
 ### Fase 2.6 — Login del administrador (adelantado)
@@ -225,9 +219,10 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **2.6.3** Guard de JWT, decorador de roles y un `GET /me` mínimo.
 - [ ] **2.6.4** (TDD) Lógica de refresh tokens: guardado hasheado, rotación en cada uso y revocación de toda la familia si se reutiliza uno ya usado. Tabla `refresh_tokens`.
 - [ ] **2.6.5** `POST /auth/refresh` y `POST /auth/logout`, con la cookie `httpOnly` + `Secure` + `SameSite=Strict` limitada a `/api/v1/auth/refresh`.
-- [ ] **2.6.6** Cliente: `AuthService` con el access token en memoria, e interceptor que añade el token y, ante un 401, refresca una sola vez y repite la petición.
-- [ ] **2.6.7** Cliente: página de login y guard de las rutas de admin.
-- [ ] **2.6.8** Playwright configurado y primer E2E crítico: el login (apartado 10). Los E2E se ejecutan en el CI al fusionar en `main`.
+- [ ] **2.6.6** (Añadida) Límite de intentos en `POST /auth/login` con `@nestjs/throttler`: el login es público desde esta etapa.
+- [ ] **2.6.7** Cliente: `AuthService` con el access token en memoria, e interceptor que añade el token y, ante un 401, refresca una sola vez y repite la petición.
+- [ ] **2.6.8** Cliente: página de login y guard de las rutas de admin.
+- [ ] **2.6.9** Playwright configurado y primer E2E crítico: el login (apartado 10). Los E2E se ejecutan en el CI al fusionar en `main`.
 
 ### Fase 2.7 — Permisos y API de administración
 
@@ -236,7 +231,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **2.7.1** (TDD) Política única de permisos sobre los cortos: el admin puede todo y el propietario, solo lo suyo.
 - [ ] **2.7.2** Admin de taxonomía: editar los textos de las categorías y CRUD de géneros con sus traducciones.
 - [ ] **2.7.3** Admin de directores: CRUD con traducciones y slug.
-- [ ] **2.7.4** Admin de cortos (1/2): crear (borrador, con `uploaded_by` = quien lo crea) y editar datos, categoría, géneros (1–3) y directores. Cada endpoint con su test de permisos.
+- [ ] **2.7.4** Admin de cortos (1/2): crear (borrador, con `uploaded_by` = quien lo crea) y editar datos, categoría, géneros (1–3), directores y si es destacado (añade o quita la etiqueta `destacados`). Cada endpoint con su test de permisos.
 - [ ] **2.7.5** Admin de cortos (2/2): traducciones por idioma, guardadas en una transacción.
 
 ### Fase 2.8 — Imágenes
@@ -252,7 +247,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** formularios reactivos, validaciones, formularios con pestañas por idioma.
 
 - [ ] **2.9.1** Layout del admin (solo web) y listado de cortos con su estado.
-- [ ] **2.9.2** Formulario de corto: datos, categoría, géneros (1–3) y directores.
+- [ ] **2.9.2** Formulario de corto: datos, categoría, géneros (1–3), directores y la casilla "Destacado".
 - [ ] **2.9.3** Traducciones del corto por idioma (título y sinopsis), con el español obligatorio.
 - [ ] **2.9.4** Subida del póster y del fondo desde el formulario.
 - [ ] **2.9.5** Admin de directores: listado, formulario, foto y biografía por idioma.
@@ -268,7 +263,6 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **2.10.4** (TDD) `sitemap.xml` generado desde la base de datos, con las versiones de cada página en los idiomas activos, y `robots.txt`.
 - [ ] **2.10.5** Título y metaetiquetas actualizados también al navegar dentro de la SPA.
 
-
 ## Etapa 3 — Vídeo
 
 **Resultado:** se ven cortos en la demo (todos gratis por ahora).
@@ -278,7 +272,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** arquitectura hexagonal, eventos de dominio, máquinas de estados.
 
 - [ ] **3.1.1** (ADR) Puerto `VideoProvider` (apartado 7), `FakeVideoProvider` y el evento de dominio "vídeo listo".
-- [ ] **3.1.2** (TDD) Máquina de estados del corto: `draft → processing → ready → published → archived`; `in_review` y `rejected` cuando el propietario no es admin. Los cortos de un admin se saltan la revisión.
+- [ ] **3.1.2** (TDD) Máquina de estados del corto: `draft → processing → ready → published → archived`; `in_review` y `rejected` cuando el propietario no es admin. Los cortos de un admin se saltan la revisión. Si el procesado falla de forma definitiva, `processing → failed`, y desde `failed` se vuelve a `processing` (reintento o nuevo original). Para publicar hacen falta el póster y el vídeo listo.
 - [ ] **3.1.3** Endpoints de admin para publicar y archivar, y los de revisión preparados para los cineastas, usando la política de permisos.
 
 ### Fase 3.2 — Originales y subida
@@ -297,7 +291,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **3.3.1** pg-boss: módulo `jobs`, arranque y un trabajo de prueba con su test de integración.
 - [ ] **3.3.2** (TDD) Argumentos de ffmpeg como funciones puras: HLS en 360p, 720p y 1080p sin ampliar por encima del original, preview MP4 sin audio y miniatura.
 - [ ] **3.3.3** Ejecución de ffmpeg y ffprobe (duración) como proceso hijo, probada con un vídeo de 2 segundos. ffmpeg instalado en la imagen Docker.
-- [ ] **3.3.4** (Decisión) Trabajo de transcodificación completo: copia temporal del original, ffmpeg, guardar HLS, preview y miniatura, borrar la copia temporal y emitir "vídeo listo" (se guardan `video_asset_id` y `duration_seconds`, y el corto pasa a `ready`). El modelo no tiene un estado de error: hay que decidir qué pasa si falla.
+- [ ] **3.3.4** Trabajo de transcodificación completo: copia temporal del original, ffmpeg, guardar HLS, preview y miniatura, borrar la copia temporal y emitir "vídeo listo" (se guardan `video_asset_id` y `duration_seconds`, y el corto pasa a `ready`). Si falla cuando pg-boss ya agotó los reintentos, el corto pasa a `failed` con el motivo en `processing_error`, y el admin puede reintentarlo.
 - [ ] **3.3.5** El worker en su propio contenedor (misma imagen, otro comando) con la CPU limitada, para que ffmpeg no ralentice la API.
 
 ### Fase 3.4 — Reproducción protegida
@@ -323,7 +317,6 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **3.6.1** (Decisión) Almacenamiento externo de originales elegido, con bucket y credenciales en el `.env` del VPS. Si aún no hay decisión, alternativa temporal para la demo: los pocos originales, pequeños, en un MinIO del VPS, para migrarlos después.
 - [ ] **3.6.2** (VPS) Worker, volumen de media y `forward_auth` en el Caddy compartido.
 - [ ] **3.6.3** Subir 2 o 3 cortos con licencia Creative Commons (por ejemplo, las películas abiertas de Blender) con la atribución que exige su licencia. Comprobación: se reproducen en la demo.
-
 
 ## Etapa 4 — Usuarios
 
@@ -352,7 +345,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **4.3.1** `POST /auth/forgot-password`, que responde siempre lo mismo, exista o no el email.
 - [ ] **4.3.2** `POST /auth/reset-password`: token de un uso, nueva contraseña y cierre de todas las sesiones del usuario.
 - [ ] **4.3.3** Cliente: páginas "He olvidado mi contraseña" y "Nueva contraseña".
-- [ ] **4.3.4** (Añadida) Límite de intentos en el login, el registro y la recuperación de contraseña (`@nestjs/throttler`).
+- [ ] **4.3.4** (Añadida) Límite de intentos en el registro y la recuperación de contraseña, con el mismo mecanismo que el login (2.6.6).
 
 ### Fase 4.4 — Sesión del usuario en el cliente
 
@@ -376,9 +369,8 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 ### Fase 4.7 — Usuarios en producción
 
-- [ ] **4.7.1** (ADR, Decisión) Proveedor de email para producción (Resend, Brevo o Amazon SES), con SPF y DKIM en el DNS.
+- [ ] **4.7.1** (ADR, Decisión) Proveedor de email para producción (Resend, Brevo o Amazon SES), con SPF y DKIM en el DNS de `antonvaldev.com` (o del dominio comercial, si ya existe).
 - [ ] **4.7.2** Admin: listado de usuarios, solo lectura y paginado.
-
 
 ## Etapa 5 — Pagos
 
@@ -425,7 +417,6 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 - [ ] **5.5.1** Configuración del panel de Stripe (modo test), documentada en `docs/`: webhook de la demo, Customer Portal, reintentos de 7 días (periodo de gracia), Stripe Tax y periodo de prueba opcional.
 
-
 ## Etapa 6 — Cuenta y RGPD
 
 **Resultado:** **demo pública completa**.
@@ -437,7 +428,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **6.1.1** `DELETE /me`: marca `deleted_at`, programa la cancelación en Stripe al final del periodo pagado y cierra las sesiones.
 - [ ] **6.1.2** `POST /me/reactivate` dentro de los 30 días (también ofrecido al iniciar sesión), deshaciendo la cancelación en Stripe.
 - [ ] **6.1.3** (TDD) Anonimización en una transacción, con un test de integración que comprueba cada efecto del apartado 13.
-- [ ] **6.1.4** (Decisión) Tarea programada diaria (pg-boss): anonimiza las cuentas que superan los 30 días, borra el cliente de Stripe y anota la anonimización fuera de la base de datos (hay que decidir dónde), para reaplicarla si se restaura una copia.
+- [ ] **6.1.4** (Decisión) Tarea programada diaria (pg-boss): anonimiza las cuentas que superan los 30 días, borra el cliente de Stripe y anota la anonimización fuera de la base de datos (dónde, se decide junto con el almacenamiento de originales), para reaplicarla si se restaura una copia.
 - [ ] **6.1.5** Cliente: eliminar cuenta con confirmación, aviso de "pendiente de eliminar" y reactivar.
 
 ### Fase 6.2 — Exportar datos
@@ -462,9 +453,8 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **6.5.1** (Decisión) Slug definitivo de la categoría "Cortometrajes" (propuesta 6), con migración de datos si cambia.
 - [ ] **6.5.2** Borradores de la interfaz en inglés, euskera, catalán y gallego, marcados como pendientes de revisión (propuesta 4). Cada idioma se activa en `locales` cuando está revisado.
 - [ ] **6.5.3** Accesibilidad: revisión de las páginas principales con herramientas automáticas (axe, Lighthouse) y con teclado, y arreglos.
-- [ ] **6.5.4** (Añadida) Cabeceras de seguridad en Caddy (HSTS, CSP...) y revisión de cookies y CORS.
+- [ ] **6.5.4** (Añadida) Política de seguridad de contenidos (CSP) completa en Caddy, con los orígenes que ya se conocen (Stripe, Sentry, los `blob:` de hls.js), y revisión de cookies y CORS. Las cabeceras básicas están desde la 1.3.2.
 - [ ] **6.5.5** README de la demo para el portfolio: qué es, arquitectura, decisiones (ADRs) y capturas.
-
 
 ## Etapa 7 — Apps
 
@@ -483,74 +473,88 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **7.1.7** Comprobar la reproducción HLS y los subtítulos en el WebView de Android.
 - [ ] **7.1.8** Publicación en Google Play (pago único de 25 USD): AAB firmado, ficha, seguridad de datos y cuenta de prueba para los revisores.
 
-### Fase 7.2 — iOS (requiere un Mac)
+### Fase 7.2 — iOS (requiere macOS)
 
-- [ ] **7.2.1** `npx cap add ios`, compilación en Xcode, Keychain y reproducción HLS nativa.
-- [ ] **7.2.2** Publicación en App Store Connect (99 USD al año), después de releer las normas vigentes (App Store Review Guidelines, apartado 3.1).
+Compilar, firmar y subir cada versión exige macOS (Xcode). El resto se hace desde cualquier equipo: el código, la ficha en App Store Connect, el envío a revisión y las pruebas en un iPhone con TestFlight.
 
+- [ ] **7.2.1** (Decisión) Dónde se compila: en un Mac de acceso puntual o en la nube con máquinas macOS (por ejemplo, GitHub Actions o Codemagic), comparando precios en ese momento. Cada versión nueva, incluida cualquier corrección que pida la revisión de Apple, es un build nuevo.
+- [ ] **7.2.2** `npx cap add ios`, compilación, Keychain y reproducción HLS nativa.
+- [ ] **7.2.3** Publicación en App Store Connect (99 USD al año), después de releer las normas vigentes (App Store Review Guidelines, apartado 3.1).
 
 ## Etapa 8 — Extras (esbozo)
 
 El orden lo decide el promotor (apartado 16). El documento recomienda empezar por "Tengo X minutos", la ficha del director con extras y la preview elegida por el director. Cada fase se divide en tareas al llegar.
 
-| Fase | Contenido | Depende de |
-| - | - | - |
-| 8.1 Tengo X minutos | Filtro `maxDuration` en la API, selector en la portada, sesión encadenada | — |
-| 8.2 Ficha del director completa | Filmografía, vídeo de presentación (*pitch*), botón "Seguir" (`director_follows`) y avisos | Propuesta 5 |
-| 8.3 Contenido extra | `film_extras` en el admin y en la ficha, con acceso según `subscribers_only` | — |
-| 8.4 Preview del director | Selector del fragmento en el admin y regenerar la preview | — |
-| 8.5 Filtros diferentes | Estado de ánimo, país, año, duración, sin diálogos | Datos rellenados |
-| 8.6 Festivales | Etiquetas `festival` y `award`, y colecciones por festival | — |
-| 8.7 Sesiones temáticas | Colecciones ordenadas y reproducción encadenada | — |
-| 8.8 Estrenos programados | Interruptores de configuración, publicación programada (pg-boss), ficha de estreno, fila "Próximamente" | Propuesta 5 |
-| 8.9 Votación del público | Tabla `votes`, un voto por usuario y periodo | — |
-| 8.10 Reparto transparente | Titulares de derechos, cálculo mensual cerrado, panel de estadísticas | Propuestas 1, 2 y 3 |
-
+| Fase                            | Contenido                                                                                               | Depende de          |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------- |
+| 8.1 Tengo X minutos             | Filtro `maxDuration` en la API, selector en la portada, sesión encadenada                               | —                   |
+| 8.2 Ficha del director completa | Filmografía, vídeo de presentación (_pitch_), botón "Seguir" (`director_follows`) y avisos              | Propuesta 5         |
+| 8.3 Contenido extra             | `film_extras` en el admin y en la ficha, con acceso según `subscribers_only`                            | —                   |
+| 8.4 Preview del director        | Selector del fragmento en el admin y regenerar la preview                                               | —                   |
+| 8.5 Filtros diferentes          | Estado de ánimo, país, año, duración, sin diálogos                                                      | Datos rellenados    |
+| 8.6 Festivales                  | Etiquetas `festival` y `award`, y colecciones por festival                                              | —                   |
+| 8.7 Sesiones temáticas          | Colecciones ordenadas y reproducción encadenada                                                         | —                   |
+| 8.8 Estrenos programados        | Interruptores de configuración, publicación programada (pg-boss), ficha de estreno, fila "Próximamente" | Propuesta 5         |
+| 8.9 Votación del público        | Tabla `votes`, un voto por usuario y periodo                                                            | —                   |
+| 8.10 Reparto transparente       | Titulares de derechos, cálculo mensual cerrado, panel de estadísticas                                   | Propuestas 1, 2 y 3 |
 
 ## Etapa 9 — Cineastas (esbozo)
 
-| Fase | Contenido |
-| - | - |
-| 9.1 Invitaciones | `creator_invitations`, email de invitación, aceptarla da el rol `creator` |
-| 9.2 Panel del realizador | Sus cortos, subida, envío a revisión y motivos de rechazo |
-| 9.3 Moderación | Cola de cortos `in_review` en el admin, aprobar o rechazar |
+| Fase                     | Contenido                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| 9.1 Invitaciones         | `creator_invitations`, email de invitación, aceptarla da el rol `creator`           |
+| 9.2 Panel del realizador | Sus cortos, subida, envío a revisión y motivos de rechazo                           |
+| 9.3 Moderación           | Cola de cortos `in_review` en el admin, aprobar o rechazar                          |
 | 9.4 Límites y validación | Límites de espacio y validación reforzada (tipo real con ffprobe, tamaño, duración) |
-
 
 ## Decisiones que bloquean tareas
 
-| Decisión | Quién decide | Bloquea | Mientras tanto |
-| - | - | - | - |
-| Nombre comercial y dominio | Promotor | 7.1.1 y la publicación de las apps (`appId`) | Subdominio provisional (1.2.5) |
-| Slug de la categoría "Cortometrajes" (propuesta 6) | Promotor | 6.5.1, antes de la demo pública | `cortometrajes` |
-| Almacenamiento externo de los originales | Promotor y equipo | 3.6.1 | MinIO en local; alternativa temporal descrita en 3.6.1 |
-| Destino de las copias de seguridad | Equipo | 6.4.3 | — |
-| Proveedor de email | Equipo | 4.7.1 | Mailpit |
-| Precios, periodo de prueba y cortos gratuitos | Promotor | Nada (Stripe en modo test) | Precios ficticios |
-| Revisores nativos (propuesta 4) | Promotor | Activar idiomas | Solo `es` activo |
-| Detalles del reparto (propuestas 1, 2 y 3) | Promotor | 8.10 | Los visionados ya se guardan con su `access_type` |
-| Vídeos de presentación (propuesta 5) | Promotor | 8.2 y 8.8 | — |
-| Orden de los extras y del panel de cineastas | Promotor | Etapas 8 y 9 | — |
-| Un Mac para compilar la app de iOS | Tú | 7.2 | — |
+| Decisión                                                             | Quién decide      | Bloquea                                      | Mientras tanto                                                    |
+| -------------------------------------------------------------------- | ----------------- | -------------------------------------------- | ----------------------------------------------------------------- |
+| Nombre comercial y dominio                                           | Promotor          | 7.1.1 y la publicación de las apps (`appId`) | `sala15.antonvaldev.com` (1.2.5)                                  |
+| Slug de la categoría "Cortometrajes" (propuesta 6)                   | Promotor          | 6.5.1, antes de la demo pública              | `cortometrajes`                                                   |
+| Almacenamiento externo de los originales                             | Promotor y equipo | 3.6.1                                        | MinIO en local; alternativa temporal descrita en 3.6.1            |
+| Destino de las copias de seguridad y del registro de anonimizaciones | Equipo            | 6.4.3 y 6.1.4                                | Se decide junto con el almacenamiento de los originales           |
+| Proveedor de email                                                   | Equipo            | 4.7.1                                        | Mailpit. Se decide al llegar, porque los planes gratuitos cambian |
+| Precios, periodo de prueba y cortos gratuitos                        | Promotor          | Nada (Stripe en modo test)                   | Precios ficticios                                                 |
+| Revisores nativos (propuesta 4)                                      | Promotor          | Activar idiomas                              | Solo `es` activo                                                  |
+| Detalles del reparto (propuestas 1, 2 y 3)                           | Promotor          | 8.10                                         | Los visionados ya se guardan con su `access_type`                 |
+| Vídeos de presentación (propuesta 5)                                 | Promotor          | 8.2 y 8.8                                    | —                                                                 |
+| Orden de los extras y del panel de cineastas                         | Promotor          | Etapas 8 y 9                                 | —                                                                 |
+| Dónde compilar la app de iOS                                         | Tú                | 7.2.1                                        | Acceso puntual a un Mac; alternativa: compilar en la nube         |
 
+## Decisiones tomadas
+
+| Fecha      | Decisión                                                                                                                                                                                                                                          | Afecta a                           |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| 23/12/2026 | Se mantienen las cinco tareas añadidas. El límite de intentos del login se adelanta a la fase 2.6 y las cabeceras básicas, a la 1.3.2; la CSP se queda en la 6.5.4. Motivo: el panel de administración es público desde la etapa 2 (desviación 1) | 1.3.2, 2.6.6, 4.3.4 y 6.5.4        |
+| 23/12/2026 | Transcodificación fallida: estado `failed` y campo `processing_error`. Solo se llega a él cuando pg-boss agota los reintentos                                                                                                                     | 2.2.3, 3.1.2 y 3.3.4               |
+| 23/12/2026 | `duration_seconds`, `poster_url` y `backdrop_url` admiten `null`, porque un borrador no los tiene. Publicar exige póster y vídeo listo. El fondo es opcional: si falta, se usa la miniatura del vídeo                                             | 2.2.3, 2.5.3 y 3.1.2               |
+| 23/12/2026 | "Destacados": etiqueta `collection` con slug `destacados`, `position` en `film_tags` (también para las sesiones temáticas) y casilla "Destacado" en el formulario del admin                                                                       | 2.2.5, 2.2.6, 2.3.6, 2.7.4 y 2.9.2 |
+| 23/12/2026 | Dominio de la demo: `sala15.antonvaldev.com`. Se descartan sslip.io y nip.io: no están en la Public Suffix List, así que comparten con todos sus usuarios el límite de certificados de Let's Encrypt                                              | 1.2.5 y 4.7.1                      |
+| 23/12/2026 | iOS: acceso puntual a un Mac, y compilar en la nube como alternativa. Se decide al llegar                                                                                                                                                         | 7.2.1                              |
 
 ## Huecos del documento detectados al planificar
 
-Conviene resolverlos y llevarlos a la siguiente versión del documento:
+Hay que llevarlos a la siguiente versión del documento (0.4). Los marcados como resueltos ya tienen decisión (ver [Decisiones tomadas](#decisiones-tomadas)); solo falta escribirla en el documento.
 
-1. **"Destacados" en la portada no tiene campo en el modelo** (2.3.6). Propuesta: una etiqueta de tipo `collection`, sin tocar el modelo.
-2. **No hay estado para una transcodificación fallida** (3.3.4). Sin él, un corto cuyo procesado falla se queda en `processing` para siempre.
-3. **Titulares de derechos** (propuesta 3): si el promotor la aprueba, la tabla falta en el apartado 5. Si llega antes de la fase 2.2, entra en la tarea 2.2.5; si llega después, es una tabla nueva que no toca nada existente.
-4. **Dónde se guarda el registro de anonimizaciones** fuera de la base de datos (6.1.4).
-5. **Dónde van las copias de seguridad** fuera del VPS (6.4.3). Puede ser el mismo proveedor que los originales.
-
+1. **"Destacados" en la portada no tiene campo en el modelo.** Resuelto: etiqueta `collection` y `position` en `film_tags` (apartado 5).
+2. **No hay estado para una transcodificación fallida.** Resuelto: estado `failed` y campo `processing_error` (apartados 5 y 7).
+3. **Un borrador no tiene duración, póster ni fondo, pero el apartado 5 los define como obligatorios.** Resuelto: admiten `null`, y publicar exige póster y vídeo listo (apartados 5 y 7).
+4. **El documento no menciona el límite de intentos ni las cabeceras de seguridad.** Resuelto en el plan (1.3.2, 2.6.6, 4.3.4 y 6.5.4); falta incluirlos en el documento.
+5. **El apartado 10 mantiene el encabezado "Reglas por ser público"**, aunque el repositorio es privado.
+6. **Titulares de derechos** (propuesta 3): si el promotor la aprueba, la tabla falta en el apartado 5. Si llega antes de la fase 2.2, entra en la tarea 2.2.5; si llega después, es una tabla nueva que no toca nada existente.
+7. **Dónde se guarda el registro de anonimizaciones** fuera de la base de datos (6.1.4). Se decide junto con el almacenamiento de los originales.
+8. **Dónde van las copias de seguridad** fuera del VPS (6.4.3). Puede ser el mismo proveedor que los originales.
 
 ## Tareas añadidas que no están en el documento
 
-| Tarea | Por qué |
-| - | - |
-| 0.2.3 Validar las variables de entorno al arrancar | Un error de configuración se detecta al desplegar, no cuando un usuario llega a esa parte del código |
-| 0.5.4 Proteger `main` | Garantiza el flujo de pull requests y CI que el documento pide en el apartado 10 |
-| 2.4.4 Regla de lint para `window`, `document` y `localStorage` | El documento lo pide (apartado 4); la regla lo comprueba de forma automática |
-| 4.3.4 Límite de intentos | Sin él, el login admite ataques de fuerza bruta |
-| 6.5.4 Cabeceras de seguridad | Protección básica del navegador frente a XSS y *clickjacking* |
+| Tarea                                                          | Por qué                                                                                                                           |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 0.2.3 Validar las variables de entorno al arrancar             | Un error de configuración se detecta al desplegar, no cuando un usuario llega a esa parte del código                              |
+| 0.5.4 Proteger `main`                                          | Garantiza el flujo de pull requests y CI que el documento pide en el apartado 10                                                  |
+| 1.3.2 Cabeceras de seguridad básicas                           | El panel de administración es público desde la etapa 2: sin `frame-ancestors`, otra web puede incrustar el login (_clickjacking_) |
+| 2.4.4 Regla de lint para `window`, `document` y `localStorage` | El documento lo pide (apartado 4); la regla lo comprueba de forma automática                                                      |
+| 2.6.6 Límite de intentos en el login                           | Sin él, el login del admin admite ataques de fuerza bruta desde la etapa 2                                                        |
+| 4.3.4 Límite de intentos en el registro y la recuperación      | Extiende el del login al resto de los endpoints públicos de autenticación                                                         |
+| 6.5.4 Política de seguridad de contenidos (CSP)                | Protección del navegador frente a XSS. Va al final porque hasta entonces no se conocen todos los orígenes que necesita            |
