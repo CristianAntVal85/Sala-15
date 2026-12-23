@@ -78,7 +78,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [x] **0.1.1** Ficheros base de la raíz: ampliar `.gitignore` (`node_modules`, `dist`, `coverage`, `.env`), `.editorconfig`, `.nvmrc` con la versión LTS de Node y un `README.md` mínimo.
 - [x] **0.1.2** `package.json` raíz con npm workspaces (`apps/*`, `libs/*`) y las carpetas `apps/`, `libs/` e `infra/`. Comprobación: `npm install` en la raíz funciona.
 - [x] **0.1.3** Prettier compartido en la raíz, con los scripts `format` y `format:check`.
-- [ ] **0.1.4** (ADR) Carpeta `docs/adr/` con plantilla, ADR-0001 "Registrar las decisiones de arquitectura" y ADR-0002 "Monorepo con npm workspaces, sin Nx".
+- [x] **0.1.4** (ADR) Carpeta `docs/adr/` con plantilla, ADR-0001 "Registrar las decisiones de arquitectura" y ADR-0002 "Monorepo con npm workspaces, sin Nx".
 
 ### Fase 0.2 — API "hola mundo" (NestJS)
 
