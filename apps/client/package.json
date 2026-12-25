@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "lint": "ng lint"
   },
   "private": true,
   "dependencies": {
@@ -21,12 +22,17 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular-eslint/builder": "22.9.0",
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@eslint/js": "^10.0.1",
+    "@ionic/angular-toolkit": "^13.0.0",
+    "angular-eslint": "22.9.0",
+    "eslint": "^10.17.0",
     "jsdom": "^31.0.0",
     "typescript": "~6.0.2",
-    "vitest": "^5.0.0",
-    "@ionic/angular-toolkit": "^13.0.0"
+    "typescript-eslint": "8.73.0",
+    "vitest": "^5.0.0"
   }
 }
