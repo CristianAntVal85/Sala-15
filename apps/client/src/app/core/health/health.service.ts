@@ -1,11 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import type { HealthResponse } from '@sala15/shared-types';
 import { Observable } from 'rxjs';
-
-// Moves to libs/shared-types in task 0.4.1.
-export interface HealthResponse {
-  status: 'ok';
-}
 
 @Injectable({ providedIn: 'root' })
 export class HealthService {
