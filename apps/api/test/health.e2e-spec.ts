@@ -4,6 +4,7 @@ import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
 import { configureApp } from './../src/app.setup.js';
+import { PrismaService } from './../src/prisma/prisma.service.js';
 
 describe('Health (e2e)', () => {
   let app: INestApplication<App>;
@@ -11,7 +12,10 @@ describe('Health (e2e)', () => {
   beforeEach(async () => {
     const moduleFixture = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideProvider(PrismaService)
+      .useValue({ $queryRaw: () => Promise.resolve([1]) })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     configureApp(app);
