@@ -1,3 +1,11 @@
 {
-  "singleQuote": true
+  "singleQuote": true,
+  "overrides": [
+    {
+      "files": "apps/client/**/*.html",
+      "options": {
+        "parser": "angular"
+      }
+    }
+  ]
 }

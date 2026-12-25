@@ -93,10 +93,10 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** componentes standalone, rutas, Ionic, proxy de desarrollo, `HttpTestingController`.
 
-- [ ] **0.3.1** Generar `apps/client` (Angular + Ionic, sin SSR) dentro del workspace. Revisión guiada de lo que genera.
-- [ ] **0.3.2** Página `home` con su ruta, siguiendo la estructura `core/`, `shared/` y `pages/` del apartado 4. Las carpetas se crean cuando hacen falta, no vacías.
-- [ ] **0.3.3** Proxy de desarrollo `/api` → API (mismo origen, como en producción) y un `HealthService` que la portada usa para mostrar "API: ok". Test del servicio con `HttpTestingController`.
-- [ ] **0.3.4** ESLint (angular-eslint) y el runner de tests que trae el CLI, con un test de componente de ejemplo.
+- [x] **0.3.1** Generar `apps/client` (Angular + Ionic, sin SSR) dentro del workspace. Revisión guiada de lo que genera.
+- [x] **0.3.2** Página `home` con su ruta, siguiendo la estructura `core/`, `shared/` y `pages/` del apartado 4. Las carpetas se crean cuando hacen falta, no vacías.
+- [x] **0.3.3** Proxy de desarrollo `/api` → API (mismo origen, como en producción) y un `HealthService` que la portada usa para mostrar "API: ok". Test del servicio con `HttpTestingController`.
+- [x] **0.3.4** ESLint (angular-eslint) y el runner de tests que trae el CLI, con un test de componente de ejemplo.
 
 ### Fase 0.4 — Tipos compartidos y base de datos local
 
