@@ -1,0 +1,25 @@
+# Local development database. The defaults are for local use only.
+#   docker compose -f infra/docker-compose.yml up -d
+#   psql -h localhost -p 5433 -U sala15 -d sala15
+name: sala15
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: sala15
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sala15}
+      POSTGRES_DB: sala15
+    ports:
+      # Bound to this machine only; 5433 avoids clashing with a locally installed PostgreSQL.
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sala15 -d sala15']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:

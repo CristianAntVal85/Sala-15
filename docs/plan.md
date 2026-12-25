@@ -103,7 +103,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** paquetes internos del workspace, Docker Compose, Prisma, Testcontainers.
 
 - [x] **0.4.1** `libs/shared-types` con el primer tipo compartido (`HealthResponse`), importado desde la API y desde el cliente.
-- [ ] **0.4.2** `infra/docker-compose.yml` con PostgreSQL (volumen persistente y _healthcheck_). Comprobación: conectar con `psql`.
+- [x] **0.4.2** `infra/docker-compose.yml` con PostgreSQL (volumen persistente y _healthcheck_). Comprobación: conectar con `psql`.
 - [ ] **0.4.3** Prisma en la API: `schema.prisma` sin modelos, `PrismaService` como proveedor de Nest, y `/health` comprueba también la base de datos.
 - [ ] **0.4.4** Base de los tests de integración con Testcontainers: levanta un PostgreSQL desechable, aplica las migraciones y prueba `/health`. Todos los tests de integración posteriores usarán esta base.
 
