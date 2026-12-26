@@ -1,0 +1,104 @@
+# Production services. No port is published: the only way in is the shared Caddy,
+# which reaches `sala15-web:8080` through the external `proxy` network.
+# Needs POSTGRES_PASSWORD and that network: see the README.
+
+# Not `sala15`: locally it would share containers and volumes with the development file.
+name: sala15-prod
+
+services:
+  web:
+    image: ${WEB_IMAGE:-sala15-web}
+    restart: unless-stopped
+    environment:
+      # A project-specific alias: `web` is also on `proxy`, where another
+      # project could answer to a generic name such as `api`.
+      API_UPSTREAM: sala15-api:3000
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      app:
+      proxy:
+        aliases:
+          - sala15-web
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:8080/']
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+      start_interval: 2s
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 128M
+
+  api:
+    image: ${API_IMAGE:-sala15-api}
+    restart: unless-stopped
+    environment:
+      # The password goes inside a URL: use only letters and digits.
+      DATABASE_URL: postgresql://sala15:${POSTGRES_PASSWORD:?}@postgres:5432/sala15
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      app:
+        aliases:
+          - sala15-api
+      db:
+    healthcheck:
+      test:
+        ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:3000/api/v1/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 2s
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 384M
+
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sala15
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: sala15
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    networks:
+      - db
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sala15 -d sala15']
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+      start_interval: 2s
+    security_opt: ['no-new-privileges:true']
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+
+networks:
+  app:
+  # No route to the outside: only the API and the database are on it.
+  db:
+    internal: true
+  # Shared with the other projects of the server and created outside this file.
+  proxy:
+    external: true
+
+volumes:
+  postgres-data:

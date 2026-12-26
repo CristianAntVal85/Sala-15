@@ -124,10 +124,10 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** Dockerfile multietapa, imágenes pequeñas y sin root, redes de Docker.
 
-- [ ] **1.1.1** Dockerfile multietapa de la API (compilar → imagen final ligera con usuario sin privilegios) y `.dockerignore`. Comprobación: `docker run` responde en `/health`.
-- [ ] **1.1.2** (ADR, Opus) Cómo se sirve el frontend estático y dónde viven las reglas de Caddy del proyecto (por ejemplo, un fichero del repositorio que el Caddy compartido importa). Se decide con las opciones delante.
-- [ ] **1.1.3** Empaquetar el build del cliente según el ADR anterior.
-- [ ] **1.1.4** `infra/docker-compose.prod.yml`: servicios sin puertos publicados, red interna y red externa `proxy`, PostgreSQL con volumen, límites de CPU y memoria. Comprobación: arranca en local junto a un Caddy de prueba.
+- [x] **1.1.1** Dockerfile multietapa de la API (compilar → imagen final ligera con usuario sin privilegios) y `.dockerignore`. Comprobación: `docker run` responde en `/health`.
+- [x] **1.1.2** (ADR, Opus) Cómo se sirve el frontend estático y dónde viven las reglas de Caddy del proyecto (por ejemplo, un fichero del repositorio que el Caddy compartido importa). Se decide con las opciones delante.
+- [x] **1.1.3** Empaquetar el build del cliente según el ADR anterior.
+- [x] **1.1.4** `infra/docker-compose.prod.yml`: servicios sin puertos publicados, red interna y red externa `proxy`, PostgreSQL con volumen, límites de CPU y memoria. Comprobación: arranca en local junto a un Caddy de prueba.
 
 ### Fase 1.2 — Preparar el VPS (VPS)
 
@@ -144,7 +144,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** GitHub Container Registry, tokens de solo lectura, ciclo completo de un despliegue. Se hace a mano primero porque automatizar algo que nunca se ha hecho a mano obliga a depurar dos cosas a la vez.
 
 - [ ] **1.3.1** Publicar la imagen en GitHub Container Registry desde el PC y autenticar el VPS en el registro con un token de solo lectura (`read:packages`).
-- [ ] **1.3.2** (VPS) Desplegar a mano en `~/sala15` (compose y `.env` de producción) y añadir el sitio al Caddy compartido con las cabeceras de seguridad básicas (Añadida): HSTS, `X-Content-Type-Options: nosniff` y `Content-Security-Policy: frame-ancestors 'none'`. Comprobación: el subdominio muestra el cliente, `/api/v1/health` responde y `curl -I` muestra las cabeceras.
+- [ ] **1.3.2** (VPS) Desplegar a mano en `~/sala15` (compose y `.env` de producción) y añadir el sitio al Caddy compartido, que lo reenvía al contenedor `web` (ADR-0003). Las cabeceras de seguridad básicas van en `infra/Caddyfile` (Añadida): HSTS, `X-Content-Type-Options: nosniff` y `Content-Security-Policy: frame-ancestors 'none'`. Comprobación: el subdominio muestra el cliente, `/api/v1/health` responde y `curl -I` muestra las cabeceras.
 
 ### Fase 1.4 — Despliegue automático
 
@@ -316,7 +316,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 ### Fase 3.6 — Vídeo en producción
 
 - [ ] **3.6.1** (Decisión) Almacenamiento externo de originales elegido, con bucket y credenciales en el `.env` del VPS. Si aún no hay decisión, alternativa temporal para la demo: los pocos originales, pequeños, en un MinIO del VPS, para migrarlos después.
-- [ ] **3.6.2** (VPS) Worker, volumen de media y `forward_auth` en el Caddy compartido.
+- [ ] **3.6.2** (VPS) Worker, volumen de media y `forward_auth` en el Caddy del contenedor `web` (ADR-0003).
 - [ ] **3.6.3** Subir 2 o 3 cortos con licencia Creative Commons (por ejemplo, las películas abiertas de Blender) con la atribución que exige su licencia. Comprobación: se reproducen en la demo.
 
 ## Etapa 4 — Usuarios
@@ -526,16 +526,17 @@ El orden lo decide el promotor (apartado 16). El documento recomienda empezar po
 
 ## Decisiones tomadas
 
-| Fecha      | Decisión                                                                                                                                                                                                                                          | Afecta a                           |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| 23/12/2026 | Se mantienen las cinco tareas añadidas. El límite de intentos del login se adelanta a la fase 2.6 y las cabeceras básicas, a la 1.3.2; la CSP se queda en la 6.5.4. Motivo: el panel de administración es público desde la etapa 2 (desviación 1) | 1.3.2, 2.6.6, 4.3.4 y 6.5.4        |
-| 23/12/2026 | Transcodificación fallida: estado `failed` y campo `processing_error`. Solo se llega a él cuando pg-boss agota los reintentos                                                                                                                     | 2.2.3, 3.1.2 y 3.3.4               |
-| 23/12/2026 | `duration_seconds`, `poster_url` y `backdrop_url` admiten `null`, porque un borrador no los tiene. Publicar exige póster y vídeo listo. El fondo es opcional: si falta, se usa la miniatura del vídeo                                             | 2.2.3, 2.5.3 y 3.1.2               |
-| 23/12/2026 | "Destacados": etiqueta `collection` con slug `destacados`, `position` en `film_tags` (también para las sesiones temáticas) y casilla "Destacado" en el formulario del admin                                                                       | 2.2.5, 2.2.6, 2.3.6, 2.7.4 y 2.9.2 |
-| 23/12/2026 | Dominio de la demo: `sala15.antonvaldev.com`. Se descartan sslip.io y nip.io: no están en la Public Suffix List, así que comparten con todos sus usuarios el límite de certificados de Let's Encrypt                                              | 1.2.5 y 4.7.1                      |
-| 23/12/2026 | API con Oxlint y Vitest (los de serie del CLI de Nest 12) en lugar de ESLint y Jest. Sin `@nestjs/observe`: envía telemetría a un servicio externo, incompatible con el criterio de RGPD. El cliente Angular sigue con angular-eslint             | 0.2.1, 0.5.1 y 0.5.2               |
-| 23/12/2026 | iOS: acceso puntual a un Mac, y compilar en la nube como alternativa. Se decide al llegar                                                                                                                                                         | 7.2.1                              |
-| 25/12/2026 | Prisma 7 (7.10.1, versión fija) y no la 8: la 8 cambia el modelo de datos, las consultas y las migraciones, y el plan está escrito para la 7. Pasar a la 8 más adelante exige migrar las consultas                                                | 0.4.3 y siguientes                 |
+| Fecha      | Decisión                                                                                                                                                                                                                                          | Afecta a                                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 23/12/2026 | Se mantienen las cinco tareas añadidas. El límite de intentos del login se adelanta a la fase 2.6 y las cabeceras básicas, a la 1.3.2; la CSP se queda en la 6.5.4. Motivo: el panel de administración es público desde la etapa 2 (desviación 1) | 1.3.2, 2.6.6, 4.3.4 y 6.5.4                              |
+| 23/12/2026 | Transcodificación fallida: estado `failed` y campo `processing_error`. Solo se llega a él cuando pg-boss agota los reintentos                                                                                                                     | 2.2.3, 3.1.2 y 3.3.4                                     |
+| 23/12/2026 | `duration_seconds`, `poster_url` y `backdrop_url` admiten `null`, porque un borrador no los tiene. Publicar exige póster y vídeo listo. El fondo es opcional: si falta, se usa la miniatura del vídeo                                             | 2.2.3, 2.5.3 y 3.1.2                                     |
+| 23/12/2026 | "Destacados": etiqueta `collection` con slug `destacados`, `position` en `film_tags` (también para las sesiones temáticas) y casilla "Destacado" en el formulario del admin                                                                       | 2.2.5, 2.2.6, 2.3.6, 2.7.4 y 2.9.2                       |
+| 23/12/2026 | Dominio de la demo: `sala15.antonvaldev.com`. Se descartan sslip.io y nip.io: no están en la Public Suffix List, así que comparten con todos sus usuarios el límite de certificados de Let's Encrypt                                              | 1.2.5 y 4.7.1                                            |
+| 23/12/2026 | API con Oxlint y Vitest (los de serie del CLI de Nest 12) en lugar de ESLint y Jest. Sin `@nestjs/observe`: envía telemetría a un servicio externo, incompatible con el criterio de RGPD. El cliente Angular sigue con angular-eslint             | 0.2.1, 0.5.1 y 0.5.2                                     |
+| 23/12/2026 | iOS: acceso puntual a un Mac, y compilar en la nube como alternativa. Se decide al llegar                                                                                                                                                         | 7.2.1                                                    |
+| 25/12/2026 | Prisma 7 (7.10.1, versión fija) y no la 8: la 8 cambia el modelo de datos, las consultas y las migraciones, y el plan está escrito para la 7. Pasar a la 8 más adelante exige migrar las consultas                                                | 0.4.3 y siguientes                                       |
+| 26/12/2026 | Sala 15 lleva su propio Caddy en un contenedor `web`, con el build del cliente y las reglas del proyecto; el Caddy compartido solo termina HTTPS y reenvía el subdominio (ADR-0003)                                                               | 1.1.3, 1.1.4, 1.3.2, 2.6.6, 2.10.3, 3.4.3, 3.6.2 y 6.5.4 |
 
 ## Huecos del documento detectados al planificar
 
@@ -549,6 +550,7 @@ Hay que llevarlos a la siguiente versión del documento (0.4). Los marcados como
 6. **Titulares de derechos** (propuesta 3): si el promotor la aprueba, la tabla falta en el apartado 5. Si llega antes de la fase 2.2, entra en la tarea 2.2.5; si llega después, es una tabla nueva que no toca nada existente.
 7. **Dónde se guarda el registro de anonimizaciones** fuera de la base de datos (6.1.4). Se decide junto con el almacenamiento de los originales.
 8. **Dónde van las copias de seguridad** fuera del VPS (6.4.3). Puede ser el mismo proveedor que los originales.
+9. **El documento presenta `infra/Caddyfile` como referencia del proxy compartido.** Resuelto: contiene las reglas propias de Sala 15, que ejecuta el contenedor `web` (ADR-0003); falta actualizar los diagramas y el apartado 11.
 
 ## Tareas añadidas que no están en el documento
 
