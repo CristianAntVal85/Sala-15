@@ -5,7 +5,7 @@ import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
 import { configureApp } from './../src/app.setup.js';
 
-describe('Health (e2e)', () => {
+describe('API docs (integration)', () => {
   let app: INestApplication<App>;
 
   beforeEach(async () => {
@@ -22,14 +22,18 @@ describe('Health (e2e)', () => {
     await app.close();
   });
 
-  it('GET /api/v1/health responds with status ok', () => {
+  it('serves the Swagger UI at /api/docs', () => {
     return request(app.getHttpServer())
-      .get('/api/v1/health')
+      .get('/api/docs')
       .expect(200)
-      .expect({ status: 'ok' });
+      .expect('Content-Type', /html/);
   });
 
-  it('does not expose the health check outside the global prefix', () => {
-    return request(app.getHttpServer()).get('/health').expect(404);
+  it('describes the health endpoint in the OpenAPI document', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/api/docs-json')
+      .expect(200);
+
+    expect(response.body.paths).toHaveProperty('/api/v1/health');
   });
 });

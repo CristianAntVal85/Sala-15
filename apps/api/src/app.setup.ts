@@ -4,7 +4,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 export const API_PREFIX = 'api/v1';
 export const DOCS_PATH = 'api/docs';
 
-// Shared by main.ts and the e2e tests so both run the same configuration.
+// Shared by main.ts and the integration tests so both run the same configuration.
 export function configureApp(app: INestApplication): void {
   app.setGlobalPrefix(API_PREFIX);
 

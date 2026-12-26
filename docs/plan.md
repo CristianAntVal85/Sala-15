@@ -102,10 +102,10 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** paquetes internos del workspace, Docker Compose, Prisma, Testcontainers.
 
-- [ ] **0.4.1** `libs/shared-types` con el primer tipo compartido (`HealthResponse`), importado desde la API y desde el cliente.
-- [ ] **0.4.2** `infra/docker-compose.yml` con PostgreSQL (volumen persistente y _healthcheck_). Comprobación: conectar con `psql`.
-- [ ] **0.4.3** Prisma en la API: `schema.prisma` sin modelos, `PrismaService` como proveedor de Nest, y `/health` comprueba también la base de datos.
-- [ ] **0.4.4** Base de los tests de integración con Testcontainers: levanta un PostgreSQL desechable, aplica las migraciones y prueba `/health`. Todos los tests de integración posteriores usarán esta base.
+- [x] **0.4.1** `libs/shared-types` con el primer tipo compartido (`HealthResponse`), importado desde la API y desde el cliente.
+- [x] **0.4.2** `infra/docker-compose.yml` con PostgreSQL (volumen persistente y _healthcheck_). Comprobación: conectar con `psql`.
+- [x] **0.4.3** Prisma en la API: `schema.prisma` sin modelos, `PrismaService` como proveedor de Nest, y `/health` comprueba también la base de datos.
+- [x] **0.4.4** Base de los tests de integración con Testcontainers: levanta un PostgreSQL desechable, aplica las migraciones y prueba `/health`. Todos los tests de integración posteriores usarán esta base.
 
 ### Fase 0.5 — CI básico
 
@@ -535,6 +535,7 @@ El orden lo decide el promotor (apartado 16). El documento recomienda empezar po
 | 23/12/2026 | Dominio de la demo: `sala15.antonvaldev.com`. Se descartan sslip.io y nip.io: no están en la Public Suffix List, así que comparten con todos sus usuarios el límite de certificados de Let's Encrypt                                              | 1.2.5 y 4.7.1                      |
 | 23/12/2026 | API con Oxlint y Vitest (los de serie del CLI de Nest 12) en lugar de ESLint y Jest. Sin `@nestjs/observe`: envía telemetría a un servicio externo, incompatible con el criterio de RGPD. El cliente Angular sigue con angular-eslint             | 0.2.1, 0.5.1 y 0.5.2               |
 | 23/12/2026 | iOS: acceso puntual a un Mac, y compilar en la nube como alternativa. Se decide al llegar                                                                                                                                                         | 7.2.1                              |
+| 25/12/2026 | Prisma 7 (7.10.1, versión fija) y no la 8: la 8 cambia el modelo de datos, las consultas y las migraciones, y el plan está escrito para la 7. Pasar a la 8 más adelante exige migrar las consultas                                                | 0.4.3 y siguientes                 |
 
 ## Huecos del documento detectados al planificar
 

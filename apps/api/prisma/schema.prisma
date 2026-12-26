@@ -1,0 +1,11 @@
+// Models arrive from stage 2. The client is generated into src/ (ignored by Git).
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
