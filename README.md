@@ -43,3 +43,32 @@ docker build -f apps/client/Dockerfile -t sala15-web .
 ```
 
 It listens on port 8080 and forwards `/api` to `api:3000` (override it with `API_UPSTREAM`).
+
+## Production stack
+
+[`infra/docker-compose.prod.yml`](infra/docker-compose.prod.yml) runs `web`, `api` and `postgres` without publishing any port. It needs:
+
+| Variable            | Value                                                           |
+| ------------------- | --------------------------------------------------------------- |
+| `POSTGRES_PASSWORD` | Required. Letters and digits only, because it goes inside a URL |
+| `API_IMAGE`         | Optional. Defaults to the local `sala15-api`                    |
+| `WEB_IMAGE`         | Optional. Defaults to the local `sala15-web`                    |
+
+To try it locally, build both images and put a test Caddy in front of it, in the place of the shared one:
+
+```bash
+docker network create proxy
+export POSTGRES_PASSWORD=localtest
+docker compose -f infra/docker-compose.prod.yml up -d --wait
+docker run -d --rm --name sala15-edge --network proxy -p 127.0.0.1:8081:80 \
+  caddy:2-alpine caddy reverse-proxy --from :80 --to sala15-web:8080
+curl http://127.0.0.1:8081/api/v1/health
+```
+
+To remove everything, including the test database:
+
+```bash
+docker rm -f sala15-edge
+docker compose -f infra/docker-compose.prod.yml down -v
+docker network rm proxy
+```
