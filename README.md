@@ -21,7 +21,7 @@ Run from the repository root; each one covers every workspace that defines it.
 | `npm run build`            | Builds the API and the client |
 | `npm run format:check`     | Checks formatting             |
 
-## Docker image
+## Docker images
 
 Build the API image from the repository root:
 
@@ -35,3 +35,11 @@ To run it against the local database (`docker compose -f infra/docker-compose.ym
 docker run --rm -p 127.0.0.1:3000:3000 --network sala15_default \
   -e DATABASE_URL=postgresql://sala15:sala15@postgres:5432/sala15 sala15-api
 ```
+
+Build the web image, which is Caddy with the client build and the rules in [`infra/Caddyfile`](infra/Caddyfile) ([ADR-0003](docs/adr/0003-contenedor-web-con-su-propio-caddy.md)):
+
+```bash
+docker build -f apps/client/Dockerfile -t sala15-web .
+```
+
+It listens on port 8080 and forwards `/api` to `api:3000` (override it with `API_UPSTREAM`).

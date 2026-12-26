@@ -1,0 +1,44 @@
+# Rules of the `web` container (ADR-0003). It speaks plain HTTP: the shared Caddy
+# terminates HTTPS in front of it.
+{
+	admin off
+	auto_https off
+	persist_config off
+
+	servers {
+		# Keep the visitor's IP that the shared Caddy sends in X-Forwarded-For.
+		trusted_proxies static private_ranges
+	}
+}
+
+:8080 {
+	encode zstd gzip
+
+	@api path /api /api/*
+	handle @api {
+		reverse_proxy {$API_UPSTREAM:api:3000}
+	}
+
+	handle {
+		root * /srv
+
+		# Build files carry a content hash in their name, so they never change.
+		# Everything else, index.html included, is revalidated on each visit.
+		# A missing file is never "hashed": it gets index.html, which must not be
+		# cached as if it were that file.
+		@hashed {
+			path_regexp -[A-Z0-9]{8}\.(js|css)$
+			file
+		}
+		@mutable not {
+			path_regexp -[A-Z0-9]{8}\.(js|css)$
+			file
+		}
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		header @mutable Cache-Control no-cache
+
+		# Client routes do not exist as files: Angular resolves them.
+		try_files {path} /index.html
+		file_server
+	}
+}
