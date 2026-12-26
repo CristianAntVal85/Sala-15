@@ -111,10 +111,10 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** GitHub Actions, caché de dependencias, el CI como árbitro.
 
-- [ ] **0.5.1** Scripts raíz `lint`, `test`, `test:integration` y `build` que recorren todos los workspaces.
-- [ ] **0.5.2** Workflow `ci.yml` en cada pull request y en cada push a `main`: `npm ci`, lint, `format:check`, tests unitarios y build.
-- [ ] **0.5.3** Job de tests de integración en el CI (Testcontainers usa el Docker del runner).
-- [ ] **0.5.4** (Añadida) Proteger `main`: solo por pull request y con el CI en verde. En repositorios privados requiere GitHub Pro (incluido en el GitHub Student Developer Pack); comprobarlo al llegar. Si no está disponible, la regla se cumple por disciplina.
+- [x] **0.5.1** Scripts raíz `lint`, `test`, `test:integration` y `build` que recorren todos los workspaces.
+- [x] **0.5.2** Workflow `ci.yml` en cada pull request y en cada push a `main`: `npm ci`, lint, `format:check`, tests unitarios y build.
+- [x] **0.5.3** Job de tests de integración en el CI (Testcontainers usa el Docker del runner).
+- [x] **0.5.4** (Añadida) Proteger `main`: solo por pull request y con el CI en verde. En repositorios privados requiere GitHub Pro (incluido en el GitHub Student Developer Pack); comprobarlo al llegar. Si no está disponible, la regla se cumple por disciplina.
 
 ## Etapa 1 — Esqueleto desplegado
 
