@@ -4,18 +4,14 @@ import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
 import { configureApp } from './../src/app.setup.js';
-import { PrismaService } from './../src/prisma/prisma.service.js';
 
-describe('API docs (e2e)', () => {
+describe('Health (integration)', () => {
   let app: INestApplication<App>;
 
   beforeEach(async () => {
     const moduleFixture = await Test.createTestingModule({
       imports: [AppModule],
-    })
-      .overrideProvider(PrismaService)
-      .useValue({ $queryRaw: () => Promise.resolve([1]) })
-      .compile();
+    }).compile();
 
     app = moduleFixture.createNestApplication();
     configureApp(app);
@@ -26,18 +22,14 @@ describe('API docs (e2e)', () => {
     await app.close();
   });
 
-  it('serves the Swagger UI at /api/docs', () => {
+  it('GET /api/v1/health responds with status ok', () => {
     return request(app.getHttpServer())
-      .get('/api/docs')
+      .get('/api/v1/health')
       .expect(200)
-      .expect('Content-Type', /html/);
+      .expect({ status: 'ok' });
   });
 
-  it('describes the health endpoint in the OpenAPI document', async () => {
-    const response = await request(app.getHttpServer())
-      .get('/api/docs-json')
-      .expect(200);
-
-    expect(response.body.paths).toHaveProperty('/api/v1/health');
+  it('does not expose the health check outside the global prefix', () => {
+    return request(app.getHttpServer()).get('/health').expect(404);
   });
 });
