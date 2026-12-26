@@ -124,7 +124,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** Dockerfile multietapa, imágenes pequeñas y sin root, redes de Docker.
 
-- [ ] **1.1.1** Dockerfile multietapa de la API (compilar → imagen final ligera con usuario sin privilegios) y `.dockerignore`. Comprobación: `docker run` responde en `/health`.
+- [x] **1.1.1** Dockerfile multietapa de la API (compilar → imagen final ligera con usuario sin privilegios) y `.dockerignore`. Comprobación: `docker run` responde en `/health`.
 - [ ] **1.1.2** (ADR, Opus) Cómo se sirve el frontend estático y dónde viven las reglas de Caddy del proyecto (por ejemplo, un fichero del repositorio que el Caddy compartido importa). Se decide con las opciones delante.
 - [ ] **1.1.3** Empaquetar el build del cliente según el ADR anterior.
 - [ ] **1.1.4** `infra/docker-compose.prod.yml`: servicios sin puertos publicados, red interna y red externa `proxy`, PostgreSQL con volumen, límites de CPU y memoria. Comprobación: arranca en local junto a un Caddy de prueba.

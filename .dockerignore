@@ -1,0 +1,14 @@
+# Docker only reads this file from the build context root.
+.git
+**/node_modules
+**/dist
+**/.angular
+**/coverage
+**/*.tsbuildinfo
+
+# Generated inside the image.
+apps/api/src/generated
+
+# Secrets never go into an image.
+**/.env
+**/.env.*
