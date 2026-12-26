@@ -15,11 +15,17 @@ export default async function setup(project: TestProject) {
   const container = await new PostgreSqlContainer('postgres:18-alpine').start();
   const databaseUrl = container.getConnectionUri();
 
-  execFileSync('npx', ['prisma', 'migrate', 'deploy'], {
-    cwd: fileURLToPath(new URL('..', import.meta.url)),
-    env: { ...process.env, DATABASE_URL: databaseUrl },
-    stdio: 'inherit',
-  });
+  try {
+    execFileSync('npx', ['prisma', 'migrate', 'deploy'], {
+      cwd: fileURLToPath(new URL('..', import.meta.url)),
+      env: { ...process.env, DATABASE_URL: databaseUrl },
+      stdio: 'inherit',
+    });
+  } catch (error) {
+    // Vitest never gets the teardown below if setup fails, so stop it here.
+    await container.stop();
+    throw error;
+  }
 
   project.provide('databaseUrl', databaseUrl);
 
