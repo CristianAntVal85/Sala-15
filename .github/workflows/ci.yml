@@ -43,3 +43,34 @@ jobs:
       - run: npm ci
       # Testcontainers starts PostgreSQL on the runner's Docker.
       - run: npm run test:integration
+
+  publish:
+    name: Publish images
+    # Only what has passed every check and is already on main gets published.
+    needs: [checks, integration]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - image: sala15-api
+            dockerfile: apps/api/Dockerfile
+          - image: sala15-web
+            dockerfile: apps/client/Dockerfile
+    env:
+      IMAGE: ghcr.io/cristianantval85/${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # GITHUB_TOKEN is created for this run and expires with it.
+      - run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Same tag as a manual publication: the first 12 characters of the commit.
+      - run: docker build -f ${{ matrix.dockerfile }} -t "$IMAGE:${GITHUB_SHA::12}" .
+      - run: docker push "$IMAGE:${GITHUB_SHA::12}"
