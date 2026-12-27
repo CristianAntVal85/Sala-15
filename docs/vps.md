@@ -31,8 +31,24 @@ El resto de puertos solo escuchan en local. No hay Caddy, Nginx ni Apache activo
 - Hay además un contenedor `mongo` suelto, fuera de Compose, publicado solo en local. No se sabe si algo lo usa: no se toca.
 - Existen varios volúmenes, algunos anónimos. No se borra ninguno.
 
+## Seguridad básica (tarea 1.2.2)
+
+Estado a 27/12/2026. Los puertos de la tabla anterior son los del inventario, antes del firewall.
+
+| Medida                      | Estado                                                                             |
+| --------------------------- | ---------------------------------------------------------------------------------- |
+| SSH sin contraseñas         | Ya estaba: `passwordauthentication no` y `kbdinteractiveauthentication no`         |
+| `root` por SSH              | Solo con clave (`permitrootlogin without-password`)                                |
+| Claves autorizadas          | Una. Si se pierde, se recupera desde la consola de rescate de OVHcloud             |
+| Actualizaciones automáticas | Ya estaban activas (`unattended-upgrades`)                                         |
+| Firewall                    | `ufw` instalado y activo: entra solo 22, 80 y 443 (TCP); la salida queda permitida |
+
+Comprobado: una conexión SSH nueva entra y el otro proyecto carga en el navegador.
+
+- **Cuidado:** los puertos que publica Docker se saltan las reglas de `ufw`. En los compose solo publica puertos el Caddy compartido (o se publican en `127.0.0.1`).
+- **Para deshacer el firewall:** `sudo ufw disable`.
+
 ## Consecuencias para las siguientes tareas
 
-- **1.2.2:** falta comprobar el acceso SSH solo con clave, el firewall y las actualizaciones automáticas. Los puertos que publica Docker se saltan las reglas de `ufw`, así que el firewall por sí solo no protege un contenedor con puertos publicados.
 - **1.2.3:** hay que crear los 2 GB de swap.
 - **1.2.4:** el otro proyecto debe dejar de publicar el puerto 80 para que lo ocupe el Caddy compartido, junto con el 443. Pasará a tener HTTPS, que hoy no tiene: hará falta un nombre de dominio para él y comprobar que funciona así. La vuelta atrás es restaurar su `docker-compose.yml` actual.
