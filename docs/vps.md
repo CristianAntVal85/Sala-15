@@ -90,3 +90,7 @@ cd ~/infra && docker compose down
 cd ~/libros-despliegue && sed -i '/!reset/d' docker-compose.override.yml
 docker compose up -d --no-deps --no-build web
 ```
+
+## DNS (tarea 1.2.5)
+
+La zona de `antonvaldev.com` se gestiona en OVHcloud. Los registros `A` de `sala15` y `libros` apuntan al VPS. `sala15.antonvaldev.com` no responde todavía: su bloque en el `Caddyfile` llega con el primer despliegue (1.3.2).
