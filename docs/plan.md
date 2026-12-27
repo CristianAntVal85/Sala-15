@@ -141,9 +141,9 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 ### Fase 1.3 — Primer despliegue a mano
 
-**Conceptos:** GitHub Container Registry, tokens de solo lectura, ciclo completo de un despliegue. Se hace a mano primero porque automatizar algo que nunca se ha hecho a mano obliga a depurar dos cosas a la vez.
+**Conceptos:** GitHub Container Registry, etiquetas de imagen, ciclo completo de un despliegue. Se hace a mano primero porque automatizar algo que nunca se ha hecho a mano obliga a depurar dos cosas a la vez.
 
-- [ ] **1.3.1** Publicar la imagen en GitHub Container Registry desde el PC y autenticar el VPS en el registro con un token de solo lectura (`read:packages`).
+- [ ] **1.3.1** Publicar las imágenes en GitHub Container Registry desde el PC, como paquetes públicos. El VPS las descarga sin credenciales.
 - [ ] **1.3.2** (VPS) Desplegar a mano en `~/sala15` (compose y `.env` de producción) y añadir el sitio al Caddy compartido, que lo reenvía al contenedor `web` (ADR-0003). Las cabeceras de seguridad básicas van en `infra/Caddyfile` (Añadida): HSTS, `X-Content-Type-Options: nosniff` y `Content-Security-Policy: frame-ancestors 'none'`. Comprobación: el subdominio muestra el cliente, `/api/v1/health` responde y `curl -I` muestra las cabeceras.
 
 ### Fase 1.4 — Despliegue automático
@@ -537,6 +537,7 @@ El orden lo decide el promotor (apartado 16). El documento recomienda empezar po
 | 23/12/2026 | iOS: acceso puntual a un Mac, y compilar en la nube como alternativa. Se decide al llegar                                                                                                                                                         | 7.2.1                                                    |
 | 25/12/2026 | Prisma 7 (7.10.1, versión fija) y no la 8: la 8 cambia el modelo de datos, las consultas y las migraciones, y el plan está escrito para la 7. Pasar a la 8 más adelante exige migrar las consultas                                                | 0.4.3 y siguientes                                       |
 | 26/12/2026 | Sala 15 lleva su propio Caddy en un contenedor `web`, con el build del cliente y las reglas del proyecto; el Caddy compartido solo termina HTTPS y reenvía el subdominio (ADR-0003)                                                               | 1.1.3, 1.1.4, 1.3.2, 2.6.6, 2.10.3, 3.4.3, 3.6.2 y 6.5.4 |
+| 27/12/2026 | Imágenes públicas en GHCR: el repositorio ya es público, así que contienen el mismo código, y el VPS no guarda ningún token de GitHub. Los secretos nunca van dentro de la imagen. Un paquete público no puede volver a ser privado               | 1.3.1 y 1.4.1                                            |
 
 ## Huecos del documento detectados al planificar
 

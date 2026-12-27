@@ -23,6 +23,8 @@ FROM manifests AS dependencies
 RUN npm ci --workspace api --omit=dev --omit=optional --ignore-scripts && npm cache clean --force
 
 FROM node:24-alpine
+# Links the published package to its repository in GitHub.
+LABEL org.opencontainers.image.source=https://github.com/CristianAntVal85/Sala-15
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=dependencies /app ./
