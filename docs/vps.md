@@ -57,6 +57,7 @@ Fichero `/swapfile` de 2 GB con permisos 600, activo y añadido a `/etc/fstab` p
 Desde el 27/12/2026, el Caddy de `~/infra` es el único que publica puertos (80 y 443). No pertenece a ningún proyecto. Reparte por nombre de dominio, obtiene y renueva los certificados, y crea la red `proxy`.
 
 - `https://libros.antonvaldev.com` llega al otro proyecto (`libros-web:3000`), que ya no publica el puerto 80.
+- `https://sala15.antonvaldev.com` llega al contenedor `web` de Sala 15 (`sala15-web:8080`), desde la tarea 1.3.2.
 - `http://` con la IP del servidor, la dirección antigua del otro proyecto, redirige a la nueva.
 
 | Fichero en el VPS                                 | Contenido                                                                                            |
@@ -71,6 +72,10 @@ El `Caddyfile`:
 ```caddyfile
 libros.antonvaldev.com {
     reverse_proxy libros-web:3000
+}
+
+sala15.antonvaldev.com {
+    reverse_proxy sala15-web:8080
 }
 
 # The old address of the project, by IP, keeps working.
@@ -93,4 +98,26 @@ docker compose up -d --no-deps --no-build web
 
 ## DNS (tarea 1.2.5)
 
-La zona de `antonvaldev.com` se gestiona en OVHcloud. Los registros `A` de `sala15` y `libros` apuntan al VPS. `sala15.antonvaldev.com` no responde todavía: su bloque en el `Caddyfile` llega con el primer despliegue (1.3.2).
+La zona de `antonvaldev.com` se gestiona en OVHcloud. Los registros `A` de `sala15` y `libros` apuntan al VPS.
+
+## Sala 15 (tarea 1.3.2)
+
+Desplegada a mano el 27/12/2026 en `~/sala15`. Ningún contenedor publica puertos.
+
+| Fichero en el VPS              | Contenido                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------- |
+| `~/sala15/docker-compose.yml`  | Copia de `infra/docker-compose.prod.yml` de la rama `main`                             |
+| `~/sala15/.env` (permisos 600) | `POSTGRES_PASSWORD`, generada en el servidor, y las imágenes `API_IMAGE` y `WEB_IMAGE` |
+
+- **La contraseña solo está en ese `.env`.** PostgreSQL la fija al crear el volumen: cambiarla después en el fichero deja a la API sin acceso a la base.
+- **Los datos están en el volumen `sala15-prod_postgres-data`.** `docker compose down` lo conserva; `docker compose down -v` lo borra.
+
+**Cambiar de versión:** poner en `.env` la nueva etiqueta de las dos imágenes y, en `~/sala15`:
+
+```bash
+docker compose pull && docker compose up -d --wait
+```
+
+**Volver a la versión anterior:** lo mismo con la etiqueta anterior. Esto no deshace cambios en la base de datos.
+
+Comprobado desde fuera del servidor: el cliente carga, `/api/v1/health` responde `{"status":"ok"}`, llegan las tres cabeceras de seguridad, `http://` redirige a `https://` y el otro proyecto sigue funcionando.
