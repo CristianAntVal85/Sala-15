@@ -73,7 +73,42 @@ docker compose -f infra/docker-compose.prod.yml down -v
 docker network rm proxy
 ```
 
-## Publish the images
+## Deployment
+
+Every push to `main` deploys by itself. The `CI` workflow runs the checks, publishes the images tagged with the first 12 characters of the commit, and runs [`infra/deploy.sh`](infra/deploy.sh) on the server over SSH. The script:
+
+1. Downloads the production compose file from `main` and pulls the images of that tag.
+2. Applies pending migrations. If one fails, the running version is left untouched.
+3. Starts the new version. If it does not become healthy, the previous one is restored.
+
+The workflow then checks `/api/v1/health` on the public site.
+
+### Go back to a previous version
+
+The clean way is to revert the change in a pull request: merging it deploys again.
+
+If the site is broken and cannot wait, run the script on the server with an earlier tag:
+
+```bash
+~/sala15/deploy.sh <tag>
+```
+
+- The tag is the first 12 characters of a commit of `main` that was deployed automatically.
+- The next merge to `main` deploys on top, so revert the faulty change too.
+- Migrations are not undone: going back does not restore the database.
+
+### Server setup
+
+Done once, by hand:
+
+- `infra/deploy.sh` is copied to `~/sala15/deploy.sh` with permissions 700. It is not updated by deployments: copy it again when it changes.
+- A dedicated SSH key, limited in `authorized_keys` to that script: `restrict,command="/home/<user>/sala15/deploy.sh" ssh-ed25519 ...`.
+- Repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_USER` and `DEPLOY_KNOWN_HOSTS`.
+- In both GHCR packages, the repository has the `Write` role under _Manage Actions access_.
+
+## Publish the images by hand
+
+Only needed if the workflow cannot do it.
 
 The images are public in GitHub Container Registry, so the server downloads them without credentials. Never put a secret inside an image: they are passed as environment variables when it starts.
 
