@@ -17,6 +17,20 @@ COPY libs libs
 COPY apps/api apps/api
 RUN npm run build --workspace api
 
+# One-off container that applies pending migrations before a new version starts.
+# It keeps the Prisma CLI out of the image that serves requests, and installs only
+# that CLI, at the version of the API, to stay small.
+FROM node:24-alpine AS migrate
+WORKDIR /app
+COPY apps/api/package.json /tmp/api.json
+RUN npm install --no-audit --no-fund \
+  "prisma@$(node -p "require('/tmp/api.json').devDependencies.prisma")" dotenv \
+  && npm cache clean --force
+COPY apps/api/prisma prisma
+COPY apps/api/prisma.config.ts ./
+USER node
+CMD ["npx", "--no-install", "prisma", "migrate", "deploy"]
+
 FROM manifests AS dependencies
 # No scripts: the Prisma CLI is a dev dependency and the client is already compiled.
 # Omitting optional packages also drops the CLI and TypeScript, optional peers of @prisma/client.

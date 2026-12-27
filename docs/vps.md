@@ -112,12 +112,16 @@ Desplegada a mano el 27/12/2026 en `~/sala15`. Ningún contenedor publica puerto
 - **La contraseña solo está en ese `.env`.** PostgreSQL la fija al crear el volumen: cambiarla después en el fichero deja a la API sin acceso a la base.
 - **Los datos están en el volumen `sala15-prod_postgres-data`.** `docker compose down` lo conserva; `docker compose down -v` lo borra.
 
-**Cambiar de versión:** poner en `.env` la nueva etiqueta de las dos imágenes y, en `~/sala15`:
+## Despliegue automático (fase 1.4)
 
-```bash
-docker compose pull && docker compose up -d --wait
-```
+Cada push a `main` despliega solo. Los pasos y la vuelta atrás están en el README, en _Deployment_.
 
-**Volver a la versión anterior:** lo mismo con la etiqueta anterior. Esto no deshace cambios en la base de datos.
+| Elemento del VPS         | Contenido                                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
+| `~/sala15/deploy.sh`     | Copia a mano de `infra/deploy.sh` (permisos 700). Los despliegues no la actualizan                 |
+| `~/.ssh/authorized_keys` | Una segunda clave, solo para GitHub Actions, que únicamente puede ejecutar ese script (`restrict`) |
+
+- **Para retirar el acceso de GitHub:** borrar de `authorized_keys` la línea que termina en `sala15-deploy`. Hay una copia anterior en `authorized_keys.bak`.
+- La clave privada solo está en el secreto `DEPLOY_SSH_KEY` del repositorio. Si se pierde, se crea otra.
 
 Comprobado desde fuera del servidor: el cliente carga, `/api/v1/health` responde `{"status":"ok"}`, llegan las tres cabeceras de seguridad, `http://` redirige a `https://` y el otro proyecto sigue funcionando.

@@ -66,6 +66,26 @@ services:
           cpus: '1'
           memory: 384M
 
+  # Run by the deploy script before the new version starts, never by `up`.
+  migrate:
+    image: ${API_IMAGE:-sala15-api}-migrate
+    profiles: [tools]
+    restart: 'no'
+    environment:
+      DATABASE_URL: postgresql://sala15:${POSTGRES_PASSWORD:?}@postgres:5432/sala15
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - db
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 384M
+
   postgres:
     image: postgres:18-alpine
     restart: unless-stopped

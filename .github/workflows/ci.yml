@@ -43,3 +43,67 @@ jobs:
       - run: npm ci
       # Testcontainers starts PostgreSQL on the runner's Docker.
       - run: npm run test:integration
+
+  publish:
+    name: Publish images
+    # Only what has passed every check and is already on main gets published.
+    needs: [checks, integration]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - image: sala15-api
+            dockerfile: apps/api/Dockerfile
+          - image: sala15-web
+            dockerfile: apps/client/Dockerfile
+    env:
+      IMAGE: ghcr.io/cristianantval85/${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # GITHUB_TOKEN is created for this run and expires with it.
+      - run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Same tag as a manual publication: the first 12 characters of the commit.
+      - run: docker build -f ${{ matrix.dockerfile }} -t "$IMAGE:${GITHUB_SHA::12}" .
+      - run: docker push "$IMAGE:${GITHUB_SHA::12}"
+
+      # Migration image of the same version, under the API package.
+      - if: matrix.image == 'sala15-api'
+        run: |
+          docker build -f ${{ matrix.dockerfile }} --target migrate -t "$IMAGE:${GITHUB_SHA::12}-migrate" .
+          docker push "$IMAGE:${GITHUB_SHA::12}-migrate"
+
+  deploy:
+    name: Deploy to the VPS
+    needs: publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    # One deploy at a time, and none is cut off halfway.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      # The key only runs the deploy script on the server: all it receives is the tag.
+      - env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key)
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" "${GITHUB_SHA::12}"
+
+      - name: Check the public site
+        run: curl -fsS --retry 5 --retry-delay 5 --retry-all-errors https://sala15.antonvaldev.com/api/v1/health
