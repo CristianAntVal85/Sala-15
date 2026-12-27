@@ -143,7 +143,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** GitHub Container Registry, etiquetas de imagen, ciclo completo de un despliegue. Se hace a mano primero porque automatizar algo que nunca se ha hecho a mano obliga a depurar dos cosas a la vez.
 
-- [ ] **1.3.1** Publicar las imágenes en GitHub Container Registry desde el PC, como paquetes públicos. El VPS las descarga sin credenciales.
+- [x] **1.3.1** Publicar las imágenes en GitHub Container Registry desde el PC, como paquetes públicos. El VPS las descarga sin credenciales.
 - [ ] **1.3.2** (VPS) Desplegar a mano en `~/sala15` (compose y `.env` de producción) y añadir el sitio al Caddy compartido, que lo reenvía al contenedor `web` (ADR-0003). Las cabeceras de seguridad básicas van en `infra/Caddyfile` (Añadida): HSTS, `X-Content-Type-Options: nosniff` y `Content-Security-Policy: frame-ancestors 'none'`. Comprobación: el subdominio muestra el cliente, `/api/v1/health` responde y `curl -I` muestra las cabeceras.
 
 ### Fase 1.4 — Despliegue automático
