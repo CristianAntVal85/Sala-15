@@ -48,7 +48,10 @@ Comprobado: una conexión SSH nueva entra y el otro proyecto carga en el navegad
 - **Cuidado:** los puertos que publica Docker se saltan las reglas de `ufw`. En los compose solo publica puertos el Caddy compartido (o se publican en `127.0.0.1`).
 - **Para deshacer el firewall:** `sudo ufw disable`.
 
+## Swap (tarea 1.2.3)
+
+Fichero `/swapfile` de 2 GB con permisos 600, activo y añadido a `/etc/fstab` para que siga tras un reinicio (copia anterior en `/etc/fstab.bak`). `findmnt --verify` no da errores.
+
 ## Consecuencias para las siguientes tareas
 
-- **1.2.3:** hay que crear los 2 GB de swap.
 - **1.2.4:** el otro proyecto debe dejar de publicar el puerto 80 para que lo ocupe el Caddy compartido, junto con el 443. Pasará a tener HTTPS, que hoy no tiene: hará falta un nombre de dominio para él y comprobar que funciona así. La vuelta atrás es restaurar su `docker-compose.yml` actual.
