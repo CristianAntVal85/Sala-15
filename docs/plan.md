@@ -150,9 +150,9 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** CD, secretos de GitHub, claves de despliegue, migraciones en producción.
 
-- [ ] **1.4.1** Workflow de despliegue: en cada push a `main`, tras los tests, construir y publicar las imágenes en GHCR con la etiqueta del commit.
-- [ ] **1.4.2** Paso de despliegue por SSH con una clave dedicada solo a esto: `docker compose pull && docker compose up -d`, migraciones (`prisma migrate deploy`) y comprobación de `/health`.
-- [ ] **1.4.3** Documentar en el README cómo se despliega y cómo volver a la versión anterior (desplegar la etiqueta de imagen anterior). Comprobación: un cambio pequeño fusionado en `main` aparece en la demo sin intervenir.
+- [x] **1.4.1** Workflow de despliegue: en cada push a `main`, tras los tests, construir y publicar las imágenes en GHCR con la etiqueta del commit.
+- [x] **1.4.2** Paso de despliegue por SSH con una clave dedicada solo a esto: `docker compose pull && docker compose up -d`, migraciones (`prisma migrate deploy`) y comprobación de `/health`.
+- [x] **1.4.3** Documentar en el README cómo se despliega y cómo volver a la versión anterior (desplegar la etiqueta de imagen anterior). Comprobación: un cambio pequeño fusionado en `main` aparece en la demo sin intervenir.
 
 ## Etapa 2 — Catálogo
 
