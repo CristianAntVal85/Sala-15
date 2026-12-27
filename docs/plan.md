@@ -136,7 +136,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [x] **1.2.1** Inventario sin tocar nada: qué escucha en los puertos 80 y 443, cómo está desplegado el otro proyecto, versiones de Debian y Docker, RAM y disco libres. Conclusiones anotadas en `docs/`, sin datos sensibles.
 - [x] **1.2.2** Seguridad básica, comprobando antes lo que ya esté hecho: SSH solo con clave, firewall (22, 80, 443) y actualizaciones automáticas. Con una segunda sesión SSH abierta para no quedarse fuera.
 - [x] **1.2.3** Fichero de swap de 2 GB.
-- [ ] **1.2.4** (Opus) Caddy compartido en `~/infra` con la red `proxy`, y el otro proyecto pasado detrás de él, con plan de vuelta atrás y en un momento de poco uso. Comprobación: el otro proyecto sigue funcionando con HTTPS.
+- [x] **1.2.4** (Opus) Caddy compartido en `~/infra` con la red `proxy`, y el otro proyecto pasado detrás de él, con plan de vuelta atrás y en un momento de poco uso. Comprobación: el otro proyecto sigue funcionando con HTTPS.
 - [ ] **1.2.5** DNS: `sala15.antonvaldev.com` (dominio personal) apunta al VPS mientras no haya nombre comercial.
 
 ### Fase 1.3 — Primer despliegue a mano

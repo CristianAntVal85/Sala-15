@@ -52,6 +52,41 @@ Comprobado: una conexión SSH nueva entra y el otro proyecto carga en el navegad
 
 Fichero `/swapfile` de 2 GB con permisos 600, activo y añadido a `/etc/fstab` para que siga tras un reinicio (copia anterior en `/etc/fstab.bak`). `findmnt --verify` no da errores.
 
-## Consecuencias para las siguientes tareas
+## Caddy compartido (tarea 1.2.4)
 
-- **1.2.4:** el otro proyecto debe dejar de publicar el puerto 80 para que lo ocupe el Caddy compartido, junto con el 443. Pasará a tener HTTPS, que hoy no tiene: hará falta un nombre de dominio para él y comprobar que funciona así. La vuelta atrás es restaurar su `docker-compose.yml` actual.
+Desde el 27/12/2026, el Caddy de `~/infra` es el único que publica puertos (80 y 443). No pertenece a ningún proyecto. Reparte por nombre de dominio, obtiene y renueva los certificados, y crea la red `proxy`.
+
+- `https://libros.antonvaldev.com` llega al otro proyecto (`libros-web:3000`), que ya no publica el puerto 80.
+- `http://` con la IP del servidor, la dirección antigua del otro proyecto, redirige a la nueva.
+
+| Fichero en el VPS                                 | Contenido                                                                                            |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `~/infra/docker-compose.yml`                      | Servicio `caddy`, red `proxy` y volúmenes. Los certificados están en `infra_caddy-data`: no se borra |
+| `~/infra/caddy/Caddyfile`                         | Un bloque por sitio                                                                                  |
+| `~/infra/.env`                                    | `SERVER_IP`, la IP pública del servidor                                                              |
+| `~/libros-despliegue/docker-compose.override.yml` | Quita el puerto publicado y une la web a `proxy`, sin modificar el `docker-compose.yml` del proyecto |
+
+El `Caddyfile`:
+
+```caddyfile
+libros.antonvaldev.com {
+    reverse_proxy libros-web:3000
+}
+
+# The old address of the project, by IP, keeps working.
+http://{$SERVER_IP} {
+    redir https://libros.antonvaldev.com{uri} 302
+}
+```
+
+**El override fija la red `libros-red`** porque la red real de los contenedores se llama así, y con el `docker-compose.yml` solo se crearía otra (`libros-despliegue_libros-red`) en la que la web no encontraría a MongoDB.
+
+**Añadir un sitio:** registro `A` en el DNS, contenedor unido a `proxy` con un alias propio, bloque en el `Caddyfile` y, en `~/infra`, `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
+
+**Vuelta atrás** (ensayada en local), para que el otro proyecto vuelva a publicar el puerto 80:
+
+```bash
+cd ~/infra && docker compose down
+cd ~/libros-despliegue && sed -i '/!reset/d' docker-compose.override.yml
+docker compose up -d --no-deps --no-build web
+```
