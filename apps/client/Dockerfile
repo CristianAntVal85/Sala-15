@@ -14,6 +14,8 @@ COPY apps/client apps/client
 RUN npm run build --workspace client
 
 FROM caddy:2-alpine
+# Links the published package to its repository in GitHub.
+LABEL org.opencontainers.image.source=https://github.com/CristianAntVal85/Sala-15
 # The port is above 1024, so the binary needs no capability to bind it. Removing
 # it lets the container start even with every capability dropped.
 RUN setcap -r /usr/bin/caddy

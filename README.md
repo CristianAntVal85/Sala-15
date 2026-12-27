@@ -72,3 +72,24 @@ docker rm -f sala15-edge
 docker compose -f infra/docker-compose.prod.yml down -v
 docker network rm proxy
 ```
+
+## Publish the images
+
+The images are public in GitHub Container Registry, so the server downloads them without credentials. Never put a secret inside an image: they are passed as environment variables when it starts.
+
+Publishing needs a GitHub token with the `write:packages` scope:
+
+```bash
+gh auth refresh -h github.com -s write:packages
+gh auth token | docker login ghcr.io -u CristianAntVal85 --password-stdin
+```
+
+Each image is tagged with the commit it was built from, so publish with a clean working tree:
+
+```bash
+TAG=$(git rev-parse --short=12 HEAD)
+docker build -f apps/api/Dockerfile -t ghcr.io/cristianantval85/sala15-api:$TAG .
+docker build -f apps/client/Dockerfile -t ghcr.io/cristianantval85/sala15-web:$TAG .
+docker push ghcr.io/cristianantval85/sala15-api:$TAG
+docker push ghcr.io/cristianantval85/sala15-web:$TAG
+```
