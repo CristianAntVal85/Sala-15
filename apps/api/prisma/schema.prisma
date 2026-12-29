@@ -1,4 +1,4 @@
-// Models arrive from stage 2. The client is generated into src/ (ignored by Git).
+// The client is generated into src/ (ignored by Git).
 generator client {
   provider            = "prisma-client"
   output              = "../src/generated/prisma"
@@ -8,4 +8,62 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+// Languages offered by the platform. A table, not an enum: activating one is data.
+model Locale {
+  code   String  @id @db.VarChar(10)
+  name   String
+  active Boolean @default(false)
+
+  categoryTranslations CategoryTranslation[]
+  genreTranslations    GenreTranslation[]
+
+  @@map("locales")
+}
+
+// Editorial categories: the rows are fixed, the admin only edits their texts.
+model Category {
+  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug      String @unique
+  sortOrder Int    @map("sort_order") @db.SmallInt
+
+  translations CategoryTranslation[]
+
+  @@map("categories")
+}
+
+model CategoryTranslation {
+  categoryId  String @map("category_id") @db.Uuid
+  locale      String @db.VarChar(10)
+  name        String
+  description String
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  language Locale   @relation(fields: [locale], references: [code])
+
+  @@id([categoryId, locale])
+  @@map("category_translations")
+}
+
+// Genres: unlike categories, the admin can create and remove them.
+model Genre {
+  id   String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug String @unique
+
+  translations GenreTranslation[]
+
+  @@map("genres")
+}
+
+model GenreTranslation {
+  genreId String @map("genre_id") @db.Uuid
+  locale  String @db.VarChar(10)
+  name    String
+
+  genre    Genre  @relation(fields: [genreId], references: [id], onDelete: Cascade)
+  language Locale @relation(fields: [locale], references: [code])
+
+  @@id([genreId, locale])
+  @@map("genre_translations")
 }

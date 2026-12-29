@@ -162,10 +162,10 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** tablas de traducción, claves compuestas, migraciones y seeds de Prisma, cabecera `Accept-Language`.
 
-- [ ] **2.1.1** Modelo `locales` y seed con los cinco idiomas: `es` activo y el resto inactivos hasta su revisión (propuesta 4). `GET /locales` devuelve solo los activos.
-- [ ] **2.1.2** (TDD) Resolución del idioma: una función pura que elige el idioma a partir de `Accept-Language` y los idiomas activos, y otra que elige la traducción con respaldo en español.
-- [ ] **2.1.3** (Decisión) Modelo `categories` + `category_translations`, seed de las cuatro categorías con su orden y `GET /categories`. Slug provisional `cortometrajes` (propuesta 6).
-- [ ] **2.1.4** Modelo `genres` + `genre_translations`, seed de géneros iniciales y `GET /genres`.
+- [x] **2.1.1** Modelo `locales` y seed con los cinco idiomas: `es` activo y el resto inactivos hasta su revisión (propuesta 4). `GET /locales` devuelve solo los activos.
+- [x] **2.1.2** (TDD) Resolución del idioma: una función pura que elige el idioma a partir de `Accept-Language` y los idiomas activos, y otra que elige la traducción con respaldo en español.
+- [x] **2.1.3** (Decisión) Modelo `categories` + `category_translations`, seed de las cuatro categorías con su orden y `GET /categories`. Slug provisional `cortometrajes` (propuesta 6).
+- [x] **2.1.4** Modelo `genres` + `genre_translations`, seed de géneros iniciales y `GET /genres`.
 
 ### Fase 2.2 — Modelo de cortos y directores
 
