@@ -4,3 +4,8 @@
 export interface HealthResponse {
   status: 'ok';
 }
+
+export interface LocaleResponse {
+  code: string;
+  name: string;
+}

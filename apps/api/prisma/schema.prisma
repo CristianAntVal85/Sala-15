@@ -1,4 +1,4 @@
-// Models arrive from stage 2. The client is generated into src/ (ignored by Git).
+// The client is generated into src/ (ignored by Git).
 generator client {
   provider            = "prisma-client"
   output              = "../src/generated/prisma"
@@ -8,4 +8,13 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+// Languages offered by the platform. A table, not an enum: activating one is data.
+model Locale {
+  code   String  @id @db.VarChar(10)
+  name   String
+  active Boolean @default(false)
+
+  @@map("locales")
 }
