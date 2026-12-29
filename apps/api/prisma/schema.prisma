@@ -21,6 +21,7 @@ model Locale {
   users                User[]
   directorTranslations DirectorTranslation[]
   filmTranslations     FilmTranslation[]
+  filmSubtitles        FilmSubtitle[]
 
   @@map("locales")
 }
@@ -56,6 +57,7 @@ model Genre {
   slug String @unique
 
   translations GenreTranslation[]
+  films        FilmGenre[]
 
   @@map("genres")
 }
@@ -116,6 +118,7 @@ model Director {
 
   user         User?                 @relation(fields: [userId], references: [id])
   translations DirectorTranslation[]
+  films        FilmDirector[]
 
   @@map("directors")
 }
@@ -173,6 +176,9 @@ model Film {
   category     Category          @relation(fields: [categoryId], references: [id])
   owner        User              @relation(fields: [uploadedBy], references: [id])
   translations FilmTranslation[]
+  directors    FilmDirector[]
+  genres       FilmGenre[]
+  subtitles    FilmSubtitle[]
 
   @@index([status, publishedAt])
   @@index([durationSeconds])
@@ -194,4 +200,49 @@ model FilmTranslation {
 
   @@id([filmId, locale])
   @@map("film_translations")
+}
+
+enum DirectorRole {
+  director
+  codirector
+
+  @@map("director_role")
+}
+
+model FilmDirector {
+  filmId     String       @map("film_id") @db.Uuid
+  directorId String       @map("director_id") @db.Uuid
+  role       DirectorRole @default(director)
+
+  film     Film     @relation(fields: [filmId], references: [id], onDelete: Cascade)
+  director Director @relation(fields: [directorId], references: [id])
+
+  @@id([filmId, directorId])
+  @@index([directorId])
+  @@map("film_directors")
+}
+
+// The "1 to 3 genres per film" rule is checked in the domain, not here.
+model FilmGenre {
+  filmId  String @map("film_id") @db.Uuid
+  genreId String @map("genre_id") @db.Uuid
+
+  film  Film  @relation(fields: [filmId], references: [id], onDelete: Cascade)
+  genre Genre @relation(fields: [genreId], references: [id])
+
+  @@id([filmId, genreId])
+  @@index([genreId])
+  @@map("film_genres")
+}
+
+model FilmSubtitle {
+  filmId  String @map("film_id") @db.Uuid
+  locale  String @db.VarChar(10)
+  fileUrl String @map("file_url") // WebVTT
+
+  film     Film   @relation(fields: [filmId], references: [id], onDelete: Cascade)
+  language Locale @relation(fields: [locale], references: [code])
+
+  @@id([filmId, locale])
+  @@map("film_subtitles")
 }
