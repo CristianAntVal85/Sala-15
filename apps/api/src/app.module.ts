@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { CategoriesModule } from './categories/categories.module.js';
 import { validateEnv } from './config/env.validation.js';
+import { GenresModule } from './genres/genres.module.js';
 import { HealthModule } from './health/health.module.js';
 import { LocalesModule } from './locales/locales.module.js';
 
@@ -11,6 +12,7 @@ import { LocalesModule } from './locales/locales.module.js';
     HealthModule,
     LocalesModule,
     CategoriesModule,
+    GenresModule,
   ],
 })
 export class AppModule {}

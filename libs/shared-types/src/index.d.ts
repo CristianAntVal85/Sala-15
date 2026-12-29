@@ -15,3 +15,8 @@ export interface CategoryResponse {
   name: string;
   description: string;
 }
+
+export interface GenreResponse {
+  slug: string;
+  name: string;
+}

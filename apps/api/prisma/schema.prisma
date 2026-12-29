@@ -17,6 +17,7 @@ model Locale {
   active Boolean @default(false)
 
   categoryTranslations CategoryTranslation[]
+  genreTranslations    GenreTranslation[]
 
   @@map("locales")
 }
@@ -43,4 +44,26 @@ model CategoryTranslation {
 
   @@id([categoryId, locale])
   @@map("category_translations")
+}
+
+// Genres: unlike categories, the admin can create and remove them.
+model Genre {
+  id   String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug String @unique
+
+  translations GenreTranslation[]
+
+  @@map("genres")
+}
+
+model GenreTranslation {
+  genreId String @map("genre_id") @db.Uuid
+  locale  String @db.VarChar(10)
+  name    String
+
+  genre    Genre  @relation(fields: [genreId], references: [id], onDelete: Cascade)
+  language Locale @relation(fields: [locale], references: [code])
+
+  @@id([genreId, locale])
+  @@map("genre_translations")
 }
