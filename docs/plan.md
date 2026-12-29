@@ -183,7 +183,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** DTOs, validación, paginación por cursor, consultas con Prisma, tests de integración contra una base real.
 
 - [x] **2.3.1** (Opus) Convenciones de la API: DTOs documentados en Swagger, formato de errores y de listas por cursor, y tipos de respuesta en `shared-types`.
-- [ ] **2.3.2** (TDD) Reglas de dominio de los cortos: categoría obligatoria, de 1 a 3 géneros, y cuándo un corto es público (`published` con `published_at` ya pasado).
+- [x] **2.3.2** (TDD) Reglas de dominio de los cortos: categoría obligatoria, de 1 a 3 géneros, y cuándo un corto es público (`published` con `published_at` ya pasado).
 - [ ] **2.3.3** `GET /films/:slug`: ficha con traducción y respaldo en español, directores, géneros, categoría y subtítulos disponibles. 404 si no es público.
 - [ ] **2.3.4** `GET /films` con filtros `category` y `genre`, orden y cursor. Sirve tanto al catálogo como a las filas de la portada, que piden más cortos al desplazarse.
 - [ ] **2.3.5** Búsqueda por título (`q=`) con `pg_trgm`.
