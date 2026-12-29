@@ -8,5 +8,7 @@ export default defineConfig({
     include: ['**/*.int-spec.ts'],
     globalSetup: ['./test/global-setup.ts'],
     setupFiles: ['./test/setup-env.ts'],
+    // Every file shares one database: in parallel, their rows would collide.
+    fileParallelism: false,
   },
 });

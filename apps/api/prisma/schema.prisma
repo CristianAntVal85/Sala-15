@@ -20,6 +20,7 @@ model Locale {
   genreTranslations    GenreTranslation[]
   users                User[]
   directorTranslations DirectorTranslation[]
+  filmTranslations     FilmTranslation[]
 
   @@map("locales")
 }
@@ -31,6 +32,7 @@ model Category {
   sortOrder Int    @map("sort_order") @db.SmallInt
 
   translations CategoryTranslation[]
+  films        Film[]
 
   @@map("categories")
 }
@@ -96,6 +98,7 @@ model User {
 
   language  Locale     @relation(fields: [locale], references: [code])
   directors Director[]
+  films     Film[]
 
   @@map("users")
 }
@@ -127,4 +130,68 @@ model DirectorTranslation {
 
   @@id([directorId, locale])
   @@map("director_translations")
+}
+
+enum FilmStatus {
+  draft
+  processing
+  failed // Transcoding failed for good: see processingError.
+  ready
+  in_review
+  rejected
+  published
+  archived
+
+  @@map("film_status")
+}
+
+// Nullable columns that publishing requires (poster, duration) are checked in the domain.
+model Film {
+  id                  String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug                String     @unique
+  categoryId          String     @map("category_id") @db.Uuid
+  uploadedBy          String     @map("uploaded_by") @db.Uuid // the owner
+  year                Int        @db.SmallInt
+  durationSeconds     Int?       @map("duration_seconds")
+  country             String?    @db.Char(2) // ISO 3166-1 alpha-2
+  originalLanguage    String?    @map("original_language") @db.VarChar(10)
+  hasDialogue         Boolean    @default(true) @map("has_dialogue")
+  ageRating           String?    @map("age_rating") // TP, +7, +12, +16, +18
+  posterUrl           String?    @map("poster_url")
+  backdropUrl         String?    @map("backdrop_url")
+  status              FilmStatus @default(draft)
+  processingError     String?    @map("processing_error")
+  reviewNotes         String?    @map("review_notes") // why it was rejected
+  isFree              Boolean    @default(false) @map("is_free")
+  publishedAt         DateTime?  @map("published_at") @db.Timestamptz // may be in the future
+  videoAssetId        String?    @map("video_asset_id")
+  previewStartSeconds Int?       @map("preview_start_seconds")
+  previewEndSeconds   Int?       @map("preview_end_seconds")
+  createdAt           DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt           DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  category     Category          @relation(fields: [categoryId], references: [id])
+  owner        User              @relation(fields: [uploadedBy], references: [id])
+  translations FilmTranslation[]
+
+  @@index([status, publishedAt])
+  @@index([durationSeconds])
+  @@index([year])
+  @@index([categoryId])
+  @@index([uploadedBy])
+  @@map("films")
+}
+
+// The migration also creates the search index on the title, which Prisma cannot declare.
+model FilmTranslation {
+  filmId   String @map("film_id") @db.Uuid
+  locale   String @db.VarChar(10)
+  title    String
+  synopsis String
+
+  film     Film   @relation(fields: [filmId], references: [id], onDelete: Cascade)
+  language Locale @relation(fields: [locale], references: [code])
+
+  @@id([filmId, locale])
+  @@map("film_translations")
 }
