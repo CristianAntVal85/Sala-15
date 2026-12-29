@@ -16,5 +16,31 @@ model Locale {
   name   String
   active Boolean @default(false)
 
+  categoryTranslations CategoryTranslation[]
+
   @@map("locales")
+}
+
+// Editorial categories: the rows are fixed, the admin only edits their texts.
+model Category {
+  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug      String @unique
+  sortOrder Int    @map("sort_order") @db.SmallInt
+
+  translations CategoryTranslation[]
+
+  @@map("categories")
+}
+
+model CategoryTranslation {
+  categoryId  String @map("category_id") @db.Uuid
+  locale      String @db.VarChar(10)
+  name        String
+  description String
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  language Locale   @relation(fields: [locale], references: [code])
+
+  @@id([categoryId, locale])
+  @@map("category_translations")
 }

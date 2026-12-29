@@ -9,3 +9,9 @@ export interface LocaleResponse {
   code: string;
   name: string;
 }
+
+export interface CategoryResponse {
+  slug: string;
+  name: string;
+  description: string;
+}
