@@ -18,6 +18,7 @@ model Locale {
 
   categoryTranslations CategoryTranslation[]
   genreTranslations    GenreTranslation[]
+  users                User[]
 
   @@map("locales")
 }
@@ -66,4 +67,33 @@ model GenreTranslation {
 
   @@id([genreId, locale])
   @@map("genre_translations")
+}
+
+enum UserRole {
+  user
+  admin
+  creator // Invited filmmaker: no screens yet.
+
+  @@map("user_role")
+}
+
+// The migration also forces the email to lowercase (CHECK constraint).
+model User {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email            String    @unique
+  passwordHash     String?   @map("password_hash") // null once anonymized
+  name             String? // null once anonymized
+  role             UserRole  @default(user)
+  locale           String    @default("es") @db.VarChar(10) // interface and emails
+  emailVerifiedAt  DateTime? @map("email_verified_at") @db.Timestamptz
+  stripeCustomerId String?   @map("stripe_customer_id")
+  marketingConsent Boolean   @default(false) @map("marketing_consent")
+  deletedAt        DateTime? @map("deleted_at") @db.Timestamptz // deletion requested
+  anonymizedAt     DateTime? @map("anonymized_at") @db.Timestamptz
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  language Locale @relation(fields: [locale], references: [code])
+
+  @@map("users")
 }
