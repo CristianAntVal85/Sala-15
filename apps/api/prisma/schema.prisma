@@ -19,6 +19,7 @@ model Locale {
   categoryTranslations CategoryTranslation[]
   genreTranslations    GenreTranslation[]
   users                User[]
+  directorTranslations DirectorTranslation[]
 
   @@map("locales")
 }
@@ -93,7 +94,37 @@ model User {
   createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
   updatedAt        DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  language Locale @relation(fields: [locale], references: [code])
+  language  Locale     @relation(fields: [locale], references: [code])
+  directors Director[]
 
   @@map("users")
+}
+
+model Director {
+  id                String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId            String? @map("user_id") @db.Uuid // only if they have an account
+  name              String
+  slug              String  @unique
+  photoUrl          String? @map("photo_url")
+  country           String? @db.Char(2) // ISO 3166-1 alpha-2
+  website           String?
+  socialLinks       Json?   @map("social_links")
+  pitchVideoAssetId String? @map("pitch_video_asset_id")
+
+  user         User?                 @relation(fields: [userId], references: [id])
+  translations DirectorTranslation[]
+
+  @@map("directors")
+}
+
+model DirectorTranslation {
+  directorId String @map("director_id") @db.Uuid
+  locale     String @db.VarChar(10)
+  bio        String
+
+  director Director @relation(fields: [directorId], references: [id], onDelete: Cascade)
+  language Locale   @relation(fields: [locale], references: [code])
+
+  @@id([directorId, locale])
+  @@map("director_translations")
 }
