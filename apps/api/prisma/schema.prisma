@@ -22,6 +22,9 @@ model Locale {
   directorTranslations DirectorTranslation[]
   filmTranslations     FilmTranslation[]
   filmSubtitles        FilmSubtitle[]
+  tagTranslations      TagTranslation[]
+  extraTranslations    FilmExtraTranslation[]
+  premiereTranslations PremiereTranslation[]
 
   @@map("locales")
 }
@@ -102,6 +105,8 @@ model User {
   directors Director[]
   films     Film[]
 
+  creatorInvitations CreatorInvitation[]
+
   @@map("users")
 }
 
@@ -119,6 +124,7 @@ model Director {
   user         User?                 @relation(fields: [userId], references: [id])
   translations DirectorTranslation[]
   films        FilmDirector[]
+  invitations  CreatorInvitation[]
 
   @@map("directors")
 }
@@ -179,6 +185,10 @@ model Film {
   directors    FilmDirector[]
   genres       FilmGenre[]
   subtitles    FilmSubtitle[]
+  tags         FilmTag[]
+  credits      Credit[]
+  extras       FilmExtra[]
+  premiere     Premiere?
 
   @@index([status, publishedAt])
   @@index([durationSeconds])
@@ -245,4 +255,146 @@ model FilmSubtitle {
 
   @@id([filmId, locale])
   @@map("film_subtitles")
+}
+
+// Everything below is modelled now so the extras (stages 8 and 9) need no costly
+// migrations later. No code uses it yet.
+
+enum TagType {
+  mood
+  festival
+  award
+  theme
+  collection
+
+  @@map("tag_type")
+}
+
+model Tag {
+  id       String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type     TagType
+  slug     String
+  metadata Json? // e.g. { "year": 2025, "section": "Oficial" }
+
+  translations TagTranslation[]
+  films        FilmTag[]
+
+  @@unique([type, slug])
+  @@map("tags")
+}
+
+model TagTranslation {
+  tagId  String @map("tag_id") @db.Uuid
+  locale String @db.VarChar(10)
+  name   String
+
+  tag      Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  language Locale @relation(fields: [locale], references: [code])
+
+  @@id([tagId, locale])
+  @@map("tag_translations")
+}
+
+model FilmTag {
+  filmId   String @map("film_id") @db.Uuid
+  tagId    String @map("tag_id") @db.Uuid
+  position Int?   @db.SmallInt // order inside a collection
+
+  film Film @relation(fields: [filmId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([filmId, tagId])
+  @@index([tagId])
+  @@map("film_tags")
+}
+
+model Credit {
+  id         String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  filmId     String @map("film_id") @db.Uuid
+  personName String @map("person_name")
+  role       String // actor, guion, fotografía...
+  sortOrder  Int    @map("sort_order") @db.SmallInt
+
+  film Film @relation(fields: [filmId], references: [id], onDelete: Cascade)
+
+  @@index([filmId])
+  @@map("credits")
+}
+
+enum FilmExtraType {
+  making_of
+  commentary
+  script
+  trailer
+  other
+
+  @@map("film_extra_type")
+}
+
+model FilmExtra {
+  id              String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  filmId          String        @map("film_id") @db.Uuid
+  type            FilmExtraType
+  videoAssetId    String?       @map("video_asset_id") // if it is a video
+  fileUrl         String?       @map("file_url") // if it is a download
+  subscribersOnly Boolean       @default(true) @map("subscribers_only")
+
+  film         Film                   @relation(fields: [filmId], references: [id], onDelete: Cascade)
+  translations FilmExtraTranslation[]
+
+  @@index([filmId])
+  @@map("film_extras")
+}
+
+model FilmExtraTranslation {
+  extraId String @map("extra_id") @db.Uuid
+  locale  String @db.VarChar(10)
+  title   String
+
+  extra    FilmExtra @relation(fields: [extraId], references: [id], onDelete: Cascade)
+  language Locale    @relation(fields: [locale], references: [code])
+
+  @@id([extraId, locale])
+  @@map("film_extra_translations")
+}
+
+// One premiere per film; its date is Film.publishedAt.
+model Premiere {
+  filmId                   String  @id @map("film_id") @db.Uuid
+  presentationVideoAssetId String? @map("presentation_video_asset_id")
+  liveEventUrl             String? @map("live_event_url")
+
+  film         Film                  @relation(fields: [filmId], references: [id], onDelete: Cascade)
+  translations PremiereTranslation[]
+
+  @@map("premieres")
+}
+
+model PremiereTranslation {
+  filmId       String @map("film_id") @db.Uuid
+  locale       String @db.VarChar(10)
+  presentation String
+
+  premiere Premiere @relation(fields: [filmId], references: [filmId], onDelete: Cascade)
+  language Locale   @relation(fields: [locale], references: [code])
+
+  @@id([filmId, locale])
+  @@map("premiere_translations")
+}
+
+// The migration also forces the email to lowercase (CHECK constraint).
+model CreatorInvitation {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email      String
+  directorId String?   @map("director_id") @db.Uuid // profile they will manage
+  tokenHash  String    @unique @map("token_hash") // never the plain token
+  invitedBy  String    @map("invited_by") @db.Uuid
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz
+  acceptedAt DateTime? @map("accepted_at") @db.Timestamptz
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  director Director? @relation(fields: [directorId], references: [id])
+  inviter  User      @relation(fields: [invitedBy], references: [id])
+
+  @@map("creator_invitations")
 }
