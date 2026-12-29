@@ -21,6 +21,19 @@ Run from the repository root; each one covers every workspace that defines it.
 | `npm run build`            | Builds the API and the client |
 | `npm run format:check`     | Checks formatting             |
 
+## Development data
+
+To fill the local database with fictitious films and directors (development only, safe to run again):
+
+```bash
+docker compose -f infra/docker-compose.yml up -d --wait
+cd apps/api
+npx prisma migrate dev
+npx prisma db seed
+```
+
+It needs `DATABASE_URL` in `apps/api/.env`, and refuses to run unless the database is on `localhost`. The seeded films have no video.
+
 ## Docker images
 
 Build the API image from the repository root:

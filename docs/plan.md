@@ -171,12 +171,12 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** relaciones N:M, índices, búsqueda por similitud con `pg_trgm`, revisar el SQL de cada migración.
 
-- [ ] **2.2.1** Modelo `users` según el apartado 5 (con el rol `creator` ★), todavía sin endpoints.
-- [ ] **2.2.2** Modelo `directors` + `director_translations`, con sus campos ★.
-- [ ] **2.2.3** (Opus) Modelo `films` + `film_translations`, con los índices del apartado 5 y el índice GIN con `pg_trgm` sobre el título. Cambios respecto al apartado 5: `status` incluye `failed`, se añade `processing_error text null`, y `duration_seconds`, `poster_url` y `backdrop_url` admiten `null` (ver [Decisiones tomadas](#decisiones-tomadas)).
-- [ ] **2.2.4** Relaciones `film_directors`, `film_genres` y `film_subtitles`.
-- [ ] **2.2.5** Tablas ★ sin código que las use: `tags` (con traducciones y `film_tags`, que lleva `position smallint null` para ordenar las colecciones), `credits`, `film_extras` (con traducciones), `premieres` (con traducciones) y `creator_invitations`. El documento las quiere desde el principio para que los extras no exijan migraciones costosas.
-- [ ] **2.2.6** Seed de desarrollo: unos 8 cortos y 3 directores ficticios, publicados, con textos en español (algunos también en inglés), pósters de relleno y la etiqueta `destacados` (tipo `collection`) en algunos de ellos. Comprobación: tras el seed, hay datos navegables.
+- [x] **2.2.1** Modelo `users` según el apartado 5 (con el rol `creator` ★), todavía sin endpoints.
+- [x] **2.2.2** Modelo `directors` + `director_translations`, con sus campos ★.
+- [x] **2.2.3** (Opus) Modelo `films` + `film_translations`, con los índices del apartado 5 y el índice GIN con `pg_trgm` sobre el título. Cambios respecto al apartado 5: `status` incluye `failed`, se añade `processing_error text null`, y `duration_seconds`, `poster_url` y `backdrop_url` admiten `null` (ver [Decisiones tomadas](#decisiones-tomadas)).
+- [x] **2.2.4** Relaciones `film_directors`, `film_genres` y `film_subtitles`.
+- [x] **2.2.5** Tablas ★ sin código que las use: `tags` (con traducciones y `film_tags`, que lleva `position smallint null` para ordenar las colecciones), `credits`, `film_extras` (con traducciones), `premieres` (con traducciones) y `creator_invitations`. El documento las quiere desde el principio para que los extras no exijan migraciones costosas.
+- [x] **2.2.6** Seed de desarrollo: unos 8 cortos y 3 directores ficticios, publicados, con textos en español (algunos también en inglés), pósters de relleno y la etiqueta `destacados` (tipo `collection`) en algunos de ellos. Comprobación: tras el seed, hay datos navegables.
 
 ### Fase 2.3 — API pública del catálogo
 
