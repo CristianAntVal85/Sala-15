@@ -1,7 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
-import type { LocaleResponse } from '@sala15/shared-types';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { LocaleDto } from './locale.dto.js';
 
 @ApiTags('locales')
 @Controller('locales')
@@ -10,8 +10,11 @@ export class LocalesController {
 
   @Get()
   @ApiOperation({ summary: 'List the languages offered to the public' })
-  @ApiOkResponse({ description: 'The active locales, ordered by code' })
-  findActive(): Promise<LocaleResponse[]> {
+  @ApiOkResponse({
+    description: 'The active locales, ordered by code',
+    type: [LocaleDto],
+  })
+  findActive(): Promise<LocaleDto[]> {
     return this.prisma.locale.findMany({
       where: { active: true },
       select: { code: true, name: true },

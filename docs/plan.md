@@ -180,14 +180,14 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 ### Fase 2.3 — API pública del catálogo
 
-**Conceptos:** DTOs, validación, paginación, consultas con Prisma, tests de integración contra una base real.
+**Conceptos:** DTOs, validación, paginación por cursor, consultas con Prisma, tests de integración contra una base real.
 
-- [ ] **2.3.1** (Opus) Convenciones de la API: DTOs documentados en Swagger, formato de errores y de paginación, y tipos de respuesta en `shared-types`.
+- [x] **2.3.1** (Opus) Convenciones de la API: DTOs documentados en Swagger, formato de errores y de listas por cursor, y tipos de respuesta en `shared-types`.
 - [ ] **2.3.2** (TDD) Reglas de dominio de los cortos: categoría obligatoria, de 1 a 3 géneros, y cuándo un corto es público (`published` con `published_at` ya pasado).
 - [ ] **2.3.3** `GET /films/:slug`: ficha con traducción y respaldo en español, directores, géneros, categoría y subtítulos disponibles. 404 si no es público.
-- [ ] **2.3.4** `GET /films` con filtros `category` y `genre`, paginación y orden.
+- [ ] **2.3.4** `GET /films` con filtros `category` y `genre`, orden y cursor. Sirve tanto al catálogo como a las filas de la portada, que piden más cortos al desplazarse.
 - [ ] **2.3.5** Búsqueda por título (`q=`) con `pg_trgm`.
-- [ ] **2.3.6** `GET /home` con las filas de la portada: novedades, por categoría, por género y destacados. "Destacados" son los cortos con la etiqueta `collection` de slug `destacados`, ordenados por `position` y, si no la tienen, por fecha de publicación.
+- [ ] **2.3.6** `GET /home` con las filas de la portada: novedades, por categoría, por género y destacados. Cada fila trae sus primeros cortos y el cursor para pedir los siguientes. "Destacados" son los cortos con la etiqueta `collection` de slug `destacados`, ordenados por `position` y, si no la tienen, por fecha de publicación.
 - [ ] **2.3.7** `GET /directors/:slug`: ficha básica con biografía, foto y cortos publicados.
 
 ### Fase 2.4 — Base del frontend
@@ -204,10 +204,10 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** patrón contenedor-presentacional, entradas y salidas de componentes, query params como estado, _debounce_.
 
-- [ ] **2.5.1** Componentes presentacionales `film-card` y `film-row`, con sus tests ("con estas entradas, muestran esto").
-- [ ] **2.5.2** Portada: consume `/home` y pinta las filas.
+- [ ] **2.5.1** Componentes presentacionales `film-card` y `film-row` (con desplazamiento lateral), con sus tests ("con estas entradas, muestran esto").
+- [ ] **2.5.2** Portada: consume `/home`, pinta las filas y pide más cortos de una fila al llegar a su final.
 - [ ] **2.5.3** Ficha del corto (`/:locale/film/:slug`), con el botón "Ver" desactivado hasta la etapa 3. El fondo es opcional: desde la etapa 3, si falta, se usa la miniatura del vídeo.
-- [ ] **2.5.4** Catálogo (`/:locale/browse`) con filtros de categoría y género guardados en la URL, y paginación.
+- [ ] **2.5.4** Catálogo (`/:locale/browse`) con filtros de categoría y género guardados en la URL, y scroll infinito.
 - [ ] **2.5.5** Búsqueda por título con _debounce_ dentro del catálogo.
 - [ ] **2.5.6** Ficha básica del director (`/:locale/director/:slug`).
 
@@ -526,18 +526,19 @@ El orden lo decide el promotor (apartado 16). El documento recomienda empezar po
 
 ## Decisiones tomadas
 
-| Fecha      | Decisión                                                                                                                                                                                                                                          | Afecta a                                                 |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| 23/12/2026 | Se mantienen las cinco tareas añadidas. El límite de intentos del login se adelanta a la fase 2.6 y las cabeceras básicas, a la 1.3.2; la CSP se queda en la 6.5.4. Motivo: el panel de administración es público desde la etapa 2 (desviación 1) | 1.3.2, 2.6.6, 4.3.4 y 6.5.4                              |
-| 23/12/2026 | Transcodificación fallida: estado `failed` y campo `processing_error`. Solo se llega a él cuando pg-boss agota los reintentos                                                                                                                     | 2.2.3, 3.1.2 y 3.3.4                                     |
-| 23/12/2026 | `duration_seconds`, `poster_url` y `backdrop_url` admiten `null`, porque un borrador no los tiene. Publicar exige póster y vídeo listo. El fondo es opcional: si falta, se usa la miniatura del vídeo                                             | 2.2.3, 2.5.3 y 3.1.2                                     |
-| 23/12/2026 | "Destacados": etiqueta `collection` con slug `destacados`, `position` en `film_tags` (también para las sesiones temáticas) y casilla "Destacado" en el formulario del admin                                                                       | 2.2.5, 2.2.6, 2.3.6, 2.7.4 y 2.9.2                       |
-| 23/12/2026 | Dominio de la demo: `sala15.antonvaldev.com`. Se descartan sslip.io y nip.io: no están en la Public Suffix List, así que comparten con todos sus usuarios el límite de certificados de Let's Encrypt                                              | 1.2.5 y 4.7.1                                            |
-| 23/12/2026 | API con Oxlint y Vitest (los de serie del CLI de Nest 12) en lugar de ESLint y Jest. Sin `@nestjs/observe`: envía telemetría a un servicio externo, incompatible con el criterio de RGPD. El cliente Angular sigue con angular-eslint             | 0.2.1, 0.5.1 y 0.5.2                                     |
-| 23/12/2026 | iOS: acceso puntual a un Mac, y compilar en la nube como alternativa. Se decide al llegar                                                                                                                                                         | 7.2.1                                                    |
-| 25/12/2026 | Prisma 7 (7.10.1, versión fija) y no la 8: la 8 cambia el modelo de datos, las consultas y las migraciones, y el plan está escrito para la 7. Pasar a la 8 más adelante exige migrar las consultas                                                | 0.4.3 y siguientes                                       |
-| 26/12/2026 | Sala 15 lleva su propio Caddy en un contenedor `web`, con el build del cliente y las reglas del proyecto; el Caddy compartido solo termina HTTPS y reenvía el subdominio (ADR-0003)                                                               | 1.1.3, 1.1.4, 1.3.2, 2.6.6, 2.10.3, 3.4.3, 3.6.2 y 6.5.4 |
-| 27/12/2026 | Imágenes públicas en GHCR: el repositorio ya es público, así que contienen el mismo código, y el VPS no guarda ningún token de GitHub. Los secretos nunca van dentro de la imagen. Un paquete público no puede volver a ser privado               | 1.3.1 y 1.4.1                                            |
+| Fecha      | Decisión                                                                                                                                                                                                                                                | Afecta a                                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 23/12/2026 | Se mantienen las cinco tareas añadidas. El límite de intentos del login se adelanta a la fase 2.6 y las cabeceras básicas, a la 1.3.2; la CSP se queda en la 6.5.4. Motivo: el panel de administración es público desde la etapa 2 (desviación 1)       | 1.3.2, 2.6.6, 4.3.4 y 6.5.4                              |
+| 23/12/2026 | Transcodificación fallida: estado `failed` y campo `processing_error`. Solo se llega a él cuando pg-boss agota los reintentos                                                                                                                           | 2.2.3, 3.1.2 y 3.3.4                                     |
+| 23/12/2026 | `duration_seconds`, `poster_url` y `backdrop_url` admiten `null`, porque un borrador no los tiene. Publicar exige póster y vídeo listo. El fondo es opcional: si falta, se usa la miniatura del vídeo                                                   | 2.2.3, 2.5.3 y 3.1.2                                     |
+| 23/12/2026 | "Destacados": etiqueta `collection` con slug `destacados`, `position` en `film_tags` (también para las sesiones temáticas) y casilla "Destacado" en el formulario del admin                                                                             | 2.2.5, 2.2.6, 2.3.6, 2.7.4 y 2.9.2                       |
+| 23/12/2026 | Dominio de la demo: `sala15.antonvaldev.com`. Se descartan sslip.io y nip.io: no están en la Public Suffix List, así que comparten con todos sus usuarios el límite de certificados de Let's Encrypt                                                    | 1.2.5 y 4.7.1                                            |
+| 23/12/2026 | API con Oxlint y Vitest (los de serie del CLI de Nest 12) en lugar de ESLint y Jest. Sin `@nestjs/observe`: envía telemetría a un servicio externo, incompatible con el criterio de RGPD. El cliente Angular sigue con angular-eslint                   | 0.2.1, 0.5.1 y 0.5.2                                     |
+| 23/12/2026 | iOS: acceso puntual a un Mac, y compilar en la nube como alternativa. Se decide al llegar                                                                                                                                                               | 7.2.1                                                    |
+| 25/12/2026 | Prisma 7 (7.10.1, versión fija) y no la 8: la 8 cambia el modelo de datos, las consultas y las migraciones, y el plan está escrito para la 7. Pasar a la 8 más adelante exige migrar las consultas                                                      | 0.4.3 y siguientes                                       |
+| 26/12/2026 | Sala 15 lleva su propio Caddy en un contenedor `web`, con el build del cliente y las reglas del proyecto; el Caddy compartido solo termina HTTPS y reenvía el subdominio (ADR-0003)                                                                     | 1.1.3, 1.1.4, 1.3.2, 2.6.6, 2.10.3, 3.4.3, 3.6.2 y 6.5.4 |
+| 27/12/2026 | Imágenes públicas en GHCR: el repositorio ya es público, así que contienen el mismo código, y el VPS no guarda ningún token de GitHub. Los secretos nunca van dentro de la imagen. Un paquete público no puede volver a ser privado                     | 1.3.1 y 1.4.1                                            |
+| 29/12/2026 | Listas por cursor (`cursor` y `limit`; respuesta `items` y `nextCursor`) en lugar de páginas numeradas: la portada son filas con desplazamiento lateral, y con páginas un corto recién publicado haría que se repitieran otros. No se devuelve el total | 2.3.1, 2.3.4, 2.3.6, 2.5.1, 2.5.2 y 2.5.4                |
 
 ## Huecos del documento detectados al planificar
 
@@ -552,6 +553,8 @@ Hay que llevarlos a la siguiente versión del documento (0.4). Los marcados como
 7. **Dónde se guarda el registro de anonimizaciones** fuera de la base de datos (6.1.4). Se decide junto con el almacenamiento de los originales.
 8. **Dónde van las copias de seguridad** fuera del VPS (6.4.3). Puede ser el mismo proveedor que los originales.
 9. **El documento presenta `infra/Caddyfile` como referencia del proxy compartido.** Resuelto: contiene las reglas propias de Sala 15, que ejecuta el contenedor `web` (ADR-0003); falta actualizar los diagramas y el apartado 11.
+10. **La fila "Nos deja pronto" no tiene datos en el modelo.** Falta guardar hasta cuándo se puede emitir cada corto (duración de la licencia) y decidir con el promotor qué ocurre al vencer: si el corto se retira solo y con cuánta antelación se avisa.
+11. **El apartado 6 define `page=` en `GET /films`.** Resuelto: se usa un cursor (ver [Decisiones tomadas](#decisiones-tomadas)); falta actualizar el documento.
 
 ## Tareas añadidas que no están en el documento
 

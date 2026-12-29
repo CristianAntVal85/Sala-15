@@ -5,10 +5,10 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import type { GenreResponse } from '@sala15/shared-types';
 import { LocalesService } from '../locales/locales.service.js';
 import { pickTranslation } from '../locales/resolve-locale.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { GenreDto } from './genre.dto.js';
 
 @ApiTags('genres')
 @Controller('genres')
@@ -22,10 +22,13 @@ export class GenresController {
   @Header('Vary', 'Accept-Language')
   @ApiOperation({ summary: 'List the genres' })
   @ApiHeader({ name: 'Accept-Language', required: false })
-  @ApiOkResponse({ description: 'The genres, sorted by name' })
+  @ApiOkResponse({
+    description: 'The genres, sorted by name',
+    type: [GenreDto],
+  })
   async findAll(
     @Headers('accept-language') acceptLanguage?: string,
-  ): Promise<GenreResponse[]> {
+  ): Promise<GenreDto[]> {
     const locale = await this.locales.resolve(acceptLanguage);
     const genres = await this.prisma.genre.findMany({
       include: { translations: true },
