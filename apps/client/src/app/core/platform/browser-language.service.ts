@@ -1,11 +1,12 @@
-import { DOCUMENT, inject, Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { WINDOW } from './window';
 
 @Injectable({ providedIn: 'root' })
 export class BrowserLanguageService {
-  private readonly document = inject(DOCUMENT);
+  private readonly window = inject(WINDOW);
 
   /** The user's preferred languages, most preferred first (e.g. 'eu-ES'). */
   languages(): readonly string[] {
-    return this.document.defaultView?.navigator.languages ?? [];
+    return this.window?.navigator.languages ?? [];
   }
 }

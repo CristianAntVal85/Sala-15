@@ -34,6 +34,24 @@ module.exports = defineConfig([
     },
   },
   {
+    // Browser globals only through core/platform, so they can be replaced in
+    // tests and in server rendering. `document` comes from inject(DOCUMENT).
+    files: ['**/*.ts'],
+    ignores: ['src/app/core/platform/**', '**/*.spec.ts'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        {
+          globals: ['window', 'document', 'localStorage'].map((name) => ({
+            name,
+            message: 'Use the wrappers in core/platform or inject(DOCUMENT).',
+          })),
+          checkGlobalObject: true,
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.html'],
     extends: [
       angular.configs.templateRecommended,
