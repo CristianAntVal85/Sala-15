@@ -1,0 +1,17 @@
+{
+  "home": {
+    "comingSoon": "Cortometrajes, muy pronto.",
+    "apiStatus": "API: {{ status }}"
+  },
+  "apiStatus": {
+    "ok": "ok",
+    "checking": "comprobando...",
+    "unavailable": "no disponible"
+  },
+  "header": {
+    "language": "Idioma"
+  },
+  "nav": {
+    "home": "Inicio"
+  }
+}

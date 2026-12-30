@@ -1,10 +1,9 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Sala 15</ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content class="ion-padding">
-  <p>Short films, coming soon.</p>
-  <p>API: {{ apiStatus() }}</p>
+  <p>{{ 'home.comingSoon' | transloco }}</p>
+  <p>
+    {{
+      'home.apiStatus'
+        | transloco: { status: ('apiStatus.' + apiStatus() | transloco) }
+    }}
+  </p>
 </ion-content>

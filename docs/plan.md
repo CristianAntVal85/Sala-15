@@ -194,11 +194,11 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** Transloco, rutas con parámetros, guards, interceptores HTTP, abstraer `window` y `localStorage`.
 
-- [ ] **2.4.1** Transloco con los cinco idiomas, el fichero `es` como referencia y respaldo en español.
-- [ ] **2.4.2** Rutas con idioma (`/:locale/...`): `/` redirige al idioma del navegador entre los activos (por defecto, `es`) y un guard valida el idioma de la URL y lo activa.
-- [ ] **2.4.3** Interceptor que añade `Accept-Language` con el idioma de la URL a cada petición a la API.
-- [ ] **2.4.4** Servicios que envuelven `window`, `document` y `localStorage` (apartado 4) y (Añadida) una regla de lint que prohíbe usarlos directamente.
-- [ ] **2.4.5** Estructura visual con Ionic: cabecera con selector de idioma (solo los activos), navegación y pie.
+- [x] **2.4.1** Transloco con los cinco idiomas, el fichero `es` como referencia y respaldo en español.
+- [x] **2.4.2** Rutas con idioma (`/:locale/...`): `/` redirige al idioma del navegador entre los activos (por defecto, `es`) y un guard valida el idioma de la URL y lo activa.
+- [x] **2.4.3** Interceptor que añade `Accept-Language` con el idioma de la URL a cada petición a la API.
+- [x] **2.4.4** Servicios que envuelven `window`, `document` y `localStorage` (apartado 4) y (Añadida) una regla de lint que prohíbe usarlos directamente.
+- [x] **2.4.5** Estructura visual con Ionic: cabecera con selector de idioma (solo los activos), navegación y pie.
 
 ### Fase 2.5 — Páginas públicas
 
