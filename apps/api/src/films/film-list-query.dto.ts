@@ -1,5 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { IsOptional, IsString, MaxLength } from 'class-validator';
 import { CursorQueryDto } from '../common/cursor-query.dto.js';
 
 export class FilmListQueryDto extends CursorQueryDto {
@@ -12,4 +13,16 @@ export class FilmListQueryDto extends CursorQueryDto {
   @IsOptional()
   @IsString()
   genre?: string;
+
+  @ApiPropertyOptional({
+    description: 'Part of a title, in any language; accents and typos allowed',
+    maxLength: 100,
+  })
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim() : value,
+  )
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  q?: string;
 }

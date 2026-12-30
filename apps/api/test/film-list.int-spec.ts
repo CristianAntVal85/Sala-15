@@ -21,6 +21,7 @@ describe('Film list (integration)', () => {
       status = 'published' as 'draft' | 'published',
       category = 'opera-prima',
       genre = 'drama',
+      title = slug,
     } = {},
   ) =>
     prisma.film.create({
@@ -36,7 +37,7 @@ describe('Film list (integration)', () => {
             create: { email: 'owner@example.com' },
           },
         },
-        translations: { create: { locale: 'es', title: slug, synopsis: '' } },
+        translations: { create: { locale: 'es', title, synopsis: '' } },
         genres: { create: { genre: { connect: { slug: genre } } } },
       },
     });
@@ -163,5 +164,54 @@ describe('Film list (integration)', () => {
 
   it('answers 400 to a limit over the maximum', () => {
     return list({ limit: 51 }).expect(400);
+  });
+
+  describe('search by title', () => {
+    beforeEach(async () => {
+      await createFilm('cancion', { title: 'La canción', publishedAt: day(1) });
+      await createFilm('canto', {
+        title: 'El canto del mar',
+        publishedAt: day(2),
+        genre: 'terror',
+      });
+      const { id } = await createFilm('canicas', {
+        title: 'Canicas',
+        publishedAt: day(3),
+      });
+      await prisma.filmTranslation.create({
+        data: { filmId: id, locale: 'en', title: 'Marbles', synopsis: '' },
+      });
+      await createFilm('draft', { title: 'Canción nueva', status: 'draft' });
+    });
+
+    it.each([
+      ['part of a word', 'can', ['canicas', 'canto', 'cancion']],
+      ['no accents and capitals', 'LA CANCION', ['cancion']],
+      ['a typo', 'la cancoin', ['cancion']],
+      ['a title in another language', 'marbles', ['canicas']],
+      ['nothing alike', 'zzz', []],
+      ['a wildcard, as plain text', '%', []],
+      ['another wildcard', '_', []],
+    ])('finds by %s', async (_, q, expected) => {
+      expect(await slugs({ q })).toEqual(expected);
+    });
+
+    it('ignores a blank search', async () => {
+      expect(await slugs({ q: '   ' })).toHaveLength(3);
+    });
+
+    it('combines with the filters and the cursor', async () => {
+      expect(await slugs({ q: 'can', genre: 'terror' })).toEqual(['canto']);
+
+      const { nextCursor } = await page({ q: 'can', limit: 2 });
+
+      expect(await slugs({ q: 'can', cursor: nextCursor! })).toEqual([
+        'cancion',
+      ]);
+    });
+
+    it('answers 400 to a text that is too long', () => {
+      return list({ q: 'a'.repeat(101) }).expect(400);
+    });
   });
 });

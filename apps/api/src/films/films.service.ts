@@ -16,7 +16,7 @@ export class FilmsService {
   constructor(private readonly prisma: PrismaService) {}
 
   async findPublicPage(
-    { category, genre, cursor, limit }: FilmListQueryDto,
+    { category, genre, q, cursor, limit }: FilmListQueryDto,
     locale: string,
   ): Promise<FilmPageDto> {
     const films = await this.prisma.film.findMany({
@@ -24,6 +24,7 @@ export class FilmsService {
         ...publicFilmFilter(new Date()),
         ...(category && { category: { slug: category } }),
         ...(genre && { genres: { some: { genre: { slug: genre } } } }),
+        ...(q && { id: { in: await this.idsByTitle(q) } }),
         ...(cursor && this.after(cursor)),
       },
       orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
@@ -52,6 +53,20 @@ export class FilmsService {
           ? encodeFilmCursor({ publishedAt: last.publishedAt!, id: last.id })
           : null,
     };
+  }
+
+  // Prisma cannot express a trigram search, so this only finds the ids and the list
+  // query does the rest. Both conditions use the index on immutable_unaccent(title).
+  private async idsByTitle(text: string): Promise<string[]> {
+    // In ILIKE, "%" and "_" are wildcards unless escaped.
+    const pattern = `%${text.replace(/[\\%_]/g, '\\$&')}%`;
+
+    const rows = await this.prisma.$queryRaw<{ film_id: string }[]>`
+      SELECT DISTINCT film_id FROM film_translations
+      WHERE immutable_unaccent(title) ILIKE immutable_unaccent(${pattern}) -- part of it
+         OR immutable_unaccent(title) % immutable_unaccent(${text}) -- a typo`;
+
+    return rows.map((row) => row.film_id);
   }
 
   // The films that come after the cursor in the order of the list.
