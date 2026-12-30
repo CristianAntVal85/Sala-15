@@ -21,6 +21,43 @@ export interface GenreResponse {
   name: string;
 }
 
+// A category or a genre as part of a film.
+export interface TaxonomyRef {
+  slug: string;
+  name: string;
+}
+
+export interface FilmDirectorResponse {
+  slug: string;
+  name: string;
+  role: 'director' | 'codirector';
+}
+
+export interface SubtitleResponse {
+  locale: string;
+  name: string;
+}
+
+export interface FilmDetailResponse {
+  id: string;
+  slug: string;
+  title: string;
+  synopsis: string;
+  year: number;
+  durationSeconds: number | null;
+  country: string | null;
+  originalLanguage: string | null;
+  hasDialogue: boolean;
+  ageRating: string | null;
+  posterUrl: string | null;
+  backdropUrl: string | null;
+  isFree: boolean;
+  category: TaxonomyRef;
+  genres: TaxonomyRef[];
+  directors: FilmDirectorResponse[];
+  subtitles: SubtitleResponse[];
+}
+
 // Every error of the API has this shape. The texts are technical and in English:
 // the client decides what the user reads.
 export interface ApiErrorResponse {
