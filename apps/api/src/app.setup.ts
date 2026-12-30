@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { ApiValidationPipe } from './common/api-validation.pipe.js';
 
 export const API_PREFIX = 'api/v1';
 export const DOCS_PATH = 'api/docs';
@@ -7,6 +8,7 @@ export const DOCS_PATH = 'api/docs';
 // Shared by main.ts and the integration tests so both run the same configuration.
 export function configureApp(app: INestApplication): void {
   app.setGlobalPrefix(API_PREFIX);
+  app.useGlobalPipes(new ApiValidationPipe());
 
   const config = new DocumentBuilder()
     .setTitle('Sala 15 API')

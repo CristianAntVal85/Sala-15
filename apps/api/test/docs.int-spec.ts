@@ -36,4 +36,25 @@ describe('API docs (integration)', () => {
 
     expect(response.body.paths).toHaveProperty('/api/v1/health');
   });
+
+  it.each([
+    ['health', 'HealthDto', ['status']],
+    ['locales', 'LocaleDto', ['code', 'name']],
+    ['categories', 'CategoryDto', ['slug', 'name', 'description']],
+    ['genres', 'GenreDto', ['slug', 'name']],
+  ])('describes the fields that /%s returns', async (path, dto, fields) => {
+    const { body } = await request(app.getHttpServer())
+      .get('/api/docs-json')
+      .expect(200);
+    const { schema } =
+      body.paths[`/api/v1/${path}`].get.responses['200'].content[
+        'application/json'
+      ];
+
+    // Lists carry the reference in "items".
+    expect((schema.items ?? schema).$ref).toBe(`#/components/schemas/${dto}`);
+    expect(Object.keys(body.components.schemas[dto].properties)).toEqual(
+      fields,
+    );
+  });
 });

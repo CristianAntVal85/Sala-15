@@ -5,10 +5,10 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import type { CategoryResponse } from '@sala15/shared-types';
 import { LocalesService } from '../locales/locales.service.js';
 import { pickTranslation } from '../locales/resolve-locale.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { CategoryDto } from './category.dto.js';
 
 @ApiTags('categories')
 @Controller('categories')
@@ -23,10 +23,13 @@ export class CategoriesController {
   @Header('Vary', 'Accept-Language')
   @ApiOperation({ summary: 'List the editorial categories' })
   @ApiHeader({ name: 'Accept-Language', required: false })
-  @ApiOkResponse({ description: 'The categories, in home page order' })
+  @ApiOkResponse({
+    description: 'The categories, in home page order',
+    type: [CategoryDto],
+  })
   async findAll(
     @Headers('accept-language') acceptLanguage?: string,
-  ): Promise<CategoryResponse[]> {
+  ): Promise<CategoryDto[]> {
     const locale = await this.locales.resolve(acceptLanguage);
     const categories = await this.prisma.category.findMany({
       include: { translations: true },
