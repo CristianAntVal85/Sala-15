@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Sala 15</ion-title>
+    <nav slot="end">
+      <a [routerLink]="['/', language()]">{{ 'nav.home' | transloco }}</a>
+    </nav>
+    @if (locales().length > 1) {
+      <!-- A native select: ion-select adds 340 kB to the first download. -->
+      <select
+        slot="end"
+        #select
+        [attr.aria-label]="'header.language' | transloco"
+        (change)="changeLanguage(select.value)"
+      >
+        @for (locale of locales(); track locale.code) {
+          <option [value]="locale.code" [selected]="locale.code === language()">
+            {{ locale.name }}
+          </option>
+        }
+      </select>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<main>
+  <ion-router-outlet />
+</main>
+
+<ion-footer>
+  <ion-toolbar>
+    <p>© {{ year }} Sala 15</p>
+  </ion-toolbar>
+</ion-footer>

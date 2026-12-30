@@ -7,22 +7,26 @@ import { DEFAULT_LANGUAGE, LANGUAGES } from './translation-loader';
 @Injectable({ providedIn: 'root' })
 export class ActiveLocalesService {
   private readonly http = inject(HttpClient);
-  private cached?: string[];
+  private cached?: LocaleResponse[];
 
   /** The active locales that have a translation file. */
-  codes(): Observable<string[]> {
+  locales(): Observable<LocaleResponse[]> {
     if (this.cached) {
       return of(this.cached);
     }
     return this.http.get<LocaleResponse[]>('/api/v1/locales').pipe(
       map((locales) =>
-        locales
-          .map((locale) => locale.code)
-          .filter((code) => LANGUAGES.includes(code)),
+        locales.filter((locale) => LANGUAGES.includes(locale.code)),
       ),
-      tap((codes) => (this.cached = codes)),
+      tap((locales) => (this.cached = locales)),
       // Not cached: the next navigation asks again.
-      catchError(() => of([DEFAULT_LANGUAGE])),
+      catchError(() => of([{ code: DEFAULT_LANGUAGE, name: 'Español' }])),
+    );
+  }
+
+  codes(): Observable<string[]> {
+    return this.locales().pipe(
+      map((locales) => locales.map((locale) => locale.code)),
     );
   }
 }

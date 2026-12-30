@@ -20,7 +20,10 @@ describe('App routes', () => {
         provideI18n(),
         {
           provide: ActiveLocalesService,
-          useValue: { codes: () => of(['es']) },
+          useValue: {
+            codes: () => of(['es']),
+            locales: () => of([{ code: 'es', name: 'Español' }]),
+          },
         },
       ],
     });

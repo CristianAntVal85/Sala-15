@@ -5,6 +5,7 @@ import {
   RedirectFunction,
   Router,
   UrlSegment,
+  UrlTree,
 } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { map } from 'rxjs';
@@ -28,6 +29,17 @@ export const redirectToPreferredLocale: RedirectFunction = () => {
     );
 };
 
+/** The same page of `url` in another language. */
+export function urlInLanguage(
+  router: Router,
+  url: string,
+  language: string,
+): UrlTree {
+  const tree = router.parseUrl(url);
+  tree.root.children[PRIMARY_OUTLET].segments[0] = new UrlSegment(language, {});
+  return tree;
+}
+
 /** Activates the language of the URL, or shows the same page in Spanish. */
 export const localeGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
@@ -40,12 +52,7 @@ export const localeGuard: CanActivateFn = (route, state) => {
     .pipe(
       map((active) => {
         if (!active.includes(locale)) {
-          const url = router.parseUrl(state.url);
-          url.root.children[PRIMARY_OUTLET].segments[0] = new UrlSegment(
-            DEFAULT_LANGUAGE,
-            {},
-          );
-          return url;
+          return urlInLanguage(router, state.url, DEFAULT_LANGUAGE);
         }
         transloco.setActiveLang(locale);
         document.documentElement.lang = locale;

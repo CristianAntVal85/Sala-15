@@ -36,6 +36,19 @@ describe('ActiveLocalesService', () => {
     expect(codes).toEqual(['es', 'eu']);
   });
 
+  it('should return the active locales with their name', () => {
+    let names: string[] = [];
+    service
+      .locales()
+      .subscribe((locales) => (names = locales.map((locale) => locale.name)));
+    http.expectOne('/api/v1/locales').flush([
+      { code: 'es', name: 'Español' },
+      { code: 'eu', name: 'Euskara' },
+    ]);
+
+    expect(names).toEqual(['Español', 'Euskara']);
+  });
+
   it('should ignore an active locale without translation file', () => {
     read();
     http.expectOne('/api/v1/locales').flush([

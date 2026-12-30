@@ -8,6 +8,7 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: redirectToPreferredLocale },
   {
     path: ':locale',
+    loadComponent: () => import('./core/layout/shell').then((m) => m.Shell),
     canActivate: [localeGuard],
     children: [
       {

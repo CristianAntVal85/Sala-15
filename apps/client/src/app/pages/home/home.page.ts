@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonContent } from '@ionic/angular';
 import { catchError, map, of } from 'rxjs';
 import { HealthService } from '../../core/health/health.service';
 
 @Component({
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, TranslocoPipe],
+  imports: [IonContent, TranslocoPipe],
   selector: 'app-home',
   templateUrl: './home.page.html',
 })
