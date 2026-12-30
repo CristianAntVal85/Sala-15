@@ -1,5 +1,6 @@
-import { Controller, Get, Header, Headers, Param } from '@nestjs/common';
+import { Controller, Get, Header, Headers, Param, Query } from '@nestjs/common';
 import {
+  ApiBadRequestResponse,
   ApiHeader,
   ApiNotFoundResponse,
   ApiOkResponse,
@@ -8,7 +9,8 @@ import {
 } from '@nestjs/swagger';
 import { ApiErrorDto } from '../common/api-error.dto.js';
 import { LocalesService } from '../locales/locales.service.js';
-import { FilmDetailDto } from './film.dto.js';
+import { FilmListQueryDto } from './film-list-query.dto.js';
+import { FilmDetailDto, FilmPageDto } from './film.dto.js';
 import { FilmsService } from './films.service.js';
 
 @ApiTags('films')
@@ -18,6 +20,21 @@ export class FilmsController {
     private readonly films: FilmsService,
     private readonly locales: LocalesService,
   ) {}
+
+  @Get()
+  @Header('Vary', 'Accept-Language')
+  @ApiOperation({ summary: 'List the public films, newest first' })
+  @ApiHeader({ name: 'Accept-Language', required: false })
+  @ApiOkResponse({ type: FilmPageDto })
+  @ApiBadRequestResponse({ type: ApiErrorDto })
+  async findAll(
+    @Query() query: FilmListQueryDto,
+    @Headers('accept-language') acceptLanguage?: string,
+  ): Promise<FilmPageDto> {
+    const locale = await this.locales.resolve(acceptLanguage);
+
+    return this.films.findPublicPage(query, locale);
+  }
 
   @Get(':slug')
   @Header('Vary', 'Accept-Language')

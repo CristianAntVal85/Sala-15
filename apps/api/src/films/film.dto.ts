@@ -1,5 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import type {
+  CursorPage,
+  FilmCardResponse,
   FilmDetailResponse,
   FilmDirectorResponse,
   SubtitleResponse,
@@ -31,6 +33,37 @@ export class SubtitleDto implements SubtitleResponse {
 
   @ApiProperty({ example: 'English' })
   name: string;
+}
+
+export class FilmCardDto implements FilmCardResponse {
+  @ApiProperty({ format: 'uuid' })
+  id: string;
+
+  @ApiProperty({ example: 'la-redera' })
+  slug: string;
+
+  @ApiProperty({ example: 'La redera' })
+  title: string;
+
+  @ApiProperty({ example: 2024 })
+  year: number;
+
+  @ApiProperty({ type: 'integer', nullable: true, example: 1140 })
+  durationSeconds: number | null;
+
+  @ApiProperty({ type: String, nullable: true })
+  posterUrl: string | null;
+
+  @ApiProperty()
+  isFree: boolean;
+}
+
+export class FilmPageDto implements CursorPage<FilmCardResponse> {
+  @ApiProperty({ type: [FilmCardDto] })
+  items: FilmCardDto[];
+
+  @ApiProperty({ type: String, nullable: true })
+  nextCursor: string | null;
 }
 
 export class FilmDetailDto implements FilmDetailResponse {

@@ -1,12 +1,82 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import type { ApiErrorResponse } from '@sala15/shared-types';
 import { pickTranslation } from '../locales/resolve-locale.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { decodeFilmCursor, encodeFilmCursor } from './film-cursor.js';
+import type { FilmListQueryDto } from './film-list-query.dto.js';
 import { publicFilmFilter } from './film-rules.js';
-import type { FilmDetailDto } from './film.dto.js';
+import type { FilmDetailDto, FilmPageDto } from './film.dto.js';
 
 @Injectable()
 export class FilmsService {
   constructor(private readonly prisma: PrismaService) {}
+
+  async findPublicPage(
+    { category, genre, cursor, limit }: FilmListQueryDto,
+    locale: string,
+  ): Promise<FilmPageDto> {
+    const films = await this.prisma.film.findMany({
+      where: {
+        ...publicFilmFilter(new Date()),
+        ...(category && { category: { slug: category } }),
+        ...(genre && { genres: { some: { genre: { slug: genre } } } }),
+        ...(cursor && this.after(cursor)),
+      },
+      orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+      // One extra film tells whether there is a next batch.
+      take: limit + 1,
+      include: { translations: true },
+    });
+
+    const batch = films.slice(0, limit);
+    const last = batch.at(-1);
+
+    return {
+      items: batch.map((film) => ({
+        id: film.id,
+        slug: film.slug,
+        title: pickTranslation(film.translations, locale)?.title ?? film.slug,
+        year: film.year,
+        durationSeconds: film.durationSeconds,
+        posterUrl: film.posterUrl,
+        isFree: film.isFree,
+      })),
+      // A public film always has a publication date. It is written from a JavaScript
+      // Date, so the milliseconds of the cursor lose nothing.
+      nextCursor:
+        films.length > limit && last
+          ? encodeFilmCursor({ publishedAt: last.publishedAt!, id: last.id })
+          : null,
+    };
+  }
+
+  // The films that come after the cursor in the order of the list.
+  private after(cursor: string) {
+    const position = decodeFilmCursor(cursor);
+
+    if (!position) {
+      const body: ApiErrorResponse = {
+        statusCode: 400,
+        error: 'Bad Request',
+        message: 'Validation failed',
+        fieldErrors: { cursor: ['cursor is not valid'] },
+      };
+      throw new BadRequestException(body);
+    }
+
+    const { publishedAt, id } = position;
+
+    return {
+      OR: [
+        { publishedAt: { lt: publishedAt } },
+        { publishedAt, id: { lt: id } },
+      ],
+    };
+  }
 
   async findPublicBySlug(slug: string, locale: string): Promise<FilmDetailDto> {
     // A hidden film is not found, exactly like one that does not exist.

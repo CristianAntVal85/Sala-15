@@ -38,6 +38,17 @@ export interface SubtitleResponse {
   name: string;
 }
 
+// What a list or a home row needs to draw a film.
+export interface FilmCardResponse {
+  id: string;
+  slug: string;
+  title: string;
+  year: number;
+  durationSeconds: number | null;
+  posterUrl: string | null;
+  isFree: boolean;
+}
+
 export interface FilmDetailResponse {
   id: string;
   slug: string;
