@@ -1,9 +1,11 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { provideIonicAngular } from '@ionic/angular';
+import { of } from 'rxjs';
+import { ActiveLocalesService } from './core/i18n/active-locales.service';
 import { provideI18n } from './core/i18n/provide-i18n';
 import { routes } from './app.routes';
 
@@ -16,13 +18,18 @@ describe('App routes', () => {
         provideHttpClientTesting(),
         provideIonicAngular({}),
         provideI18n(),
+        {
+          provide: ActiveLocalesService,
+          useValue: { codes: () => of(['es']) },
+        },
       ],
     });
   });
 
-  it('should show the home page at the root URL', async () => {
+  it('should show the home page in the language of the root redirect', async () => {
     const harness = await RouterTestingHarness.create('/');
 
+    expect(TestBed.inject(Router).url).toBe('/es');
     expect(
       harness.routeNativeElement?.querySelector('ion-title')?.textContent,
     ).toContain('Sala 15');
