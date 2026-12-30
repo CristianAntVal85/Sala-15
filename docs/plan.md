@@ -187,7 +187,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [x] **2.3.3** `GET /films/:slug`: ficha con traducción y respaldo en español, directores, géneros, categoría y subtítulos disponibles. 404 si no es público.
 - [x] **2.3.4** `GET /films` con filtros `category` y `genre`, orden y cursor. Sirve tanto al catálogo como a las filas de la portada, que piden más cortos al desplazarse.
 - [x] **2.3.5** Búsqueda por título (`q=`) con `pg_trgm`.
-- [ ] **2.3.6** `GET /home` con las filas de la portada: novedades, por categoría, por género y destacados. Cada fila trae sus primeros cortos y el cursor para pedir los siguientes. "Destacados" son los cortos con la etiqueta `collection` de slug `destacados`, ordenados por `position` y, si no la tienen, por fecha de publicación.
+- [x] **2.3.6** `GET /home` con las filas de la portada: novedades, por categoría, por género y destacados. Cada fila trae sus primeros cortos y el cursor para pedir los siguientes. "Destacados" son los cortos con la etiqueta `collection` de slug `destacados`, ordenados por `position` y, si no la tienen, por fecha de publicación.
 - [ ] **2.3.7** `GET /directors/:slug`: ficha básica con biografía, foto y cortos publicados.
 
 ### Fase 2.4 — Base del frontend

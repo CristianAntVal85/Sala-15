@@ -49,6 +49,17 @@ export interface FilmCardResponse {
   isFree: boolean;
 }
 
+export interface HomeRowResponse extends CursorPage<FilmCardResponse> {
+  type: 'featured' | 'newest' | 'category' | 'genre';
+  // Only in category and genre rows; the client titles the others.
+  slug?: string;
+  name?: string;
+}
+
+export interface HomeResponse {
+  rows: HomeRowResponse[];
+}
+
 export interface FilmDetailResponse {
   id: string;
   slug: string;

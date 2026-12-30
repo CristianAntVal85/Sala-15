@@ -9,7 +9,17 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { decodeFilmCursor, encodeFilmCursor } from './film-cursor.js';
 import type { FilmListQueryDto } from './film-list-query.dto.js';
 import { publicFilmFilter } from './film-rules.js';
-import type { FilmDetailDto, FilmPageDto } from './film.dto.js';
+import type {
+  FilmCardDto,
+  FilmDetailDto,
+  FilmPageDto,
+  HomeDto,
+  HomeRowDto,
+} from './film.dto.js';
+
+const HOME_ROW_SIZE = 10;
+// Featured films are picked by hand, so the row has no cursor, only a ceiling.
+const MAX_FEATURED = 50;
 
 @Injectable()
 export class FilmsService {
@@ -37,21 +47,99 @@ export class FilmsService {
     const last = batch.at(-1);
 
     return {
-      items: batch.map((film) => ({
-        id: film.id,
-        slug: film.slug,
-        title: pickTranslation(film.translations, locale)?.title ?? film.slug,
-        year: film.year,
-        durationSeconds: film.durationSeconds,
-        posterUrl: film.posterUrl,
-        isFree: film.isFree,
-      })),
+      items: batch.map((film) => this.toCard(film, locale)),
       // A public film always has a publication date. It is written from a JavaScript
       // Date, so the milliseconds of the cursor lose nothing.
       nextCursor:
         films.length > limit && last
           ? encodeFilmCursor({ publishedAt: last.publishedAt!, id: last.id })
           : null,
+    };
+  }
+
+  // The first batch of every row; the film list gives the next ones.
+  async findHome(locale: string): Promise<HomeDto> {
+    const [featured, newest, categories, genres] = await Promise.all([
+      this.findFeatured(locale),
+      this.findPublicPage({ limit: HOME_ROW_SIZE }, locale),
+      this.prisma.category.findMany({
+        include: { translations: true },
+        orderBy: { sortOrder: 'asc' },
+      }),
+      this.prisma.genre.findMany({ include: { translations: true } }),
+    ]);
+
+    const named = ({
+      slug,
+      translations,
+    }: {
+      slug: string;
+      translations: { locale: string; name: string }[];
+    }) => ({
+      slug,
+      name: pickTranslation(translations, locale)?.name ?? slug,
+    });
+
+    const filtered = (
+      type: 'category' | 'genre',
+      refs: { slug: string; name: string }[],
+    ): Promise<HomeRowDto[]> =>
+      Promise.all(
+        refs.map(async (ref) => {
+          const { items, nextCursor } = await this.findPublicPage(
+            { [type]: ref.slug, limit: HOME_ROW_SIZE },
+            locale,
+          );
+
+          return { type, ...ref, items, nextCursor };
+        }),
+      );
+
+    const rows: HomeRowDto[] = [
+      { type: 'featured', items: featured, nextCursor: null },
+      { type: 'newest', items: newest.items, nextCursor: newest.nextCursor },
+      ...(await filtered('category', categories.map(named))),
+      ...(await filtered(
+        'genre',
+        genres.map(named).sort((a, b) => a.name.localeCompare(b.name, locale)),
+      )),
+    ];
+
+    return { rows: rows.filter(({ items }) => items.length > 0) };
+  }
+
+  private async findFeatured(locale: string): Promise<FilmCardDto[]> {
+    const featured = await this.prisma.filmTag.findMany({
+      where: {
+        tag: { type: 'collection', slug: 'destacados' },
+        film: publicFilmFilter(new Date()),
+      },
+      orderBy: [
+        { position: { sort: 'asc', nulls: 'last' } },
+        { film: { publishedAt: 'desc' } },
+        { filmId: 'desc' },
+      ],
+      take: MAX_FEATURED,
+      include: { film: { include: { translations: true } } },
+    });
+
+    return featured.map(({ film }) => this.toCard(film, locale));
+  }
+
+  private toCard(
+    film: Omit<FilmCardDto, 'title'> & {
+      translations: { locale: string; title: string }[];
+    },
+    locale: string,
+  ): FilmCardDto {
+    return {
+      id: film.id,
+      slug: film.slug,
+      title: pickTranslation(film.translations, locale)?.title ?? film.slug,
+      year: film.year,
+      durationSeconds: film.durationSeconds,
+      posterUrl: film.posterUrl,
+      isFree: film.isFree,
     };
   }
 

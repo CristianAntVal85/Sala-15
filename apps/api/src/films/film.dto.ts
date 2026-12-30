@@ -1,9 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import type {
   CursorPage,
   FilmCardResponse,
   FilmDetailResponse,
   FilmDirectorResponse,
+  HomeResponse,
+  HomeRowResponse,
   SubtitleResponse,
   TaxonomyRef,
 } from '@sala15/shared-types';
@@ -64,6 +66,22 @@ export class FilmPageDto implements CursorPage<FilmCardResponse> {
 
   @ApiProperty({ type: String, nullable: true })
   nextCursor: string | null;
+}
+
+export class HomeRowDto extends FilmPageDto implements HomeRowResponse {
+  @ApiProperty({ enum: ['featured', 'newest', 'category', 'genre'] })
+  type: HomeRowResponse['type'];
+
+  @ApiPropertyOptional({ description: 'Category or genre rows only' })
+  slug?: string;
+
+  @ApiPropertyOptional({ description: 'Category or genre rows only' })
+  name?: string;
+}
+
+export class HomeDto implements HomeResponse {
+  @ApiProperty({ type: [HomeRowDto] })
+  rows: HomeRowDto[];
 }
 
 export class FilmDetailDto implements FilmDetailResponse {
