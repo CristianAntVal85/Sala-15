@@ -126,7 +126,8 @@ export class FilmsService {
     return featured.map(({ film }) => this.toCard(film, locale));
   }
 
-  private toCard(
+  // Public: the director page draws the same cards.
+  toCard(
     film: Omit<FilmCardDto, 'title'> & {
       translations: { locale: string; title: string }[];
     },

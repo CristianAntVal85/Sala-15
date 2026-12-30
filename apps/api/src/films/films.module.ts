@@ -9,5 +9,6 @@ import { HomeController } from './home.controller.js';
   imports: [PrismaModule, LocalesModule],
   controllers: [FilmsController, HomeController],
   providers: [FilmsService],
+  exports: [FilmsService],
 })
 export class FilmsModule {}

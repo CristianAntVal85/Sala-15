@@ -60,6 +60,16 @@ export interface HomeResponse {
   rows: HomeRowResponse[];
 }
 
+export interface DirectorDetailResponse {
+  slug: string;
+  name: string;
+  bio: string; // empty when there is none
+  photoUrl: string | null;
+  country: string | null;
+  website: string | null;
+  films: FilmCardResponse[];
+}
+
 export interface FilmDetailResponse {
   id: string;
   slug: string;
