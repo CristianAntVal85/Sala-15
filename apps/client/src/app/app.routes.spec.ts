@@ -1,5 +1,8 @@
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -27,6 +30,34 @@ describe('App routes', () => {
         },
       ],
     });
+  });
+
+  it('should show the film page of the slug in the URL', async () => {
+    await RouterTestingHarness.create('/es/film/canicas');
+
+    TestBed.inject(HttpTestingController).expectOne('/api/v1/films/canicas');
+  });
+
+  it('should show the director page of the slug in the URL', async () => {
+    await RouterTestingHarness.create('/es/director/ana-ruiz');
+
+    TestBed.inject(HttpTestingController).expectOne(
+      '/api/v1/directors/ana-ruiz',
+    );
+  });
+
+  it('should show the catalog', async () => {
+    await RouterTestingHarness.create('/es/browse');
+
+    TestBed.inject(HttpTestingController).expectOne('/api/v1/films');
+  });
+
+  it('should filter the catalog by the URL', async () => {
+    await RouterTestingHarness.create('/es/browse?genre=drama');
+
+    TestBed.inject(HttpTestingController).expectOne(
+      '/api/v1/films?genre=drama',
+    );
   });
 
   it('should show the home page in the language of the root redirect', async () => {

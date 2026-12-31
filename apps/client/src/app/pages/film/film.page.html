@@ -1,0 +1,79 @@
+<ion-content>
+  @let view = state();
+  @switch (view.status) {
+    @case ('loading') {
+      <p class="ion-padding" role="status">{{ 'film.loading' | transloco }}</p>
+    }
+    @case ('notFound') {
+      <p class="ion-padding" role="alert">{{ 'film.notFound' | transloco }}</p>
+    }
+    @case ('error') {
+      <p class="ion-padding" role="alert">{{ 'film.error' | transloco }}</p>
+    }
+    @case ('ready') {
+      @let film = view.film;
+      @let minutes = toMinutes(film.durationSeconds);
+      @if (film.backdropUrl) {
+        <img class="backdrop" [src]="film.backdropUrl" alt="" />
+      }
+      <article class="ion-padding">
+        @if (film.posterUrl) {
+          <img class="poster" [src]="film.posterUrl" alt="" />
+        }
+        <div>
+          <h1>{{ film.title }}</h1>
+          <p class="details">
+            {{ film.year }}
+            @if (minutes !== null) {
+              · {{ 'film.minutes' | transloco: { count: minutes } }}
+            }
+            · {{ film.category.name }}
+          </p>
+          <ul class="genres">
+            @for (genre of film.genres; track genre.slug) {
+              <li>{{ genre.name }}</li>
+            }
+          </ul>
+          <button type="button" disabled>
+            {{ 'film.watch' | transloco }}
+          </button>
+          <p>{{ film.synopsis }}</p>
+          @if (!film.hasDialogue) {
+            <p>{{ 'film.noDialogue' | transloco }}</p>
+          }
+          <dl>
+            <dt>{{ 'film.direction' | transloco }}</dt>
+            @for (director of film.directors; track director.slug) {
+              <dd>
+                <a [routerLink]="['/', language(), 'director', director.slug]">
+                  {{ director.name }}
+                </a>
+                @if (director.role === 'codirector') {
+                  ({{ 'film.codirector' | transloco }})
+                }
+              </dd>
+            }
+            @if (film.country) {
+              <dt>{{ 'film.country' | transloco }}</dt>
+              <dd>{{ toCountryName(film.country, language()) }}</dd>
+            }
+            @if (film.originalLanguage) {
+              <dt>{{ 'film.originalLanguage' | transloco }}</dt>
+              <dd>{{ languageName(film.originalLanguage) }}</dd>
+            }
+            @if (film.ageRating) {
+              <dt>{{ 'film.ageRating' | transloco }}</dt>
+              <dd>{{ film.ageRating }}</dd>
+            }
+            @if (film.subtitles.length) {
+              <dt>{{ 'film.subtitles' | transloco }}</dt>
+              @for (subtitle of film.subtitles; track subtitle.locale) {
+                <dd>{{ subtitle.name }}</dd>
+              }
+            }
+          </dl>
+        </div>
+      </article>
+    }
+  }
+</ion-content>

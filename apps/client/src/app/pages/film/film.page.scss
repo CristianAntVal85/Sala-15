@@ -1,0 +1,79 @@
+.backdrop {
+  width: 100%;
+  max-height: 40vh;
+  object-fit: cover;
+}
+
+// Poster beside the text; below the width of both, one over the other.
+article {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: 960px;
+  margin-inline: auto;
+
+  > div {
+    flex: 1 1 280px;
+  }
+}
+
+.poster {
+  align-self: flex-start;
+  width: 220px;
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: 8px;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.details {
+  opacity: 0.7;
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 2px 10px;
+    border: 1px solid currentcolor;
+    border-radius: 999px;
+    font-size: 0.875rem;
+  }
+}
+
+button {
+  padding: 10px 32px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ion-color-primary-contrast, #fff);
+  background: var(--ion-color-primary, #0054e9);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+dt {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+}

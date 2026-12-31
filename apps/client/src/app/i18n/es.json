@@ -1,17 +1,49 @@
 {
   "home": {
-    "comingSoon": "Cortometrajes, muy pronto.",
-    "apiStatus": "API: {{ status }}"
-  },
-  "apiStatus": {
-    "ok": "ok",
-    "checking": "comprobando...",
-    "unavailable": "no disponible"
+    "featured": "Destacados",
+    "newest": "Novedades",
+    "loading": "Cargando...",
+    "error": "No se han podido cargar los cortos.",
+    "empty": "Todavía no hay cortos."
   },
   "header": {
     "language": "Idioma"
   },
   "nav": {
-    "home": "Inicio"
+    "home": "Inicio",
+    "catalog": "Catálogo"
+  },
+  "film": {
+    "minutes": "{{ count }} min",
+    "loading": "Cargando...",
+    "notFound": "Este corto no existe.",
+    "error": "No se ha podido cargar el corto.",
+    "watch": "Ver",
+    "direction": "Dirección",
+    "codirector": "codirección",
+    "country": "País",
+    "originalLanguage": "Idioma original",
+    "ageRating": "Edad",
+    "subtitles": "Subtítulos",
+    "noDialogue": "Sin diálogos"
+  },
+  "director": {
+    "loading": "Cargando...",
+    "notFound": "Este director no existe.",
+    "error": "No se ha podido cargar la ficha.",
+    "country": "País",
+    "website": "Web",
+    "films": "Cortos"
+  },
+  "browse": {
+    "title": "Catálogo",
+    "search": "Buscar por título",
+    "category": "Categoría",
+    "genre": "Género",
+    "allCategories": "Todas",
+    "allGenres": "Todos",
+    "loading": "Cargando...",
+    "error": "No se han podido cargar los cortos.",
+    "empty": "No hay cortos con estos filtros."
   }
 }

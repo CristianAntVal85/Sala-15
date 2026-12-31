@@ -1,0 +1,12 @@
+<h2>{{ heading() }}</h2>
+<ul>
+  @for (film of films(); track film.id) {
+    <li><app-film-card [film]="film" [locale]="locale()" /></li>
+  }
+  <li
+    class="end"
+    aria-hidden="true"
+    (appInView)="endReached.emit()"
+    [appInViewKey]="films()"
+  ></li>
+</ul>

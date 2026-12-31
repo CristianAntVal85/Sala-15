@@ -3,6 +3,9 @@
     <ion-title>Sala 15</ion-title>
     <nav slot="end">
       <a [routerLink]="['/', language()]">{{ 'nav.home' | transloco }}</a>
+      <a [routerLink]="['/', language(), 'browse']">
+        {{ 'nav.catalog' | transloco }}
+      </a>
     </nav>
     @if (locales().length > 1) {
       <!-- A native select: ion-select adds 340 kB to the first download. -->

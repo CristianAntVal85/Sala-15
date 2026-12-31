@@ -1,0 +1,38 @@
+@use '../../shared/film-grid' as *;
+
+// Photo beside the text; below the width of both, one over the other.
+article {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: 960px;
+
+  > div {
+    flex: 1 1 280px;
+  }
+}
+
+.photo {
+  align-self: flex-start;
+  width: 180px;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+dt {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.films {
+  @include film-grid;
+}

@@ -1,9 +1,23 @@
-<ion-content class="ion-padding">
-  <p>{{ 'home.comingSoon' | transloco }}</p>
-  <p>
-    {{
-      'home.apiStatus'
-        | transloco: { status: ('apiStatus.' + apiStatus() | transloco) }
-    }}
-  </p>
+<ion-content>
+  @let home = state();
+  @switch (home.status) {
+    @case ('loading') {
+      <p class="ion-padding" role="status">{{ 'home.loading' | transloco }}</p>
+    }
+    @case ('error') {
+      <p class="ion-padding" role="alert">{{ 'home.error' | transloco }}</p>
+    }
+    @case ('ready') {
+      @for (row of home.rows; track rowKey(row)) {
+        <app-film-row
+          [heading]="row.name ?? ('home.' + row.type | transloco)"
+          [films]="row.items"
+          [locale]="language()"
+          (endReached)="loadMore(row)"
+        />
+      } @empty {
+        <p class="ion-padding">{{ 'home.empty' | transloco }}</p>
+      }
+    }
+  }
 </ion-content>
