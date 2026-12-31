@@ -3,5 +3,10 @@
   @for (film of films(); track film.id) {
     <li><app-film-card [film]="film" [locale]="locale()" /></li>
   }
-  <li #end class="end" aria-hidden="true"></li>
+  <li
+    class="end"
+    aria-hidden="true"
+    (appInView)="endReached.emit()"
+    [appInViewKey]="films()"
+  ></li>
 </ul>

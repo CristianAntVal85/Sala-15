@@ -1,22 +1,41 @@
-import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { IonContent } from '@ionic/angular';
 import type { FilmCardResponse } from '@sala15/shared-types';
-import { catchError, combineLatest, map, of, startWith, switchMap } from 'rxjs';
-import { FilmsService } from '../../core/films/films.service';
+import {
+  catchError,
+  combineLatest,
+  EMPTY,
+  finalize,
+  map,
+  of,
+  startWith,
+  Subject,
+  switchMap,
+  takeUntil,
+  tap,
+} from 'rxjs';
+import { FilmQuery, FilmsService } from '../../core/films/films.service';
 import { FilmCard } from '../../shared/film-card/film-card';
+import { InView } from '../../shared/in-view/in-view';
 
 type FilmsState =
   | { status: 'loading' }
   | { status: 'error' }
-  | { status: 'ready'; films: FilmCardResponse[] };
+  | {
+      status: 'ready';
+      films: FilmCardResponse[];
+      // What the next batch needs.
+      filter: FilmQuery;
+      nextCursor: string | null;
+    };
 
 const LOADING: FilmsState = { status: 'loading' };
 
 @Component({
-  imports: [FilmCard, IonContent, TranslocoPipe],
+  imports: [FilmCard, InView, IonContent, TranslocoPipe],
   selector: 'app-browse',
   templateUrl: './browse.page.html',
   styleUrl: './browse.page.scss',
@@ -26,6 +45,10 @@ export class BrowsePage {
   private readonly transloco = inject(TranslocoService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
+  /** The list starts over: a batch on its way is no longer wanted. */
+  private readonly restarted = new Subject<void>();
+  private loadingMore = false;
 
   protected readonly language = toSignal(this.transloco.langChanges$, {
     requireSync: true,
@@ -56,27 +79,61 @@ export class BrowsePage {
     { initialValue: [] },
   );
 
-  protected readonly state = toSignal(
-    combineLatest([this.route.queryParamMap, this.transloco.langChanges$]).pipe(
-      // Cancels the request of the previous filters or language.
-      switchMap(([params]) => {
-        const category = params.get('category');
-        const genre = params.get('genre');
+  protected readonly state = signal<FilmsState>(LOADING);
 
-        return this.films
-          .getFilms({
+  constructor() {
+    combineLatest([this.route.queryParamMap, this.transloco.langChanges$])
+      .pipe(
+        tap(() => this.restarted.next()),
+        // Cancels the request of the previous filters or language.
+        switchMap(([params]) => {
+          const category = params.get('category');
+          const genre = params.get('genre');
+          const filter: FilmQuery = {
             ...(category && { category }),
             ...(genre && { genre }),
-          })
-          .pipe(
-            map(({ items }): FilmsState => ({ status: 'ready', films: items })),
+          };
+
+          return this.films.getFilms(filter).pipe(
+            map(({ items, nextCursor }): FilmsState => ({
+              status: 'ready',
+              films: items,
+              filter,
+              nextCursor,
+            })),
             startWith(LOADING),
             catchError(() => of<FilmsState>({ status: 'error' })),
           );
-      }),
-    ),
-    { initialValue: LOADING },
-  );
+        }),
+        takeUntilDestroyed(),
+      )
+      .subscribe((state) => this.state.set(state));
+  }
+
+  protected loadMore(): void {
+    const view = this.state();
+    if (view.status !== 'ready' || !view.nextCursor || this.loadingMore) {
+      return;
+    }
+    this.loadingMore = true;
+
+    this.films
+      .getFilms({ ...view.filter, cursor: view.nextCursor })
+      .pipe(
+        // The films are kept: reaching the end again retries.
+        catchError(() => EMPTY),
+        takeUntil(this.restarted),
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => (this.loadingMore = false)),
+      )
+      .subscribe(({ items, nextCursor }) =>
+        this.state.set({
+          ...view,
+          films: [...view.films, ...items],
+          nextCursor,
+        }),
+      );
+  }
 
   protected filter(name: 'category' | 'genre', slug: string): void {
     this.router.navigate([], {

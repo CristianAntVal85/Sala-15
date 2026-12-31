@@ -52,6 +52,12 @@
             <li><app-film-card [film]="film" [locale]="language()" /></li>
           }
         </ul>
+        <div
+          class="end"
+          aria-hidden="true"
+          (appInView)="loadMore()"
+          [appInViewKey]="view.films"
+        ></div>
       } @else {
         <p role="status">{{ 'browse.empty' | transloco }}</p>
       }

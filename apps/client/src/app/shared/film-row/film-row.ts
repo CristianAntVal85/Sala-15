@@ -1,19 +1,11 @@
-import {
-  afterRenderEffect,
-  Component,
-  ElementRef,
-  inject,
-  input,
-  output,
-  viewChild,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import type { FilmCardResponse } from '@sala15/shared-types';
-import { VisibilityService } from '../../core/platform/visibility.service';
 import { FilmCard } from '../film-card/film-card';
+import { InView } from '../in-view/in-view';
 
 /** A titled list of films that scrolls sideways. */
 @Component({
-  imports: [FilmCard],
+  imports: [FilmCard, InView],
   selector: 'app-film-row',
   templateUrl: './film-row.html',
   styleUrl: './film-row.scss',
@@ -24,19 +16,4 @@ export class FilmRow {
   readonly locale = input.required<string>();
   /** The last film came into view: a good moment to add more. */
   readonly endReached = output<void>();
-
-  private readonly end = viewChild.required<ElementRef<Element>>('end');
-
-  constructor() {
-    const visibility = inject(VisibilityService);
-
-    afterRenderEffect((onCleanup) => {
-      // Watching again after new films reports an end that never left the view.
-      this.films();
-      const watch = visibility
-        .visible(this.end().nativeElement)
-        .subscribe(() => this.endReached.emit());
-      onCleanup(() => watch.unsubscribe());
-    });
-  }
 }

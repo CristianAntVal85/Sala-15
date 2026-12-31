@@ -11,6 +11,8 @@ import { provideIonicAngular } from '@ionic/angular';
 import type { FilmCardResponse } from '@sala15/shared-types';
 import { firstValueFrom } from 'rxjs';
 import { provideI18n } from '../../core/i18n/provide-i18n';
+import { VisibilityService } from '../../core/platform/visibility.service';
+import { FakeVisibility } from '../../core/platform/visibility.testing';
 import { BrowsePage } from './browse.page';
 
 const film = (slug: string): FilmCardResponse => ({
@@ -32,6 +34,7 @@ const GENRES = [{ slug: 'drama', name: 'Drama' }];
 describe('BrowsePage', () => {
   let harness: RouterTestingHarness;
   let http: HttpTestingController;
+  let visibility: FakeVisibility;
 
   const element = () => harness.routeNativeElement as HTMLElement;
   const text = () => element().textContent;
@@ -55,9 +58,25 @@ describe('BrowsePage', () => {
   const filmsRequest = (query = '') =>
     http.expectOne(`/api/v1/films${query && `?${query}`}`);
 
-  const answerFilms = async (slugs: string[], query = '') => {
-    filmsRequest(query).flush({ items: slugs.map(film), nextCursor: null });
+  const answerFilms = async (
+    slugs: string[],
+    query = '',
+    nextCursor: string | null = null,
+  ) => {
+    filmsRequest(query).flush({ items: slugs.map(film), nextCursor });
     await harness.fixture.whenStable();
+  };
+
+  const reachEnd = async () => {
+    visibility.show(element().querySelector('.end'));
+    await harness.fixture.whenStable();
+  };
+
+  // A catalog with its filters loaded and more films to ask for.
+  const openWithMore = async (url = '/es/browse', query = '') => {
+    await visit(url);
+    await answerOptions();
+    await answerFilms(['canicas'], query, 'abc');
   };
 
   const choose = async (name: string, value: string) => {
@@ -74,6 +93,7 @@ describe('BrowsePage', () => {
   };
 
   beforeEach(async () => {
+    visibility = new FakeVisibility();
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -81,6 +101,7 @@ describe('BrowsePage', () => {
         provideRouter([{ path: 'es/browse', component: BrowsePage }]),
         provideIonicAngular({}),
         provideI18n(),
+        { provide: VisibilityService, useValue: visibility },
       ],
     });
     await firstValueFrom(TestBed.inject(TranslocoService).load('es'));
@@ -198,5 +219,65 @@ describe('BrowsePage', () => {
     await answerOptions();
     await answerFilms(['marea']);
     expect(links()).toEqual(['/eu/film/marea']);
+  });
+
+  it('should add the next films when the end is reached', async () => {
+    await openWithMore();
+
+    await reachEnd();
+    await answerFilms(['marea'], 'cursor=abc');
+
+    expect(links()).toEqual(['/es/film/canicas', '/es/film/marea']);
+  });
+
+  it('should keep the filters in the next batches until the last one', async () => {
+    await openWithMore('/es/browse?genre=drama', 'genre=drama');
+
+    await reachEnd();
+    await answerFilms(['marea'], 'genre=drama&cursor=abc', 'def');
+    await reachEnd();
+    await answerFilms(['duna'], 'genre=drama&cursor=def');
+    await reachEnd();
+
+    expect(links()).toHaveLength(3);
+  });
+
+  it('should not ask twice while a batch is on its way', async () => {
+    await openWithMore();
+
+    await reachEnd();
+    await reachEnd();
+
+    filmsRequest('cursor=abc');
+  });
+
+  it('should keep the films and try again after a failure', async () => {
+    await openWithMore();
+
+    await reachEnd();
+    filmsRequest('cursor=abc').flush(null, {
+      status: 502,
+      statusText: 'Bad Gateway',
+    });
+    await harness.fixture.whenStable();
+
+    expect(links()).toEqual(['/es/film/canicas']);
+    await reachEnd();
+    await answerFilms(['marea'], 'cursor=abc');
+    expect(links()).toHaveLength(2);
+  });
+
+  it('should start over when the filters change', async () => {
+    await openWithMore();
+    await reachEnd();
+    const unfiltered = filmsRequest('cursor=abc');
+
+    await choose('genre', 'drama');
+
+    expect(unfiltered.cancelled).toBe(true);
+    await answerFilms(['duna'], 'genre=drama', 'xyz');
+    expect(links()).toEqual(['/es/film/duna']);
+    await reachEnd();
+    filmsRequest('genre=drama&cursor=xyz');
   });
 });

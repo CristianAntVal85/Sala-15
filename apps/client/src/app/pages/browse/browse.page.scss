@@ -35,3 +35,8 @@ select {
   padding: 0;
   list-style: none;
 }
+
+// Marks the end of the list; it needs some height to be observed.
+.end {
+  height: 1px;
+}
