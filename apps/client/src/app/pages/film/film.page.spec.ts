@@ -167,7 +167,7 @@ describe('FilmPage', () => {
   it('should offer a watch button that does not work yet', async () => {
     await answer();
 
-    const button = element().querySelector('ion-button')!;
+    const button = element().querySelector('button')!;
     expect(button.textContent).toContain('Ver');
     expect(button.disabled).toBe(true);
   });

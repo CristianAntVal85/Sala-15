@@ -3,7 +3,7 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { IonButton, IonContent } from '@ionic/angular';
+import { IonContent } from '@ionic/angular';
 import type { FilmDetailResponse } from '@sala15/shared-types';
 import { catchError, combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { FilmsService } from '../../core/films/films.service';
@@ -18,7 +18,7 @@ type FilmState =
 const LOADING: FilmState = { status: 'loading' };
 
 @Component({
-  imports: [IonButton, IonContent, RouterLink, TranslocoPipe],
+  imports: [IonContent, RouterLink, TranslocoPipe],
   selector: 'app-film',
   templateUrl: './film.page.html',
   styleUrl: './film.page.scss',

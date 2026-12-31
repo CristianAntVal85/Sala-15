@@ -34,9 +34,9 @@
               <li>{{ genre.name }}</li>
             }
           </ul>
-          <ion-button [disabled]="true">
+          <button type="button" disabled>
             {{ 'film.watch' | transloco }}
-          </ion-button>
+          </button>
           <p>{{ film.synopsis }}</p>
           @if (!film.hasDialogue) {
             <p>{{ 'film.noDialogue' | transloco }}</p>
