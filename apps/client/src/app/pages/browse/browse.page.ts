@@ -1,4 +1,11 @@
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  linkedSignal,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -16,6 +23,7 @@ import {
   switchMap,
   takeUntil,
   tap,
+  timer,
 } from 'rxjs';
 import { FilmQuery, FilmsService } from '../../core/films/films.service';
 import { FilmCard } from '../../shared/film-card/film-card';
@@ -33,6 +41,7 @@ type FilmsState =
     };
 
 const LOADING: FilmsState = { status: 'loading' };
+const SEARCH_DELAY_MS = 300;
 
 @Component({
   imports: [FilmCard, InView, IonContent, TranslocoPipe],
@@ -49,6 +58,8 @@ export class BrowsePage {
   /** The list starts over: a batch on its way is no longer wanted. */
   private readonly restarted = new Subject<void>();
   private loadingMore = false;
+  /** What is being searched for; null drops a pending search. */
+  private readonly search = new Subject<string | null>();
 
   protected readonly language = toSignal(this.transloco.langChanges$, {
     requireSync: true,
@@ -62,6 +73,14 @@ export class BrowsePage {
   });
   protected readonly category = computed(() => this.params().get('category'));
   protected readonly genre = computed(() => this.params().get('genre'));
+
+  // What the box shows. The URL holds it trimmed, so an equal text is left
+  // as typed: rewriting it would eat the space between two words.
+  protected readonly typed = linkedSignal<string, string>({
+    source: () => this.params().get('q') ?? '',
+    computation: (query, previous) =>
+      previous?.value.trim() === query ? previous.value : query,
+  });
 
   // A filter list that fails stays empty: the films are still useful.
   protected readonly categories = toSignal(
@@ -89,9 +108,11 @@ export class BrowsePage {
         switchMap(([params]) => {
           const category = params.get('category');
           const genre = params.get('genre');
+          const q = params.get('q');
           const filter: FilmQuery = {
             ...(category && { category }),
             ...(genre && { genre }),
+            ...(q && { q }),
           };
 
           return this.films.getFilms(filter).pipe(
@@ -108,6 +129,36 @@ export class BrowsePage {
         takeUntilDestroyed(),
       )
       .subscribe((state) => this.state.set(state));
+
+    this.search
+      .pipe(
+        // Each keystroke starts the wait again.
+        switchMap((text) =>
+          text === null
+            ? EMPTY
+            : timer(SEARCH_DELAY_MS).pipe(map(() => text.trim())),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe((q) => {
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: { q: q || null },
+          queryParamsHandling: 'merge',
+          // Going back leaves the catalog, not the previous search.
+          replaceUrl: true,
+        });
+      });
+  }
+
+  /** Ionic keeps a left page alive: a pending search would pull back to it. */
+  ionViewWillLeave(): void {
+    this.search.next(null);
+  }
+
+  protected type(text: string): void {
+    this.typed.set(text);
+    this.search.next(text);
   }
 
   protected loadMore(): void {

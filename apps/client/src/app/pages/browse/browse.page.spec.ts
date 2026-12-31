@@ -3,6 +3,7 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -14,6 +15,9 @@ import { provideI18n } from '../../core/i18n/provide-i18n';
 import { VisibilityService } from '../../core/platform/visibility.service';
 import { FakeVisibility } from '../../core/platform/visibility.testing';
 import { BrowsePage } from './browse.page';
+
+@Component({ template: '' })
+class BlankPage {}
 
 const film = (slug: string): FilmCardResponse => ({
   id: slug,
@@ -98,7 +102,10 @@ describe('BrowsePage', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideRouter([{ path: 'es/browse', component: BrowsePage }]),
+        provideRouter([
+          { path: 'es/browse', component: BrowsePage },
+          { path: 'es/other', component: BlankPage },
+        ]),
         provideIonicAngular({}),
         provideI18n(),
         { provide: VisibilityService, useValue: visibility },
@@ -108,7 +115,31 @@ describe('BrowsePage', () => {
     http = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    vi.useRealTimers();
+    http.verify();
+  });
+
+  const searchBox = () =>
+    element().querySelector<HTMLInputElement>('input[type="search"]')!;
+
+  const type = (text: string) => {
+    searchBox().value = text;
+    searchBox().dispatchEvent(new Event('input'));
+  };
+
+  const wait = async (milliseconds: number) => {
+    await vi.advanceTimersByTimeAsync(milliseconds);
+    await harness.fixture.whenStable();
+  };
+
+  const openSearch = async (url = '/es/browse', query = '') => {
+    await visit(url);
+    await answerOptions();
+    await answerFilms(['canicas'], query);
+    // Only what RxJS uses to measure time: Angular keeps the real timers.
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] });
+  };
 
   it('should show one card per film', async () => {
     await visit();
@@ -279,5 +310,118 @@ describe('BrowsePage', () => {
     expect(links()).toEqual(['/es/film/duna']);
     await reachEnd();
     filmsRequest('genre=drama&cursor=xyz');
+  });
+
+  it('should offer a labelled search box limited like the API', async () => {
+    await openSearch();
+
+    expect(searchBox().labels?.[0]?.textContent).toContain('Buscar');
+    expect(searchBox().maxLength).toBe(100);
+  });
+
+  it('should search once, when the typing stops', async () => {
+    await openSearch();
+
+    type('ma');
+    await wait(200);
+    type('marea');
+    await wait(299);
+    expect(TestBed.inject(Router).url).toBe('/es/browse');
+
+    await wait(1);
+
+    expect(TestBed.inject(Router).url).toBe('/es/browse?q=marea');
+    await answerFilms(['marea'], 'q=marea');
+    expect(links()).toEqual(['/es/film/marea']);
+  });
+
+  it('should search inside the chosen filters, without outer spaces', async () => {
+    await openSearch('/es/browse?genre=drama', 'genre=drama');
+
+    type('  marea ');
+    await wait(300);
+
+    expect(TestBed.inject(Router).url).toBe('/es/browse?genre=drama&q=marea');
+    await answerFilms([], 'genre=drama&q=marea');
+  });
+
+  it('should drop the search from the URL when the box is emptied', async () => {
+    await openSearch('/es/browse?q=marea', 'q=marea');
+
+    type('   ');
+    await wait(300);
+
+    expect(TestBed.inject(Router).url).toBe('/es/browse');
+    await answerFilms([]);
+  });
+
+  it('should not add a history entry per search', async () => {
+    await openSearch();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+
+    type('marea');
+    await wait(300);
+
+    expect(navigate).toHaveBeenCalledExactlyOnceWith(
+      [],
+      expect.objectContaining({ replaceUrl: true }),
+    );
+    await answerFilms([], 'q=marea');
+  });
+
+  it('should fill the box and search from the URL', async () => {
+    await openSearch('/es/browse?q=marea', 'q=marea');
+
+    expect(searchBox().value).toBe('marea');
+  });
+
+  it('should not search after leaving the page', async () => {
+    await openSearch();
+
+    type('marea');
+    await TestBed.inject(Router).navigateByUrl('/es/other');
+    await wait(300);
+
+    expect(TestBed.inject(Router).url).toBe('/es/other');
+  });
+
+  it('should drop a pending search when the view is left but kept', async () => {
+    await openSearch();
+
+    type('marea');
+    // Ionic keeps the page alive and tells it that it is being left.
+    harness.routeDebugElement!.componentInstance.ionViewWillLeave?.();
+    await wait(300);
+
+    expect(TestBed.inject(Router).url).toBe('/es/browse');
+  });
+
+  it('should not rewrite what is being typed', async () => {
+    await openSearch();
+
+    type('la ');
+    await wait(300);
+    await answerFilms([], 'q=la');
+
+    expect(searchBox().value).toBe('la ');
+  });
+
+  it('should not reload the app on Enter', async () => {
+    await openSearch();
+    const submit = new Event('submit', { cancelable: true });
+
+    element().querySelector('form')!.dispatchEvent(submit);
+
+    expect(submit.defaultPrevented).toBe(true);
+  });
+
+  it('should keep the search in the next batches', async () => {
+    await visit('/es/browse?q=marea');
+    await answerOptions();
+    await answerFilms(['marea'], 'q=marea', 'abc');
+
+    await reachEnd();
+
+    filmsRequest('q=marea&cursor=abc');
   });
 });

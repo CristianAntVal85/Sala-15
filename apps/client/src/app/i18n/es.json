@@ -29,6 +29,7 @@
   },
   "browse": {
     "title": "Catálogo",
+    "search": "Buscar por título",
     "category": "Categoría",
     "genre": "Género",
     "allCategories": "Todas",

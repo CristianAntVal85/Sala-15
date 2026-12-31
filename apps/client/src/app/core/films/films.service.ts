@@ -13,6 +13,7 @@ import { Observable } from 'rxjs';
 export interface FilmQuery {
   category?: string;
   genre?: string;
+  q?: string;
   cursor?: string;
 }
 

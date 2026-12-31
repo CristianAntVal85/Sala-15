@@ -1,6 +1,17 @@
 <ion-content class="ion-padding">
   <h1>{{ 'browse.title' | transloco }}</h1>
-  <form class="filters">
+  <form class="filters" (submit)="$event.preventDefault()">
+    <label>
+      {{ 'browse.search' | transloco }}
+      <input
+        type="search"
+        name="q"
+        maxlength="100"
+        #searchBox
+        [value]="typed()"
+        (input)="type(searchBox.value)"
+      />
+    </label>
     <label>
       {{ 'browse.category' | transloco }}
       <select
