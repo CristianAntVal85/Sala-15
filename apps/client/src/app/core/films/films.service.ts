@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import type {
+  DirectorDetailResponse,
   CategoryResponse,
   CursorPage,
   FilmCardResponse,
@@ -46,5 +47,11 @@ export class FilmsService {
     return this.http.get<CursorPage<FilmCardResponse>>('/api/v1/films', {
       params: { ...query },
     });
+  }
+
+  getDirector(slug: string): Observable<DirectorDetailResponse> {
+    return this.http.get<DirectorDetailResponse>(
+      `/api/v1/directors/${encodeURIComponent(slug)}`,
+    );
   }
 }

@@ -209,7 +209,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [x] **2.5.3** Ficha del corto (`/:locale/film/:slug`), con el botón "Ver" desactivado hasta la etapa 3. El fondo es opcional: desde la etapa 3, si falta, se usa la miniatura del vídeo.
 - [x] **2.5.4** Catálogo (`/:locale/browse`) con filtros de categoría y género guardados en la URL, y scroll infinito.
 - [x] **2.5.5** Búsqueda por título con _debounce_ dentro del catálogo.
-- [ ] **2.5.6** Ficha básica del director (`/:locale/director/:slug`).
+- [x] **2.5.6** Ficha básica del director (`/:locale/director/:slug`).
 
 ### Fase 2.6 — Login del administrador (adelantado)
 

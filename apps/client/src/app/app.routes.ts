@@ -22,6 +22,11 @@ export const routes: Routes = [
           import('./pages/browse/browse.page').then((m) => m.BrowsePage),
       },
       {
+        path: 'director/:slug',
+        loadComponent: () =>
+          import('./pages/director/director.page').then((m) => m.DirectorPage),
+      },
+      {
         path: 'film/:slug',
         loadComponent: () =>
           import('./pages/film/film.page').then((m) => m.FilmPage),

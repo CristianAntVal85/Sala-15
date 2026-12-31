@@ -27,6 +27,14 @@
     "subtitles": "Subtítulos",
     "noDialogue": "Sin diálogos"
   },
+  "director": {
+    "loading": "Cargando...",
+    "notFound": "Este director no existe.",
+    "error": "No se ha podido cargar la ficha.",
+    "country": "País",
+    "website": "Web",
+    "films": "Cortos"
+  },
   "browse": {
     "title": "Catálogo",
     "search": "Buscar por título",

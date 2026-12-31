@@ -7,6 +7,7 @@ import { IonContent } from '@ionic/angular';
 import type { FilmDetailResponse } from '@sala15/shared-types';
 import { catchError, combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { FilmsService } from '../../core/films/films.service';
+import { toCountryName } from '../../shared/country';
 import { toMinutes } from '../../shared/duration';
 
 type FilmState =
@@ -53,18 +54,12 @@ export class FilmPage {
   );
 
   // The API sends codes; the browser knows their names in every language.
-  private readonly regions = computed(
-    () => new Intl.DisplayNames([this.language()], { type: 'region' }),
-  );
   private readonly languages = computed(
     () => new Intl.DisplayNames([this.language()], { type: 'language' }),
   );
 
   protected readonly toMinutes = toMinutes;
-
-  protected countryName(code: string): string | undefined {
-    return this.regions().of(code);
-  }
+  protected readonly toCountryName = toCountryName;
 
   protected languageName(code: string): string | undefined {
     return this.languages().of(code);

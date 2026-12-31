@@ -1,3 +1,5 @@
+@use '../../shared/film-grid' as *;
+
 h1 {
   margin-top: 0;
 }
@@ -28,13 +30,8 @@ select {
   border-radius: 4px;
 }
 
-// As many columns as fit.
 .films {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 16px;
-  padding: 0;
-  list-style: none;
+  @include film-grid;
 }
 
 // Marks the end of the list; it needs some height to be observed.

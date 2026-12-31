@@ -55,7 +55,7 @@
             }
             @if (film.country) {
               <dt>{{ 'film.country' | transloco }}</dt>
-              <dd>{{ countryName(film.country) }}</dd>
+              <dd>{{ toCountryName(film.country, language()) }}</dd>
             }
             @if (film.originalLanguage) {
               <dt>{{ 'film.originalLanguage' | transloco }}</dt>

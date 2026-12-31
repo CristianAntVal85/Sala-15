@@ -54,6 +54,19 @@ describe('FilmsService', () => {
     http.expectOne('/api/v1/films/..%2Fme%3Fx%3D1');
   });
 
+  it('should ask for one director by their slug', () => {
+    service.getDirector('ana-ruiz').subscribe();
+
+    const request = http.expectOne('/api/v1/directors/ana-ruiz');
+    expect(request.request.method).toBe('GET');
+  });
+
+  it('should not let the director slug escape its path segment', () => {
+    service.getDirector('../me?x=1').subscribe();
+
+    http.expectOne('/api/v1/directors/..%2Fme%3Fx%3D1');
+  });
+
   it('should ask for the first films without any parameter', () => {
     service.getFilms({}).subscribe();
 

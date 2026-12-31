@@ -1,0 +1,46 @@
+<ion-content class="ion-padding">
+  @let view = state();
+  @switch (view.status) {
+    @case ('loading') {
+      <p role="status">{{ 'director.loading' | transloco }}</p>
+    }
+    @case ('notFound') {
+      <p role="alert">{{ 'director.notFound' | transloco }}</p>
+    }
+    @case ('error') {
+      <p role="alert">{{ 'director.error' | transloco }}</p>
+    }
+    @case ('ready') {
+      @let director = view.director;
+      <article>
+        @if (director.photoUrl) {
+          <img class="photo" [src]="director.photoUrl" alt="" />
+        }
+        <div>
+          <h1>{{ director.name }}</h1>
+          @if (director.bio) {
+            <p>{{ director.bio }}</p>
+          }
+          <dl>
+            @if (director.country) {
+              <dt>{{ 'director.country' | transloco }}</dt>
+              <dd>{{ toCountryName(director.country, language()) }}</dd>
+            }
+            @if (director.website) {
+              <dt>{{ 'director.website' | transloco }}</dt>
+              <dd>
+                <a [href]="director.website">{{ director.website }}</a>
+              </dd>
+            }
+          </dl>
+        </div>
+      </article>
+      <h2>{{ 'director.films' | transloco }}</h2>
+      <ul class="films">
+        @for (film of director.films; track film.id) {
+          <li><app-film-card [film]="film" [locale]="language()" /></li>
+        }
+      </ul>
+    }
+  }
+</ion-content>

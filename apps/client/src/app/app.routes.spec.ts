@@ -38,6 +38,14 @@ describe('App routes', () => {
     TestBed.inject(HttpTestingController).expectOne('/api/v1/films/canicas');
   });
 
+  it('should show the director page of the slug in the URL', async () => {
+    await RouterTestingHarness.create('/es/director/ana-ruiz');
+
+    TestBed.inject(HttpTestingController).expectOne(
+      '/api/v1/directors/ana-ruiz',
+    );
+  });
+
   it('should show the catalog', async () => {
     await RouterTestingHarness.create('/es/browse');
 
