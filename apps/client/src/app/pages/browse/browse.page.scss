@@ -1,0 +1,37 @@
+h1 {
+  margin-top: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+
+select {
+  min-width: 180px;
+  padding: 8px;
+  font: inherit;
+  color: inherit;
+  // Not transparent: the dropdown takes these colors in dark mode.
+  background: var(--ion-background-color, #fff);
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+}
+
+// As many columns as fit.
+.films {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}

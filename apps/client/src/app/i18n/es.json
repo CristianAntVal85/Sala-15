@@ -10,7 +10,8 @@
     "language": "Idioma"
   },
   "nav": {
-    "home": "Inicio"
+    "home": "Inicio",
+    "catalog": "Catálogo"
   },
   "film": {
     "minutes": "{{ count }} min",
@@ -25,5 +26,15 @@
     "ageRating": "Edad",
     "subtitles": "Subtítulos",
     "noDialogue": "Sin diálogos"
+  },
+  "browse": {
+    "title": "Catálogo",
+    "category": "Categoría",
+    "genre": "Género",
+    "allCategories": "Todas",
+    "allGenres": "Todos",
+    "loading": "Cargando...",
+    "error": "No se han podido cargar los cortos.",
+    "empty": "No hay cortos con estos filtros."
   }
 }

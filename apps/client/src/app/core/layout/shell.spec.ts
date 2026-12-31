@@ -67,6 +67,14 @@ describe('Shell', () => {
     );
   });
 
+  it('should link to the catalog', async () => {
+    await visit('/es/film/canicas');
+
+    const link = element().querySelectorAll('nav a')[1];
+    expect(link?.textContent).toContain('Catálogo');
+    expect(link?.getAttribute('href')).toBe('/es/browse');
+  });
+
   it('should offer the active languages by their name', async () => {
     await visit('/es/film/canicas');
 

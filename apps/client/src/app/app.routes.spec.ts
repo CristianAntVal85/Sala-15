@@ -38,6 +38,20 @@ describe('App routes', () => {
     TestBed.inject(HttpTestingController).expectOne('/api/v1/films/canicas');
   });
 
+  it('should show the catalog', async () => {
+    await RouterTestingHarness.create('/es/browse');
+
+    TestBed.inject(HttpTestingController).expectOne('/api/v1/films');
+  });
+
+  it('should filter the catalog by the URL', async () => {
+    await RouterTestingHarness.create('/es/browse?genre=drama');
+
+    TestBed.inject(HttpTestingController).expectOne(
+      '/api/v1/films?genre=drama',
+    );
+  });
+
   it('should show the home page in the language of the root redirect', async () => {
     const harness = await RouterTestingHarness.create('/');
 

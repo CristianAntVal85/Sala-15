@@ -1,0 +1,60 @@
+<ion-content class="ion-padding">
+  <h1>{{ 'browse.title' | transloco }}</h1>
+  <form class="filters">
+    <label>
+      {{ 'browse.category' | transloco }}
+      <select
+        name="category"
+        #categorySelect
+        (change)="filter('category', categorySelect.value)"
+      >
+        <option value="" [selected]="!category()">
+          {{ 'browse.allCategories' | transloco }}
+        </option>
+        @for (option of categories(); track option.slug) {
+          <option [value]="option.slug" [selected]="option.slug === category()">
+            {{ option.name }}
+          </option>
+        }
+      </select>
+    </label>
+    <label>
+      {{ 'browse.genre' | transloco }}
+      <select
+        name="genre"
+        #genreSelect
+        (change)="filter('genre', genreSelect.value)"
+      >
+        <option value="" [selected]="!genre()">
+          {{ 'browse.allGenres' | transloco }}
+        </option>
+        @for (option of genres(); track option.slug) {
+          <option [value]="option.slug" [selected]="option.slug === genre()">
+            {{ option.name }}
+          </option>
+        }
+      </select>
+    </label>
+  </form>
+
+  @let view = state();
+  @switch (view.status) {
+    @case ('loading') {
+      <p role="status">{{ 'browse.loading' | transloco }}</p>
+    }
+    @case ('error') {
+      <p role="alert">{{ 'browse.error' | transloco }}</p>
+    }
+    @case ('ready') {
+      @if (view.films.length) {
+        <ul class="films">
+          @for (film of view.films; track film.id) {
+            <li><app-film-card [film]="film" [locale]="language()" /></li>
+          }
+        </ul>
+      } @else {
+        <p role="status">{{ 'browse.empty' | transloco }}</p>
+      }
+    }
+  }
+</ion-content>

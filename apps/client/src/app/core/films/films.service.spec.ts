@@ -53,4 +53,18 @@ describe('FilmsService', () => {
 
     http.expectOne('/api/v1/films/..%2Fme%3Fx%3D1');
   });
+
+  it('should ask for the first films without any parameter', () => {
+    service.getFilms({}).subscribe();
+
+    http.expectOne('/api/v1/films');
+  });
+
+  it('should ask for the categories and the genres', () => {
+    service.getCategories().subscribe();
+    service.getGenres().subscribe();
+
+    http.expectOne('/api/v1/categories');
+    http.expectOne('/api/v1/genres');
+  });
 });
