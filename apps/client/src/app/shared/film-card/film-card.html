@@ -1,0 +1,16 @@
+<a [routerLink]="['/', locale(), 'film', film().slug]">
+  @if (film().posterUrl; as posterUrl) {
+    <img class="poster" [src]="posterUrl" alt="" loading="lazy" />
+  } @else {
+    <span class="poster placeholder" aria-hidden="true">{{
+      film().title
+    }}</span>
+  }
+  <span class="title">{{ film().title }}</span>
+  <span class="details">
+    {{ film().year }}
+    @if (minutes() !== null) {
+      · {{ 'film.minutes' | transloco: { count: minutes() } }}
+    }
+  </span>
+</a>

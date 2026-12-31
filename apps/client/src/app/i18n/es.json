@@ -13,5 +13,8 @@
   },
   "nav": {
     "home": "Inicio"
+  },
+  "film": {
+    "minutes": "{{ count }} min"
   }
 }

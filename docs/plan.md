@@ -204,7 +204,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** patrón contenedor-presentacional, entradas y salidas de componentes, query params como estado, _debounce_.
 
-- [ ] **2.5.1** Componentes presentacionales `film-card` y `film-row` (con desplazamiento lateral), con sus tests ("con estas entradas, muestran esto").
+- [x] **2.5.1** Componentes presentacionales `film-card` y `film-row` (con desplazamiento lateral), con sus tests ("con estas entradas, muestran esto").
 - [ ] **2.5.2** Portada: consume `/home`, pinta las filas y pide más cortos de una fila al llegar a su final.
 - [ ] **2.5.3** Ficha del corto (`/:locale/film/:slug`), con el botón "Ver" desactivado hasta la etapa 3. El fondo es opcional: desde la etapa 3, si falta, se usa la miniatura del vídeo.
 - [ ] **2.5.4** Catálogo (`/:locale/browse`) con filtros de categoría y género guardados en la URL, y scroll infinito.
