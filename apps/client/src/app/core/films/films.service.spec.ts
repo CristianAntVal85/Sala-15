@@ -31,4 +31,13 @@ describe('FilmsService', () => {
     expect(request.request.method).toBe('GET');
     expect(response).toEqual({ rows: [] });
   });
+
+  it('should ask for the next films of a category', () => {
+    service.getFilms({ category: 'animacion', cursor: 'abc' }).subscribe();
+
+    const request = http.expectOne(
+      '/api/v1/films?category=animacion&cursor=abc',
+    );
+    expect(request.request.method).toBe('GET');
+  });
 });

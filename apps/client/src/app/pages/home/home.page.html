@@ -8,11 +8,12 @@
       <p class="ion-padding" role="alert">{{ 'home.error' | transloco }}</p>
     }
     @case ('ready') {
-      @for (row of home.rows; track row.type + row.slug) {
+      @for (row of home.rows; track rowKey(row)) {
         <app-film-row
           [heading]="row.name ?? ('home.' + row.type | transloco)"
           [films]="row.items"
           [locale]="language()"
+          (endReached)="loadMore(row)"
         />
       } @empty {
         <p class="ion-padding">{{ 'home.empty' | transloco }}</p>

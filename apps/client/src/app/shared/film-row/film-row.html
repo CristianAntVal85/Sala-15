@@ -3,4 +3,5 @@
   @for (film of films(); track film.id) {
     <li><app-film-card [film]="film" [locale]="locale()" /></li>
   }
+  <li #end class="end" aria-hidden="true"></li>
 </ul>

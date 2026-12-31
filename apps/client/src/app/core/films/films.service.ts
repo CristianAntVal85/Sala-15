@@ -1,7 +1,17 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import type { HomeResponse } from '@sala15/shared-types';
+import type {
+  CursorPage,
+  FilmCardResponse,
+  HomeResponse,
+} from '@sala15/shared-types';
 import { Observable } from 'rxjs';
+
+export interface FilmQuery {
+  category?: string;
+  genre?: string;
+  cursor: string;
+}
 
 /** Public catalog of the API. */
 @Injectable({ providedIn: 'root' })
@@ -10,5 +20,12 @@ export class FilmsService {
 
   getHome(): Observable<HomeResponse> {
     return this.http.get<HomeResponse>('/api/v1/home');
+  }
+
+  /** The batch that comes after the cursor, newest first. */
+  getFilms(query: FilmQuery): Observable<CursorPage<FilmCardResponse>> {
+    return this.http.get<CursorPage<FilmCardResponse>>('/api/v1/films', {
+      params: { ...query },
+    });
   }
 }

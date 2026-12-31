@@ -23,3 +23,8 @@ li {
   flex: 0 0 150px;
   scroll-snap-align: start;
 }
+
+// Marks the end of the row; it needs some width to be observed.
+.end {
+  flex-basis: 1px;
+}
