@@ -1,0 +1,34 @@
+import { provideHttpClient } from '@angular/common/http';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import type { HomeResponse } from '@sala15/shared-types';
+import { FilmsService } from './films.service';
+
+describe('FilmsService', () => {
+  let service: FilmsService;
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    service = TestBed.inject(FilmsService);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => http.verify());
+
+  it('should ask the API for the home rows', () => {
+    let response: HomeResponse | undefined;
+
+    service.getHome().subscribe((home) => (response = home));
+    const request = http.expectOne('/api/v1/home');
+    request.flush({ rows: [] });
+
+    expect(request.request.method).toBe('GET');
+    expect(response).toEqual({ rows: [] });
+  });
+});

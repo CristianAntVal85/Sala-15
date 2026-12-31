@@ -1,12 +1,10 @@
 {
   "home": {
-    "comingSoon": "Cortometrajes, muy pronto.",
-    "apiStatus": "API: {{ status }}"
-  },
-  "apiStatus": {
-    "ok": "ok",
-    "checking": "comprobando...",
-    "unavailable": "no disponible"
+    "featured": "Destacados",
+    "newest": "Novedades",
+    "loading": "Cargando...",
+    "error": "No se han podido cargar los cortos.",
+    "empty": "Todavía no hay cortos."
   },
   "header": {
     "language": "Idioma"
