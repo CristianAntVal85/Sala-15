@@ -40,4 +40,17 @@ describe('FilmsService', () => {
     );
     expect(request.request.method).toBe('GET');
   });
+
+  it('should ask for one film by its slug', () => {
+    service.getFilm('canicas').subscribe();
+
+    expect(http.expectOne('/api/v1/films/canicas').request.method).toBe('GET');
+  });
+
+  // The slug comes from the address bar: it must not change the path.
+  it('should not let the slug escape its path segment', () => {
+    service.getFilm('../me?x=1').subscribe();
+
+    http.expectOne('/api/v1/films/..%2Fme%3Fx%3D1');
+  });
 });

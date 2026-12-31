@@ -13,6 +13,17 @@
     "home": "Inicio"
   },
   "film": {
-    "minutes": "{{ count }} min"
+    "minutes": "{{ count }} min",
+    "loading": "Cargando...",
+    "notFound": "Este corto no existe.",
+    "error": "No se ha podido cargar el corto.",
+    "watch": "Ver",
+    "direction": "Dirección",
+    "codirector": "codirección",
+    "country": "País",
+    "originalLanguage": "Idioma original",
+    "ageRating": "Edad",
+    "subtitles": "Subtítulos",
+    "noDialogue": "Sin diálogos"
   }
 }

@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { FilmCardResponse } from '@sala15/shared-types';
+import { toMinutes } from '../duration';
 
 /** Poster and basic data of a film, linking to its page. */
 @Component({
@@ -14,8 +15,7 @@ export class FilmCard {
   readonly film = input.required<FilmCardResponse>();
   readonly locale = input.required<string>();
 
-  protected readonly minutes = computed(() => {
-    const seconds = this.film().durationSeconds;
-    return seconds === null ? null : Math.round(seconds / 60);
-  });
+  protected readonly minutes = computed(() =>
+    toMinutes(this.film().durationSeconds),
+  );
 }

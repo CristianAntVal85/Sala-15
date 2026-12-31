@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import type {
   CursorPage,
   FilmCardResponse,
+  FilmDetailResponse,
   HomeResponse,
 } from '@sala15/shared-types';
 import { Observable } from 'rxjs';
@@ -20,6 +21,13 @@ export class FilmsService {
 
   getHome(): Observable<HomeResponse> {
     return this.http.get<HomeResponse>('/api/v1/home');
+  }
+
+  getFilm(slug: string): Observable<FilmDetailResponse> {
+    // The slug comes from the address bar.
+    return this.http.get<FilmDetailResponse>(
+      `/api/v1/films/${encodeURIComponent(slug)}`,
+    );
   }
 
   /** The batch that comes after the cursor, newest first. */
