@@ -106,3 +106,16 @@ export interface CursorPage<T> {
   // Opaque: send it back unchanged to get the next batch. Null at the end of the list.
   nextCursor: string | null;
 }
+
+export interface LoginResponse {
+  accessToken: string;
+}
+
+export type UserRole = 'user' | 'admin' | 'creator';
+
+export interface Me {
+  id: string;
+  email: string;
+  name: string | null;
+  role: UserRole;
+}

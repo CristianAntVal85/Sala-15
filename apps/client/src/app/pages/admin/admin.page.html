@@ -1,0 +1,12 @@
+<ion-content class="ion-padding">
+  <h1>{{ 'admin.title' | transloco }}</h1>
+  @if (account(); as me) {
+    <p>{{ 'admin.account' | transloco: { email: me.email } }}</p>
+  }
+  <button type="button" (click)="logout()">
+    {{ 'admin.logout' | transloco }}
+  </button>
+  @if (logoutFailed()) {
+    <p role="alert">{{ 'admin.logoutError' | transloco }}</p>
+  }
+</ion-content>

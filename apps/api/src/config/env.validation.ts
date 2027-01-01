@@ -1,6 +1,14 @@
 import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
-import { IsIn, IsInt, Matches, Max, Min, validateSync } from 'class-validator';
+import {
+  IsIn,
+  IsInt,
+  Matches,
+  Max,
+  Min,
+  MinLength,
+  validateSync,
+} from 'class-validator';
 
 export class EnvironmentVariables {
   @IsIn(['development', 'production', 'test'])
@@ -15,6 +23,12 @@ export class EnvironmentVariables {
     message: 'DATABASE_URL must be a postgresql:// connection string',
   })
   DATABASE_URL!: string;
+
+  // Signs the access tokens. HS256 needs at least 256 bits of key.
+  @MinLength(32, {
+    message: 'JWT_SECRET must be at least 32 characters long',
+  })
+  JWT_SECRET!: string;
 }
 
 // Runs once at startup: if it throws, the API does not boot.

@@ -1,0 +1,47 @@
+<ion-content class="ion-padding">
+  <h1>{{ 'login.title' | transloco }}</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @let email = form.controls.email;
+    @let emailInvalid = email.touched && email.invalid;
+    <label>
+      {{ 'login.email' | transloco }}
+      <input
+        type="email"
+        name="email"
+        autocomplete="username"
+        formControlName="email"
+        aria-describedby="email-error"
+        [attr.aria-invalid]="emailInvalid"
+      />
+    </label>
+    @if (emailInvalid) {
+      <p id="email-error" role="alert">{{ 'login.emailError' | transloco }}</p>
+    }
+
+    @let password = form.controls.password;
+    @let passwordInvalid = password.touched && password.invalid;
+    <label>
+      {{ 'login.password' | transloco }}
+      <input
+        type="password"
+        name="password"
+        autocomplete="current-password"
+        formControlName="password"
+        aria-describedby="password-error"
+        [attr.aria-invalid]="passwordInvalid"
+      />
+    </label>
+    @if (passwordInvalid) {
+      <p id="password-error" role="alert">
+        {{ 'login.passwordError' | transloco }}
+      </p>
+    }
+
+    @if (error(); as reason) {
+      <p role="alert">{{ 'login.' + reason | transloco }}</p>
+    }
+    <button type="submit" [disabled]="sending()">
+      {{ 'login.submit' | transloco }}
+    </button>
+  </form>
+</ion-content>

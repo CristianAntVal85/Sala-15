@@ -7,6 +7,7 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
+import { Public } from '../auth/public.decorator.js';
 import { ApiErrorDto } from '../common/api-error.dto.js';
 import { LocalesService } from '../locales/locales.service.js';
 import { FilmListQueryDto } from './film-list-query.dto.js';
@@ -14,6 +15,7 @@ import { FilmDetailDto, FilmPageDto } from './film.dto.js';
 import { FilmsService } from './films.service.js';
 
 @ApiTags('films')
+@Public()
 @Controller('films')
 export class FilmsController {
   constructor(

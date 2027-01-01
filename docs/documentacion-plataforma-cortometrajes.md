@@ -182,11 +182,13 @@ La regla se implementa en **una única función de dominio**, `hasAccess(subscri
 - **Access token** (JWT, unos 15 minutos), guardado **en memoria** en el cliente.
 
 - **Refresh token**:
-  - Web: cookie `httpOnly` + `Secure` + `SameSite=Strict`, limitada a la ruta `/api/v1/auth/refresh`.
+  - Web: cookie `httpOnly` + `Secure` + `SameSite=Strict`, limitada a las rutas de `/api/v1/auth`, porque el logout también la necesita.
 
   - Apps: almacenamiento seguro del sistema (Keychain en iOS, Keystore en Android), enviado en el cuerpo de la petición.
 
-- **Rotación**: cada uso del refresh token emite uno nuevo e invalida el anterior. Si se reutiliza un token ya usado, se invalida toda su familia (posible robo).
+- **Rotación**: cada uso del refresh token emite uno nuevo e invalida el anterior. Si se reutiliza un token ya usado, se invalida toda su familia (posible robo). Excepción: si se usó hace menos de 10 segundos, solo se rechaza, porque dos pestañas pueden renovar a la vez.
+
+- **Duración**: la sesión caduca tras 30 días sin uso; cada rotación renueva el plazo.
 
 - Los refresh tokens se guardan **hasheados** en la tabla `refresh_tokens`; el logout los revoca de verdad.
 

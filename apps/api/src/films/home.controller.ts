@@ -5,11 +5,13 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
+import { Public } from '../auth/public.decorator.js';
 import { LocalesService } from '../locales/locales.service.js';
 import { HomeDto } from './film.dto.js';
 import { FilmsService } from './films.service.js';
 
 @ApiTags('home')
+@Public()
 @Controller('home')
 export class HomeController {
   constructor(

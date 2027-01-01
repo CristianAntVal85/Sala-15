@@ -7,6 +7,7 @@ import { provideRouter, RouteReuseStrategy } from '@angular/router';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 
 import { routes } from './app.routes';
+import { authInterceptor } from './core/auth/auth.interceptor';
 import { localeInterceptor } from './core/i18n/locale.interceptor';
 import { provideI18n } from './core/i18n/provide-i18n';
 
@@ -15,7 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     provideRouter(routes),
-    provideHttpClient(withInterceptors([localeInterceptor])),
+    provideHttpClient(withInterceptors([localeInterceptor, authInterceptor])),
     provideIonicAngular({}),
     provideI18n(),
   ],
