@@ -38,6 +38,8 @@ It needs `DATABASE_URL` in `apps/api/.env`, and refuses to run unless the databa
 
 The API needs `JWT_SECRET` in `apps/api/.env`, with at least 32 characters. Generate one with `openssl rand -hex 32`. Use a different one on each machine and never commit it.
 
+Every route asks for an access token in the `Authorization: Bearer <token>` header, except the ones marked with `@Public()`. `@Roles()` also limits a route to some roles.
+
 ## Admin accounts
 
 Each person who manages the platform gets their own account. With the database running and its migrations applied:

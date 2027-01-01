@@ -110,3 +110,12 @@ export interface CursorPage<T> {
 export interface LoginResponse {
   accessToken: string;
 }
+
+export type UserRole = 'user' | 'admin' | 'creator';
+
+export interface Me {
+  id: string;
+  email: string;
+  name: string | null;
+  role: UserRole;
+}

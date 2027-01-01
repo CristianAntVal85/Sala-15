@@ -13,6 +13,7 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
+import { Public } from '../auth/public.decorator.js';
 import { ApiErrorDto } from '../common/api-error.dto.js';
 import { publicFilmFilter } from '../films/film-rules.js';
 import { FilmsService } from '../films/films.service.js';
@@ -22,6 +23,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { DirectorDetailDto } from './director.dto.js';
 
 @ApiTags('directors')
+@Public()
 @Controller('directors')
 export class DirectorsController {
   constructor(

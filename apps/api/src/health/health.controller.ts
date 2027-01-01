@@ -10,11 +10,13 @@ import {
   ApiServiceUnavailableResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import { Public } from '../auth/public.decorator.js';
 import { ApiErrorDto } from '../common/api-error.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { HealthDto } from './health.dto.js';
 
 @ApiTags('health')
+@Public()
 @Controller('health')
 export class HealthController {
   private readonly logger = new Logger(HealthController.name);

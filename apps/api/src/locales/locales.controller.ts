@@ -1,9 +1,11 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Public } from '../auth/public.decorator.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { LocaleDto } from './locale.dto.js';
 
 @ApiTags('locales')
+@Public()
 @Controller('locales')
 export class LocalesController {
   constructor(private readonly prisma: PrismaService) {}

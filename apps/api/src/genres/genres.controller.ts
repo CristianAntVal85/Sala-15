@@ -5,12 +5,14 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
+import { Public } from '../auth/public.decorator.js';
 import { LocalesService } from '../locales/locales.service.js';
 import { pickTranslation } from '../locales/resolve-locale.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { GenreDto } from './genre.dto.js';
 
 @ApiTags('genres')
+@Public()
 @Controller('genres')
 export class GenresController {
   constructor(

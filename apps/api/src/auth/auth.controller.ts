@@ -9,12 +9,14 @@ import {
 import { ApiErrorDto } from '../common/api-error.dto.js';
 import { AuthService } from './auth.service.js';
 import { LoginDto, LoginResponseDto } from './login.dto.js';
+import { Public } from './public.decorator.js';
 
 @ApiTags('auth')
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
+  @Public()
   @Post('login')
   @HttpCode(200)
   // The answer carries a credential: no cache may keep it.

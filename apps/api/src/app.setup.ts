@@ -14,6 +14,7 @@ export function configureApp(app: INestApplication): void {
     .setTitle('Sala 15 API')
     .setDescription('REST API of the Sala 15 short film platform')
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup(DOCS_PATH, app, document);

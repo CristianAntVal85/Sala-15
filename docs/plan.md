@@ -217,7 +217,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 - [x] **2.6.1** Hash de contraseñas con argon2 y un comando para crear el admin inicial: pide email y contraseña por consola; nada queda en Git.
 - [x] **2.6.2** `POST /auth/login`: comprueba las credenciales y devuelve un access token JWT de 15 minutos. Mismo error para email inexistente y para contraseña incorrecta.
-- [ ] **2.6.3** Guard de JWT, decorador de roles y un `GET /me` mínimo.
+- [x] **2.6.3** Guard de JWT, decorador de roles y un `GET /me` mínimo.
 - [ ] **2.6.4** (TDD, Opus) Lógica de refresh tokens: guardado hasheado, rotación en cada uso y revocación de toda la familia si se reutiliza uno ya usado. Tabla `refresh_tokens`.
 - [ ] **2.6.5** (Opus) `POST /auth/refresh` y `POST /auth/logout`, con la cookie `httpOnly` + `Secure` + `SameSite=Strict` limitada a `/api/v1/auth/refresh`.
 - [ ] **2.6.6** (Añadida) Límite de intentos en `POST /auth/login` con `@nestjs/throttler`: el login es público desde esta etapa. Los intentos fallidos se registran en el log, sin contraseñas ni emails.
