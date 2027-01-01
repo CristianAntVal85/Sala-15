@@ -8,6 +8,7 @@ import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 import { MeController } from './me.controller.js';
+import { RefreshTokensService } from './refresh-tokens.service.js';
 import { RolesGuard } from './roles.guard.js';
 
 @Module({
@@ -26,6 +27,7 @@ import { RolesGuard } from './roles.guard.js';
   controllers: [AuthController, MeController],
   providers: [
     AuthService,
+    RefreshTokensService,
     // Global and in this order: first who is calling, then what they may do.
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
