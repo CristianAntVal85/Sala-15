@@ -215,7 +215,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** hash de contraseñas, JWT, guards de Nest, cookies `httpOnly`, rotación de refresh tokens y detección de robo.
 
-- [ ] **2.6.1** Hash de contraseñas con argon2 y un comando para crear el admin inicial: pide email y contraseña por consola; nada queda en Git.
+- [x] **2.6.1** Hash de contraseñas con argon2 y un comando para crear el admin inicial: pide email y contraseña por consola; nada queda en Git.
 - [ ] **2.6.2** `POST /auth/login`: comprueba las credenciales y devuelve un access token JWT de 15 minutos. Mismo error para email inexistente y para contraseña incorrecta.
 - [ ] **2.6.3** Guard de JWT, decorador de roles y un `GET /me` mínimo.
 - [ ] **2.6.4** (TDD, Opus) Lógica de refresh tokens: guardado hasheado, rotación en cada uso y revocación de toda la familia si se reutiliza uno ya usado. Tabla `refresh_tokens`.

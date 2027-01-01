@@ -34,6 +34,23 @@ npx prisma db seed
 
 It needs `DATABASE_URL` in `apps/api/.env`, and refuses to run unless the database is on `localhost`. The seeded films have no video.
 
+## Admin accounts
+
+Each person who manages the platform gets their own account. With the database running and its migrations applied:
+
+```bash
+cd apps/api
+npm run build
+node dist/users/create-admin.cli.js
+```
+
+The command asks for an email and a password of at least 12 characters, and fails if the email already exists. On the server, run it inside the running container:
+
+```bash
+cd ~/sala15
+docker compose exec api node dist/users/create-admin.cli.js
+```
+
 ## Docker images
 
 Build the API image from the repository root:
