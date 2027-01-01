@@ -413,6 +413,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **5.4.5** Admin: estado de la suscripción en el listado de usuarios.
 - [ ] **5.4.6** E2E: un suscriptor reproduce un corto y un usuario sin suscripción ve el bloqueo.
 - [ ] **5.4.7** E2E: pago con Stripe en modo test.
+- [ ] **5.4.8** (Añadida, TDD) Límite de reproducciones simultáneas por cuenta, para frenar que se comparta: `POST /films/:id/playback` rechaza una nueva si ya hay 2 sesiones con un heartbeat reciente. El límite es configurable (2 provisional) y el cliente explica el motivo. Usa las sesiones de la fase 4.6.
 
 ### Fase 5.5 — Pagos en producción
 
@@ -518,6 +519,7 @@ El orden lo decide el promotor (apartado 16). El documento recomienda empezar po
 | Destino de las copias de seguridad y del registro de anonimizaciones | Equipo            | 6.4.3 y 6.1.4                                | Se decide junto con el almacenamiento de los originales           |
 | Proveedor de email                                                   | Equipo            | 4.7.1                                        | Mailpit. Se decide al llegar, porque los planes gratuitos cambian |
 | Precios, periodo de prueba y cortos gratuitos                        | Promotor          | Nada (Stripe en modo test)                   | Precios ficticios                                                 |
+| Pantallas simultáneas por cuenta                                     | Promotor          | Nada (valor configurable)                    | 2                                                                 |
 | Revisores nativos (propuesta 4)                                      | Promotor          | Activar idiomas                              | Solo `es` activo                                                  |
 | Detalles del reparto (propuestas 1, 2 y 3)                           | Promotor          | 8.10                                         | Los visionados ya se guardan con su `access_type`                 |
 | Vídeos de presentación (propuesta 5)                                 | Promotor          | 8.2 y 8.8                                    | —                                                                 |
@@ -540,6 +542,7 @@ El orden lo decide el promotor (apartado 16). El documento recomienda empezar po
 | 27/12/2026 | Imágenes públicas en GHCR: el repositorio ya es público, así que contienen el mismo código, y el VPS no guarda ningún token de GitHub. Los secretos nunca van dentro de la imagen. Un paquete público no puede volver a ser privado                                                                           | 1.3.1 y 1.4.1                                            |
 | 29/12/2026 | Listas por cursor (`cursor` y `limit`; respuesta `items` y `nextCursor`) en lugar de páginas numeradas: la portada son filas con desplazamiento lateral, y con páginas un corto recién publicado haría que se repitieran otros. No se devuelve el total                                                       | 2.3.1, 2.3.4, 2.3.6, 2.5.1, 2.5.2 y 2.5.4                |
 | 31/12/2026 | Controles simples (botón, `select`, enlace) con HTML nativo y las variables CSS de Ionic. Los componentes de Ionic, cuando aportan un comportamiento (contenido con scroll, modales, scroll infinito), midiendo el bundle al añadirlos. Motivo: `ion-button` sumaba 29 kB (unos 4 kB comprimidos) al arranque | 2.4.5, 2.5.3 y siguientes                                |
+| 01/01/2027 | Cuenta compartida: se limita el número de reproducciones simultáneas (2, provisional). Se descarta registrar dispositivos u hogares: exige más datos personales y bloquea a usuarios legítimos                                                                                                                | 5.4.8                                                    |
 
 ## Huecos del documento detectados al planificar
 
@@ -567,4 +570,5 @@ Hay que llevarlos a la siguiente versión del documento (0.4). Los marcados como
 | 2.4.4 Regla de lint para `window`, `document` y `localStorage` | El documento lo pide (apartado 4); la regla lo comprueba de forma automática                                                      |
 | 2.6.6 Límite de intentos en el login                           | Sin él, el login del admin admite ataques de fuerza bruta desde la etapa 2                                                        |
 | 4.3.4 Límite de intentos en el registro y la recuperación      | Extiende el del login al resto de los endpoints públicos de autenticación                                                         |
+| 5.4.8 Límite de reproducciones simultáneas                     | Sin él, una sola suscripción puede servir a muchas personas a la vez                                                              |
 | 6.5.4 Política de seguridad de contenidos (CSP)                | Protección del navegador frente a XSS. Va al final porque hasta entonces no se conocen todos los orígenes que necesita            |
