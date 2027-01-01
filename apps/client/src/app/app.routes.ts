@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './core/auth/admin.guard';
 import {
   localeGuard,
   redirectToPreferredLocale,
@@ -30,6 +31,17 @@ export const routes: Routes = [
         path: 'film/:slug',
         loadComponent: () =>
           import('./pages/film/film.page').then((m) => m.FilmPage),
+      },
+      {
+        path: 'login',
+        loadComponent: () =>
+          import('./pages/login/login.page').then((m) => m.LoginPage),
+      },
+      {
+        path: 'admin',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+          import('./pages/admin/admin.page').then((m) => m.AdminPage),
       },
     ],
   },

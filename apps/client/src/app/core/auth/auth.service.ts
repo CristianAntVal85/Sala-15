@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
-import type { LoginResponse } from '@sala15/shared-types';
+import { inject, Injectable, signal } from '@angular/core';
+import type { LoginResponse, Me } from '@sala15/shared-types';
 import {
   finalize,
   map,
@@ -28,6 +28,10 @@ export class AuthService {
   private token?: string;
   private refreshing?: Observable<string>;
   private sessionNumber = 0;
+  private readonly currentAccount = signal<Me | null>(null);
+
+  /** The last account that `getMe` read in this session. */
+  readonly account = this.currentAccount.asReadonly();
 
   get accessToken(): string | undefined {
     return this.token;
@@ -48,6 +52,19 @@ export class AuthService {
     return this.http
       .post('/api/v1/auth/logout', null)
       .pipe(map(() => this.startOver()));
+  }
+
+  /** The account of the session, as the API knows it now. */
+  getMe(): Observable<Me> {
+    const session = this.sessionNumber;
+
+    return this.http.get<Me>('/api/v1/me').pipe(
+      tap((me) => {
+        if (this.sessionNumber === session) {
+          this.currentAccount.set(me);
+        }
+      }),
+    );
   }
 
   /** Gets a new access token. Calls made meanwhile share the same renewal. */
@@ -103,5 +120,6 @@ export class AuthService {
     this.token = token;
     this.refreshing = undefined;
     this.sessionNumber++;
+    this.currentAccount.set(null);
   }
 }

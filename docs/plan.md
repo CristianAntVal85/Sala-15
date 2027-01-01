@@ -222,7 +222,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [x] **2.6.5** (Opus) `POST /auth/refresh` y `POST /auth/logout`, con la cookie `httpOnly` + `Secure` + `SameSite=Strict` limitada a `/api/v1/auth` (login, refresh y logout). Un 401 al refrescar no borra la cookie (borraría la nueva de otra pestaña) y una petición sin cookie da 401, no 500.
 - [x] **2.6.6** (Añadida) Límite de intentos en `POST /auth/login` con `@nestjs/throttler`: el login es público desde esta etapa. Los intentos fallidos se registran en el log, sin contraseñas ni emails.
 - [x] **2.6.7** (Opus) Cliente: `AuthService` con el access token en memoria, e interceptor que añade el token y, ante un 401, refresca una sola vez y repite la petición. Si el propio refresco da 401, lo reintenta una vez: otra pestaña pudo renovar a la vez (margen de 10 segundos de la 2.6.4).
-- [ ] **2.6.8** Cliente: página de login y guard de las rutas de admin.
+- [x] **2.6.8** Cliente: página de login y guard de las rutas de admin.
 - [ ] **2.6.9** Playwright configurado y primer E2E crítico: el login (apartado 10). Los E2E se ejecutan en el CI al fusionar en `main`.
 
 ### Fase 2.7 — Permisos y API de administración
@@ -247,7 +247,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 
 **Conceptos:** formularios reactivos, validaciones, formularios con pestañas por idioma.
 
-- [ ] **2.9.1** Layout del admin (solo web) y listado de cortos con su estado.
+- [ ] **2.9.1** Layout del admin (solo web) y listado de cortos con su estado. Ionic esconde las páginas al salir, no las destruye: al cambiar de cuenta no deben quedar datos de la anterior en el panel oculto.
 - [ ] **2.9.2** Formulario de corto: datos, categoría, géneros (1–3), directores y la casilla "Destacado".
 - [ ] **2.9.3** Traducciones del corto por idioma (título y sinopsis), con el español obligatorio.
 - [ ] **2.9.4** Subida del póster y del fondo desde el formulario.

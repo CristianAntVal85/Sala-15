@@ -285,6 +285,17 @@ describe('Session of the client', () => {
       expect(result.error?.status).toBe(401);
     });
 
+    it('should not take the late answer about the previous one', () => {
+      logIn('ANA');
+      auth.getMe().subscribe();
+      const late = http.expectOne(ME);
+      logIn('BETO');
+
+      late.flush({ email: 'ana@example.com' });
+
+      expect(auth.account()).toBeNull();
+    });
+
     it('should not repeat those that were waiting for a renewal', () => {
       logIn('ANA');
       const { result } = get(ME);

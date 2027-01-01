@@ -60,6 +60,22 @@ describe('App routes', () => {
     );
   });
 
+  it('should ask who the visitor is before showing the admin panel', async () => {
+    const harness = await RouterTestingHarness.create();
+    const visit = harness.navigateByUrl('/es/admin');
+
+    await vi.waitFor(() =>
+      TestBed.inject(HttpTestingController)
+        .expectOne('/api/v1/me')
+        .flush(null, { status: 401, statusText: 'Unauthorized' }),
+    );
+    await visit;
+
+    expect(TestBed.inject(Router).url).toBe(
+      '/es/login?returnUrl=%2Fes%2Fadmin',
+    );
+  });
+
   it('should show the home page in the language of the root redirect', async () => {
     const harness = await RouterTestingHarness.create('/');
 

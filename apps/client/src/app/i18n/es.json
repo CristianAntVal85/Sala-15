@@ -45,5 +45,22 @@
     "loading": "Cargando...",
     "error": "No se han podido cargar los cortos.",
     "empty": "No hay cortos con estos filtros."
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "email": "Email",
+    "password": "Contraseña",
+    "submit": "Entrar",
+    "emailError": "Escribe un email válido.",
+    "passwordError": "Escribe la contraseña.",
+    "invalid": "El email o la contraseña no son correctos.",
+    "tooMany": "Demasiados intentos. Espera un minuto y vuelve a probar.",
+    "failed": "No se ha podido iniciar sesión. Inténtalo de nuevo."
+  },
+  "admin": {
+    "title": "Administración",
+    "account": "Has entrado como {{ email }}.",
+    "logout": "Cerrar sesión",
+    "logoutError": "No se ha podido cerrar la sesión."
   }
 }
