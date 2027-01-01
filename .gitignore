@@ -10,6 +10,10 @@ dist/
 # Test coverage
 coverage/
 
+# Playwright output
+test-results/
+playwright-report/
+
 # Environment variables and secrets
 .env
 .env.*

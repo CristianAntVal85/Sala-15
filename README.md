@@ -50,6 +50,18 @@ The cookie is `HttpOnly`, so JavaScript cannot read it. A session ends after 30 
 
 Login allows 5 attempts per minute from each IP address and answers 429 after that. Failed and blocked attempts are logged with the address, without the email or the password.
 
+## End-to-end tests
+
+Playwright drives a browser against the real client, API and database. It needs Docker, starts a throwaway PostgreSQL with its own admin and uses ports 3100 and 4300, so your development setup is not touched.
+
+```bash
+npm exec -w e2e -- playwright install chromium   # once
+npm run build -w api
+npm run test:e2e
+```
+
+CI runs them on every merge to `main`; if they fail, nothing is published or deployed.
+
 ## Admin accounts
 
 Each person who manages the platform gets their own account. With the database running and its migrations applied:
