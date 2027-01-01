@@ -104,10 +104,10 @@ La zona de `antonvaldev.com` se gestiona en OVHcloud. Los registros `A` de `sala
 
 Desplegada a mano el 27/12/2026 en `~/sala15`. Ningún contenedor publica puertos.
 
-| Fichero en el VPS              | Contenido                                                                              |
-| ------------------------------ | -------------------------------------------------------------------------------------- |
-| `~/sala15/docker-compose.yml`  | Copia de `infra/docker-compose.prod.yml` de la rama `main`                             |
-| `~/sala15/.env` (permisos 600) | `POSTGRES_PASSWORD`, generada en el servidor, y las imágenes `API_IMAGE` y `WEB_IMAGE` |
+| Fichero en el VPS              | Contenido                                                                                                                  |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `~/sala15/docker-compose.yml`  | Copia de `infra/docker-compose.prod.yml` de la rama `main`                                                                 |
+| `~/sala15/.env` (permisos 600) | `POSTGRES_PASSWORD` y `JWT_SECRET` (desde la fase 2.6), generados en el servidor, y las imágenes `API_IMAGE` y `WEB_IMAGE` |
 
 - **La contraseña solo está en ese `.env`.** PostgreSQL la fija al crear el volumen: cambiarla después en el fichero deja a la API sin acceso a la base.
 - **Los datos están en el volumen `sala15-prod_postgres-data`.** `docker compose down` lo conserva; `docker compose down -v` lo borra.

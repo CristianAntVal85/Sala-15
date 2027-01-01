@@ -34,6 +34,10 @@ npx prisma db seed
 
 It needs `DATABASE_URL` in `apps/api/.env`, and refuses to run unless the database is on `localhost`. The seeded films have no video.
 
+## Authentication
+
+The API needs `JWT_SECRET` in `apps/api/.env`, with at least 32 characters. Generate one with `openssl rand -hex 32`. Use a different one on each machine and never commit it.
+
 ## Admin accounts
 
 Each person who manages the platform gets their own account. With the database running and its migrations applied:
@@ -63,7 +67,8 @@ To run it against the local database (`docker compose -f infra/docker-compose.ym
 
 ```bash
 docker run --rm -p 127.0.0.1:3000:3000 --network sala15_default \
-  -e DATABASE_URL=postgresql://sala15:sala15@postgres:5432/sala15 sala15-api
+  -e DATABASE_URL=postgresql://sala15:sala15@postgres:5432/sala15 \
+  -e JWT_SECRET=$(openssl rand -hex 32) sala15-api
 ```
 
 Build the web image, which is Caddy with the client build and the rules in [`infra/Caddyfile`](infra/Caddyfile) ([ADR-0003](docs/adr/0003-contenedor-web-con-su-propio-caddy.md)):
@@ -78,17 +83,19 @@ It listens on port 8080 and forwards `/api` to `api:3000` (override it with `API
 
 [`infra/docker-compose.prod.yml`](infra/docker-compose.prod.yml) runs `web`, `api` and `postgres` without publishing any port. It needs:
 
-| Variable            | Value                                                           |
-| ------------------- | --------------------------------------------------------------- |
-| `POSTGRES_PASSWORD` | Required. Letters and digits only, because it goes inside a URL |
-| `API_IMAGE`         | Optional. Defaults to the local `sala15-api`                    |
-| `WEB_IMAGE`         | Optional. Defaults to the local `sala15-web`                    |
+| Variable            | Value                                                            |
+| ------------------- | ---------------------------------------------------------------- |
+| `POSTGRES_PASSWORD` | Required. Letters and digits only, because it goes inside a URL  |
+| `JWT_SECRET`        | Required. At least 32 random characters; signs the access tokens |
+| `API_IMAGE`         | Optional. Defaults to the local `sala15-api`                     |
+| `WEB_IMAGE`         | Optional. Defaults to the local `sala15-web`                     |
 
 To try it locally, build both images and put a test Caddy in front of it, in the place of the shared one:
 
 ```bash
 docker network create proxy
 export POSTGRES_PASSWORD=localtest
+export JWT_SECRET=$(openssl rand -hex 32)
 docker compose -f infra/docker-compose.prod.yml up -d --wait
 docker run -d --rm --name sala15-edge --network proxy -p 127.0.0.1:8081:80 \
   caddy:2-alpine caddy reverse-proxy --from :80 --to sala15-web:8080

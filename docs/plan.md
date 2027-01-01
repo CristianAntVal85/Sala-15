@@ -216,11 +216,11 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 **Conceptos:** hash de contraseñas, JWT, guards de Nest, cookies `httpOnly`, rotación de refresh tokens y detección de robo.
 
 - [x] **2.6.1** Hash de contraseñas con argon2 y un comando para crear el admin inicial: pide email y contraseña por consola; nada queda en Git.
-- [ ] **2.6.2** `POST /auth/login`: comprueba las credenciales y devuelve un access token JWT de 15 minutos. Mismo error para email inexistente y para contraseña incorrecta.
+- [x] **2.6.2** `POST /auth/login`: comprueba las credenciales y devuelve un access token JWT de 15 minutos. Mismo error para email inexistente y para contraseña incorrecta.
 - [ ] **2.6.3** Guard de JWT, decorador de roles y un `GET /me` mínimo.
 - [ ] **2.6.4** (TDD, Opus) Lógica de refresh tokens: guardado hasheado, rotación en cada uso y revocación de toda la familia si se reutiliza uno ya usado. Tabla `refresh_tokens`.
 - [ ] **2.6.5** (Opus) `POST /auth/refresh` y `POST /auth/logout`, con la cookie `httpOnly` + `Secure` + `SameSite=Strict` limitada a `/api/v1/auth/refresh`.
-- [ ] **2.6.6** (Añadida) Límite de intentos en `POST /auth/login` con `@nestjs/throttler`: el login es público desde esta etapa.
+- [ ] **2.6.6** (Añadida) Límite de intentos en `POST /auth/login` con `@nestjs/throttler`: el login es público desde esta etapa. Los intentos fallidos se registran en el log, sin contraseñas ni emails.
 - [ ] **2.6.7** (Opus) Cliente: `AuthService` con el access token en memoria, e interceptor que añade el token y, ante un 401, refresca una sola vez y repite la petición.
 - [ ] **2.6.8** Cliente: página de login y guard de las rutas de admin.
 - [ ] **2.6.9** Playwright configurado y primer E2E crítico: el login (apartado 10). Los E2E se ejecutan en el CI al fusionar en `main`.
