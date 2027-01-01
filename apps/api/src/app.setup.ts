@@ -8,6 +8,12 @@ export const DOCS_PATH = 'api/docs';
 // Shared by main.ts and the integration tests so both run the same configuration.
 export function configureApp(app: INestApplication): void {
   app.setGlobalPrefix(API_PREFIX);
+  // In production two proxies sit in front, both on private networks. Only what
+  // they add to X-Forwarded-For is believed, so a visitor cannot invent an IP.
+  app
+    .getHttpAdapter()
+    .getInstance()
+    .set('trust proxy', 'loopback, linklocal, uniquelocal');
   app.useGlobalPipes(new ApiValidationPipe());
 
   const config = new DocumentBuilder()

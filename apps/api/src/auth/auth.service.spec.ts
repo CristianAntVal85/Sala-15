@@ -19,7 +19,10 @@ describe('AuthService', () => {
     );
 
     await expect(
-      service.login({ email: 'nobody@example.com', password: 'whatever' }),
+      service.login(
+        { email: 'nobody@example.com', password: 'whatever' },
+        '203.0.113.5',
+      ),
     ).rejects.toThrow('Invalid email or password');
     // Skipping it would answer faster and tell which emails are registered.
     expect(verifyPassword).toHaveBeenCalledWith('dummy-hash', 'whatever');

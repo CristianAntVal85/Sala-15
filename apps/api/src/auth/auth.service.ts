@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { hashPassword, verifyPassword } from '../users/password.js';
@@ -14,6 +14,8 @@ export interface Session {
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   // Verified when there is no account, so that answer takes just as long.
   private readonly dummyHash = hashPassword(randomUUID());
 
@@ -23,7 +25,7 @@ export class AuthService {
     private readonly refreshTokens: RefreshTokensService,
   ) {}
 
-  async login({ email, password }: LoginDto): Promise<Session> {
+  async login({ email, password }: LoginDto, ip: string): Promise<Session> {
     const user = await this.prisma.user.findUnique({ where: { email } });
     const matches = await verifyPassword(
       user?.passwordHash ?? (await this.dummyHash),
@@ -32,6 +34,8 @@ export class AuthService {
 
     // One message for every case: it must not reveal which emails exist.
     if (!user?.passwordHash || !matches) {
+      // Neither the email nor the password: a log is no place for them.
+      this.logger.warn(`Failed login attempt from ${ip}`);
       throw new UnauthorizedException('Invalid email or password');
     }
 

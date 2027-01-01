@@ -48,6 +48,8 @@ Every route asks for an access token in the `Authorization: Bearer <token>` head
 
 The cookie is `HttpOnly`, so JavaScript cannot read it. A session ends after 30 days without use.
 
+Login allows 5 attempts per minute from each IP address and answers 429 after that. Failed and blocked attempts are logged with the address, without the email or the password.
+
 ## Admin accounts
 
 Each person who manages the platform gets their own account. With the database running and its migrations applied:

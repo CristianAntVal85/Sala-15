@@ -220,7 +220,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [x] **2.6.3** Guard de JWT, decorador de roles y un `GET /me` mínimo.
 - [x] **2.6.4** (TDD, Opus) Lógica de refresh tokens: guardado hasheado, rotación en cada uso y revocación de toda la familia si se reutiliza uno ya usado. Tabla `refresh_tokens`.
 - [x] **2.6.5** (Opus) `POST /auth/refresh` y `POST /auth/logout`, con la cookie `httpOnly` + `Secure` + `SameSite=Strict` limitada a `/api/v1/auth` (login, refresh y logout). Un 401 al refrescar no borra la cookie (borraría la nueva de otra pestaña) y una petición sin cookie da 401, no 500.
-- [ ] **2.6.6** (Añadida) Límite de intentos en `POST /auth/login` con `@nestjs/throttler`: el login es público desde esta etapa. Los intentos fallidos se registran en el log, sin contraseñas ni emails.
+- [x] **2.6.6** (Añadida) Límite de intentos en `POST /auth/login` con `@nestjs/throttler`: el login es público desde esta etapa. Los intentos fallidos se registran en el log, sin contraseñas ni emails.
 - [ ] **2.6.7** (Opus) Cliente: `AuthService` con el access token en memoria, e interceptor que añade el token y, ante un 401, refresca una sola vez y repite la petición. Si el propio refresco da 401, lo reintenta una vez: otra pestaña pudo renovar a la vez (margen de 10 segundos de la 2.6.4).
 - [ ] **2.6.8** Cliente: página de login y guard de las rutas de admin.
 - [ ] **2.6.9** Playwright configurado y primer E2E crítico: el login (apartado 10). Los E2E se ejecutan en el CI al fusionar en `main`.
@@ -450,6 +450,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [ ] **6.4.2** Monitor de disponibilidad de `/health` fuera del VPS, para que avise también si el VPS cae.
 - [ ] **6.4.3** (VPS, Decisión, Opus) Copias de seguridad: `pg_dump` diario y copia de los ficheros de vídeo fuera del VPS, con retención de 30 días.
 - [ ] **6.4.4** (Opus) Probar la restauración en local: restaurar una copia y reaplicar las anonimizaciones. Procedimiento documentado.
+- [ ] **6.4.5** (Añadida, Opus) Errores 500 con muchos logins a la vez: con 50 simultáneos desde IPs distintas, 1 CPU y 384 MB, responden 500 entre 1 y 3, porque Prisma agota los 3 segundos para conectar mientras se comprueban contraseñas. El límite por IP no lo evita.
 
 ### Fase 6.5 — Cierre de la demo
 
@@ -573,4 +574,5 @@ Hay que llevarlos a la siguiente versión del documento (0.4). Los marcados como
 | 3.3.6 Limpieza de `refresh_tokens`                             | Cada renovación de sesión añade una fila y, sin limpieza, la tabla crece sin límite                                               |
 | 4.3.4 Límite de intentos en el registro y la recuperación      | Extiende el del login al resto de los endpoints públicos de autenticación                                                         |
 | 5.4.8 Límite de reproducciones simultáneas                     | Sin él, una sola suscripción puede servir a muchas personas a la vez                                                              |
+| 6.4.5 Errores 500 con muchos logins a la vez                   | Detectado al verificar la 2.6.6: la API no debe fallar si muchas personas entran a la vez                                         |
 | 6.5.4 Política de seguridad de contenidos (CSP)                | Protección del navegador frente a XSS. Va al final porque hasta entonces no se conocen todos los orígenes que necesita            |

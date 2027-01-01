@@ -6,6 +6,7 @@ import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
 import { configureApp } from './../src/app.setup.js';
+import { LoginThrottlerGuard } from './../src/auth/login-throttler.guard.js';
 import { PrismaService } from './../src/prisma/prisma.service.js';
 import { createAdmin } from './../src/users/create-admin.js';
 
@@ -26,7 +27,11 @@ describe('Web session (integration)', () => {
   beforeAll(async () => {
     const moduleFixture = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      // Logs in many times: the limit has its own test.
+      .overrideGuard(LoginThrottlerGuard)
+      .useValue({ canActivate: () => true })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     configureApp(app);
