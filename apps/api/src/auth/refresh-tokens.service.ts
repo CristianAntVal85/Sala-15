@@ -7,7 +7,7 @@ import type { AuthenticatedUser } from './authenticated-user.js';
 import { judgeRefreshToken } from './refresh-token-rules.js';
 
 // Each rotation starts the count again, so it only runs out without use.
-const LIFETIME_MS = 30 * 24 * 60 * 60 * 1000;
+export const REFRESH_TOKEN_LIFETIME_MS = 30 * 24 * 60 * 60 * 1000;
 
 export interface Rotation {
   refreshToken: string;
@@ -47,6 +47,21 @@ export class RefreshTokensService {
     return rotation;
   }
 
+  // Ends the session of the token, even if that token was already spent.
+  async revoke(refreshToken: string): Promise<void> {
+    await this.prisma.$transaction(async (tx) => {
+      const found = await tx.refreshToken.findUnique({
+        where: { tokenHash: hash(refreshToken) },
+      });
+      if (!found) {
+        return;
+      }
+
+      await this.lockFamily(tx, found.familyId);
+      await this.revokeFamily(tx, found.familyId, new Date());
+    });
+  }
+
   private async rotateIn(
     tx: Prisma.TransactionClient,
     tokenHash: string,
@@ -70,10 +85,7 @@ export class RefreshTokensService {
     const now = new Date();
     const verdict = judgeRefreshToken(current, now);
     if (verdict === 'stolen') {
-      const { count } = await tx.refreshToken.updateMany({
-        where: { familyId, revokedAt: null },
-        data: { revokedAt: now },
-      });
+      const count = await this.revokeFamily(tx, familyId, now);
       // Only the first time: the family may come back already revoked.
       if (count > 0) {
         this.logger.warn(
@@ -104,6 +116,20 @@ export class RefreshTokensService {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${familyId}, 0))`;
   }
 
+  // Call it with the family locked. Returns how many tokens were still live.
+  private async revokeFamily(
+    tx: Prisma.TransactionClient,
+    familyId: string,
+    revokedAt: Date,
+  ): Promise<number> {
+    const { count } = await tx.refreshToken.updateMany({
+      where: { familyId, revokedAt: null },
+      data: { revokedAt },
+    });
+
+    return count;
+  }
+
   private async create(
     db: Prisma.TransactionClient,
     data: { userId: string; platform: Platform; familyId: string },
@@ -113,7 +139,7 @@ export class RefreshTokensService {
       data: {
         ...data,
         tokenHash: hash(token),
-        expiresAt: new Date(Date.now() + LIFETIME_MS),
+        expiresAt: new Date(Date.now() + REFRESH_TOKEN_LIFETIME_MS),
       },
       select: { id: true },
     });

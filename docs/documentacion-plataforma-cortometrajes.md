@@ -182,7 +182,7 @@ La regla se implementa en **una única función de dominio**, `hasAccess(subscri
 - **Access token** (JWT, unos 15 minutos), guardado **en memoria** en el cliente.
 
 - **Refresh token**:
-  - Web: cookie `httpOnly` + `Secure` + `SameSite=Strict`, limitada a la ruta `/api/v1/auth/refresh`.
+  - Web: cookie `httpOnly` + `Secure` + `SameSite=Strict`, limitada a las rutas de `/api/v1/auth`, porque el logout también la necesita.
 
   - Apps: almacenamiento seguro del sistema (Keychain en iOS, Keystore en Android), enviado en el cuerpo de la petición.
 

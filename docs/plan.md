@@ -219,7 +219,7 @@ Al ordenar las tareas aparecen dependencias que obligan a mover algunas piezas:
 - [x] **2.6.2** `POST /auth/login`: comprueba las credenciales y devuelve un access token JWT de 15 minutos. Mismo error para email inexistente y para contraseña incorrecta.
 - [x] **2.6.3** Guard de JWT, decorador de roles y un `GET /me` mínimo.
 - [x] **2.6.4** (TDD, Opus) Lógica de refresh tokens: guardado hasheado, rotación en cada uso y revocación de toda la familia si se reutiliza uno ya usado. Tabla `refresh_tokens`.
-- [ ] **2.6.5** (Opus) `POST /auth/refresh` y `POST /auth/logout`, con la cookie `httpOnly` + `Secure` + `SameSite=Strict` limitada a `/api/v1/auth/refresh`. Un 401 al refrescar no borra la cookie (borraría la nueva de otra pestaña) y una petición sin cookie da 401, no 500.
+- [x] **2.6.5** (Opus) `POST /auth/refresh` y `POST /auth/logout`, con la cookie `httpOnly` + `Secure` + `SameSite=Strict` limitada a `/api/v1/auth` (login, refresh y logout). Un 401 al refrescar no borra la cookie (borraría la nueva de otra pestaña) y una petición sin cookie da 401, no 500.
 - [ ] **2.6.6** (Añadida) Límite de intentos en `POST /auth/login` con `@nestjs/throttler`: el login es público desde esta etapa. Los intentos fallidos se registran en el log, sin contraseñas ni emails.
 - [ ] **2.6.7** (Opus) Cliente: `AuthService` con el access token en memoria, e interceptor que añade el token y, ante un 401, refresca una sola vez y repite la petición. Si el propio refresco da 401, lo reintenta una vez: otra pestaña pudo renovar a la vez (margen de 10 segundos de la 2.6.4).
 - [ ] **2.6.8** Cliente: página de login y guard de las rutas de admin.

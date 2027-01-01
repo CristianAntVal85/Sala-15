@@ -40,6 +40,14 @@ The API needs `JWT_SECRET` in `apps/api/.env`, with at least 32 characters. Gene
 
 Every route asks for an access token in the `Authorization: Bearer <token>` header, except the ones marked with `@Public()`. `@Roles()` also limits a route to some roles.
 
+| Route                       | What it does                                                                |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `POST /api/v1/auth/login`   | Returns an access token (15 minutes) and sets the refresh token in a cookie |
+| `POST /api/v1/auth/refresh` | Uses the cookie to return a new access token and replaces the cookie        |
+| `POST /api/v1/auth/logout`  | Ends the session in the database and deletes the cookie                     |
+
+The cookie is `HttpOnly`, so JavaScript cannot read it. A session ends after 30 days without use.
+
 ## Admin accounts
 
 Each person who manages the platform gets their own account. With the database running and its migrations applied:

@@ -2,6 +2,7 @@ import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { verifyPassword } from '../users/password.js';
 import { AuthService } from './auth.service.js';
+import { RefreshTokensService } from './refresh-tokens.service.js';
 
 vi.mock('../users/password.js', () => ({
   hashPassword: vi.fn(async () => 'dummy-hash'),
@@ -14,6 +15,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       prisma as unknown as PrismaService,
       {} as JwtService,
+      {} as RefreshTokensService,
     );
 
     await expect(
